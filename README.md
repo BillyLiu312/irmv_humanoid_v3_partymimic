@@ -104,6 +104,20 @@ load estimator, 30,000 iterations. Its training code (the grip and load terms, t
 repository; the checkpoint holds the policy, world model and critic as above, and the ONNX + YAML run as the
 other deploy files do.
 
+<table>
+  <tr>
+    <td width="50%"><a href="https://roboparty.github.io/PartyMimic/#agent-load"><img src="docs/static/grasp_1.gif" width="100%" alt="Rock on flat ground"></a><br><sub>Flat ground: a rock (lumpy convex shape), 3 kg</sub></td>
+    <td width="50%"><a href="https://roboparty.github.io/PartyMimic/#agent-load"><img src="docs/static/grasp_3.gif" width="100%" alt="Crate wider at the top, from the bottom step of a stair"></a><br><sub>Standing on the bottom step of a stair: a crate wider at the top, on the floor, 3 kg</sub></td>
+  </tr>
+  <tr>
+    <td><a href="https://roboparty.github.io/PartyMimic/#agent-load"><img src="docs/static/grasp_4.gif" width="100%" alt="Ball on the first step of a stair"></a><br><sub>A 30 cm ball on the first step of a stair, 3 kg</sub></td>
+    <td><a href="https://roboparty.github.io/PartyMimic/#agent-load"><img src="docs/static/grasp_6.gif" width="100%" alt="Drum on a 10 degree slope, facing downhill"></a><br><sub>10° slope, facing downhill: a drum, 3 kg</sub></td>
+  </tr>
+</table>
+
+<sub>The keyframe plan and whole-body IK stand in for the planner; real contact physics, no weld. The fingers close
+under their own PD controller while the hold command is on.</sub>
+
 | File | Contents |
 |---|---|
 | [`checkpoints/rp1_dh116s_g3.onnx`](checkpoints/rp1_dh116s_g3.onnx) + [`.yaml`](checkpoints/rp1_dh116s_g3.yaml) | deploy policy (28 body joints, 50 Hz) |
