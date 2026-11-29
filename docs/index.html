@@ -130,7 +130,7 @@
   <a href="#use">Use it</a>
   <a href="#agent">Agent use</a>
   <a class="sub" href="#agent-vlm">VLM planner</a>
-  <a class="sub" href="#agent-load">Carrying loads</a>
+  <a class="sub" href="#agent-load">Picking things up</a>
 
   <a class="code" href="https://github.com/Roboparty/PartyMimic">Code &#8599;</a>
 </nav>
@@ -870,7 +870,8 @@
   <li>Full BONES-SEED with terrain: <code>tools/data/build_library.sh bones_full</code>, then add
     <code>--terrain</code> (boxes inferred and checked on the first run; RP1: <code>rp1_full</code>).</li>
   <li>Two GPUs: add <code>--pipeline</code>. Fine-tune on a few clips before deployment: <code>--init &lt;run&gt;/last.pt</code>.</li>
-  <li>Trained checkpoints (MLP, joint references): <code>checkpoints/g1_mlp.pt</code> and <code>checkpoints/rp1_mlp.pt</code>.</li>
+  <li>Trained checkpoints (MLP, joint references): <code>checkpoints/g1_mlp.pt</code> and <code>checkpoints/rp1_mlp.pt</code>;
+    RP1 with DH116S hands for picking things up: <code>checkpoints/rp1_dh116s_g3.*</code> (see <a href="#agent-load">below</a>).</li>
   <li>Diversity analysis of a library: <code>tools/diversity/analyze.py</code>.</li>
 </ul>
 
@@ -903,31 +904,112 @@
   <div><video src="static/videos/agent_qwen_t3.mp4" autoplay muted loop playsinline controls preload="metadata"></video>Left: third person. Right: the head camera the VLM sees. RP1 in MuJoCo, 4&times; speed.</div>
 </div>
 
-<h3 id="agent-load">Picking up a low crate, by real contact</h3>
-<p>A planner that writes a few keyframes (stand, hands beside the crate, squeeze, lift to the chest) and interpolates
-  them can send six keypoints that no single robot pose reaches at once: hands at a low crate while the pelvis only
-  moves straight down, or the centre of mass ahead of the feet once the crate is in the hands. A whole-body IK layer
-  between the planner and the policy re-solves every 50 Hz frame on the robot model (floating base, joint limits):
-  feet held, hand points on the crate's side faces, the centre of mass of robot and crate kept over the feet, a squat
-  rather than a stoop, knees clear of the crate. Its keypoints, by forward kinematics, are what the policy gets.</p>
-<p>The grasp is real contact. Nothing is welded: the hands collide with the crate and hold it only by friction (crate
-  0.8, hand 0.9). The plan brings the hands down outside the crate, then places them 10&ndash;14 cm inside its side
-  faces, so the policy's tracking error against the crate is the squeeze. The policy (RP1, sparse5, terrain-trained,
-  with the hidden 0&ndash;2 kg wrist payload in training) never observes the crate.</p>
+<h3 id="agent-load">Picking things up on uneven ground</h3>
+<p>The checkpoint behind this section, RP1 with DH116S hands, is trained for the case a planner creates: it tracks the
+  sparse keypoint command while the ground is uneven and the hands carry or squeeze something it cannot see. The
+  terrain, a hidden payload at the wrists and a held object exist only in the simulator, and the world model and the
+  critic are given them. The policy gets its reference, its proprioception and a hold flag, and estimates the load
+  from how its own body moves. Its recipe is published only here; the checkpoint (<code>checkpoints/rp1_dh116s_g3.*</code>)
+  and the robot (URDF and training MJCF, <code>assets/rp1_dh116s/</code>) are in the repository.</p>
+<figure class="wide">
+  <video src="static/videos/agent_load_arch.mp4" poster="static/videos/agent_load_arch.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+  <figcaption>One training iteration: forward data flow (blue), then the backward gradient flow (red). &xi; is what the
+    policy does not observe: an 11 &times; 5 terrain height scan around the pelvis (&minus;0.45 to 1.05 m ahead,
+    &plusmn;0.3 m to the sides), the wrist payload and the held object's state. The world model and the critic are
+    conditioned on &xi;; the policy is not. The load estimator regresses the simulator's support force F, squeeze N
+    and slip speed v from the proprioceptive history, and the decoder reads its estimate.</figcaption>
+</figure>
+<details open><summary>Final recipe</summary>
+<div class="scroll"><table>
+  <tr><th>Part</th><th>Setting</th></tr>
+  <tr><td>Robot</td><td>RP1 with DH116S hands; the policy drives the 28 body joints, and in training the hands are rigid</td></tr>
+  <tr><td>Data</td><td>137,163 clips: BONES-SEED, LAFAN1, kneeling and crawling, KungfuAthlete and 100STYLE (retargeted to
+    RP1), each with its mirror; terrain inferred per clip for this robot (4,910 clips have boxes or steps, at most 16
+    per clip)</td></tr>
+  <tr><td>Command</td><td><code>--interface sparse5</code>: six keypoint poses &times; 10 future frames; observation of 10
+    proprioceptive frames with the keypoint errors; hold flag</td></tr>
+  <tr><td>Network</td><td>encoder and decoder MLPs 2048&ndash;1024&ndash;512&ndash;256; frozen kp2q skip; load estimator
+    (F, N, v); keypoint auxiliary loss</td></tr>
+  <tr><td>Tracking reward</td><td><code>--std_scale 1.0</code>; wrists with their own 5 cm kernel in the pelvis frame
+    and an orientation kernel (weight 0.5, 0.3 rad): <code>--wrist_std 0.05 --wrist_frame pelvis
+    --wrist_ori_kernel 0.5 --wrist_ori_std 0.3</code></td></tr>
+  <tr><td>Terrain</td><td><code>--terrain</code>: the clip's static boxes; height scan for the world model and the critic
+    only</td></tr>
+  <tr><td>Hidden payload</td><td><code>--wrist_payload 2.0 --payload_p0 0.25</code>: 0&ndash;2 kg per wrist, none in
+    25% of the environments</td></tr>
+  <tr><td>Held object</td><td><code>--grip --grip_share 0.4 --grip_p_on 0.1 --grip_seed 0.3 --grip_need_mu 0.5</code>:
+    a virtual object between the hands, held by friction only, mass 0.2&ndash;6 kg, friction 0.4&ndash;1.0, random
+    width and stiffness; rewards for slip, drop and over-squeeze, and a squeeze target sized for friction 0.5, since
+    the policy cannot sense the friction</td></tr>
+  <tr><td>Robustness</td><td>PD gains, armature and joint damping &times;0.8&ndash;1.2, contact solref 0.01&ndash;0.03
+    (fixed per environment); command lag 0&ndash;10 ms (<code>--act_lag 0,2</code>)</td></tr>
+  <tr><td>Schedule</td><td>200k iterations from scratch without the object (10.8 h), then 90k iterations with it from
+    there at <code>--lr 1e-4 --kp_steps 0</code> (10 h); 4096 environments, one RTX 4090</td></tr>
+</table></div>
+</details>
+<p>The test drives the policy as a planner would, on the full robot. The upper layer is simulated: for each start
+  pose a scripted planner writes keyframes (stand, hands beside the object, squeeze, lift to the chest), and a
+  whole-body IK layer turns them into the six keypoints at 50 Hz, with the hold flag on from the squeeze. The physics is
+  real contact on RP1 with articulated DH116S hands. Nothing is welded: the object is held by friction alone. The
+  fingers are not policy outputs. When the hold flag goes on, a torque-limited PD (at most 0.6 N&middot;m per joint)
+  closes the six active joints of each hand to 80% of their range over 0.3 s (the thumb's rotation to 50%), and the
+  fingers stop where the object stops them. The plan places the palms 10 cm inside the object's sides; round objects
+  are taken 6&ndash;7 cm below their centre, under the bulge. The policy observes neither the object nor the terrain.</p>
+<div class="videos three">
+  <div><video src="static/videos/agent_grasp_1.mp4" poster="static/videos/agent_grasp_1.jpg" autoplay muted loop playsinline controls preload="metadata"></video>Flat ground: a rock (lumpy convex shape), 3 kg</div>
+  <div><video src="static/videos/agent_grasp_2.mp4" poster="static/videos/agent_grasp_2.jpg" autoplay muted loop playsinline controls preload="metadata"></video>Flat ground: a chair, held at its seat, 3 kg</div>
+  <div><video src="static/videos/agent_grasp_3.mp4" poster="static/videos/agent_grasp_3.jpg" autoplay muted loop playsinline controls preload="metadata"></video>Standing on the bottom step of a stair: a crate wider at the top, on the floor, 3 kg</div>
+  <div><video src="static/videos/agent_grasp_4.mp4" poster="static/videos/agent_grasp_4.jpg" autoplay muted loop playsinline controls preload="metadata"></video>A 30 cm ball on the first step of a stair, 3 kg</div>
+  <div><video src="static/videos/agent_grasp_5.mp4" poster="static/videos/agent_grasp_5.jpg" autoplay muted loop playsinline controls preload="metadata"></video>10&deg; slope, facing uphill: an ellipsoid (melon), 3 kg</div>
+  <div><video src="static/videos/agent_grasp_6.mp4" poster="static/videos/agent_grasp_6.jpg" autoplay muted loop playsinline controls preload="metadata"></video>10&deg; slope, facing downhill: a drum, 3 kg</div>
+</div>
+<p class="note">Inset: the hands, following the object. Stairs have 15 cm risers and 30 cm treads; on the slopes the
+  feet and the object tilt with the ground. The overlay gives the normal force of each hand, fingers included, on the
+  object. RP1 + DH116S in MuJoCo, real time.</p>
+<p>Over 6 start poses, 2 object heights (0.20 and 0.30 m above the object's support) and 1.5 and 3 kg, 24 runs per
+  cell, the share of runs in which the object is lifted:</p>
+<div class="scroll"><table>
+  <tr><th>Object</th><th class="n">Flat</th><th class="n">On a stair step, object on the floor</th><th class="n">Object on a stair step</th><th class="n">Slope 10&deg;, uphill</th><th class="n">Slope 10&deg;, downhill</th><th class="n">All</th></tr>
+  <tr><td>Crate</td><td class="n">92%</td><td class="n">75%</td><td class="n">96%</td><td class="n">83%</td><td class="n">42%<small>fell 17%</small></td><td class="n">78%<small>fell 3%</small></td></tr>
+  <tr><td>Crate, wider at the top</td><td class="n">96%</td><td class="n">54%</td><td class="n">92%</td><td class="n">38%</td><td class="n">54%</td><td class="n">67%</td></tr>
+  <tr><td>Chair</td><td class="n">62%</td><td class="n">12%</td><td class="n">46%<small>fell 12%</small></td><td class="n">38%</td><td class="n">50%<small>fell 8%</small></td><td class="n">42%<small>fell 4%</small></td></tr>
+  <tr><td>Drum</td><td class="n">71%</td><td class="n">25%</td><td class="n">50%<small>fell 21%</small></td><td class="n">17%</td><td class="n">42%<small>fell 12%</small></td><td class="n">41%<small>fell 7%</small></td></tr>
+  <tr><td>Ball</td><td class="n">25%</td><td class="n">8%</td><td class="n">33%<small>fell 17%</small></td><td class="n">33%</td><td class="n">8%</td><td class="n">22%<small>fell 3%</small></td></tr>
+  <tr><td>Rock</td><td class="n">12%</td><td class="n">4%</td><td class="n">17%</td><td class="n">12%</td><td class="n">0%</td><td class="n">9%</td></tr>
+  <tr><td>Ellipsoid (melon)</td><td class="n">12%</td><td class="n">4%</td><td class="n">12%<small>fell 21%</small></td><td class="n">21%</td><td class="n">0%<small>fell 4%</small></td><td class="n">10%<small>fell 5%</small></td></tr>
+  <tr class="ours"><td>All objects</td><td class="n">53%</td><td class="n">26%</td><td class="n">49%<small>fell 10%</small></td><td class="n">35%</td><td class="n">28%<small>fell 6%</small></td><td class="n">38%<small>fell 3%</small></td></tr>
+</table></div>
+<p>Flat-sided objects are reliable: the crate is lifted in 92% of the flat-ground runs and the crate that is wider at
+  the top in 96%. The chair and the drum succeed in about two thirds. Round objects are the weak case: the ball in 25%,
+  the rock and the ellipsoid in 12%. Most failures are drops. The policy's squeeze comes from its wrist tracking error,
+  and on a curved surface that squeeze slides the palms off. Closing the fingers helps the chair most (62% on flat
+  ground against 38% with the fingers held open) and changes little on round objects. Reaching down from a stair step
+  is the hardest terrain (26%). The falls come from two of the six start poses, either while squatting toward the
+  object or after the lift.</p>
+<p>The crate on flat ground, fingers held open (6 start poses, heights 0.10&ndash;0.40 m, squeeze 7, 10 and 14 cm),
+  also at 5 kg and with command lag:</p>
+<div class="scroll"><table>
+  <tr><th>Condition</th><th class="n">Runs</th><th class="n">Lifted</th><th class="n">Dropped</th><th class="n">Fell</th><th class="n">Squeeze, lifted runs (median)</th></tr>
+  <tr><td>1.5 kg / 3 kg / 5 kg</td><td class="n">108 each</td><td class="n">83 / 82 / 76%</td><td class="n">9 / 7 / 16%</td><td class="n">0%</td><td class="n">67 N</td></tr>
+  <tr><td>Command lag 0 / 10 ms (squeeze 10 cm)</td><td class="n">108 each</td><td class="n">81 / 81%</td><td class="n">12 / 9%</td><td class="n">0 / 0%</td><td class="n">67 / 65 N</td></tr>
+  <tr><td>Command lag 20 ms (beyond the trained 0&ndash;10 ms)</td><td class="n">108</td><td class="n">62%</td><td class="n">19%</td><td class="n">6.5%</td><td class="n">60 N</td></tr>
+</table></div>
+<p>Tracking without an object is kept: 0.35% of the 13,014 regression clips fail (0.25% before the object stage, whose
+  failure rate over all 137,163 clips is 0.23%), and the keypoint error is 2.5 cm.</p>
+<p>The IK layer stays necessary. A planner that writes a few keyframes and interpolates them can send six keypoints
+  that no single robot pose reaches at once: hands at a low crate while the pelvis only moves straight down, or the
+  centre of mass ahead of the feet once the crate is in the hands. The IK layer re-solves every 50 Hz frame on the
+  robot model (floating base, joint limits): feet held, hands on the object's side faces, the centre of mass of robot
+  and object kept over the feet, a squat rather than a stoop, knees clear of the object.</p>
 <figure class="wide">
   <video src="static/videos/agent_contact_lift.mp4" poster="static/videos/agent_contact_lift.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
-  <figcaption>Left: the planner's keyframes sent to the policy directly. Right: the same keyframes through the
-    whole-body IK layer. Inset: the hands on the crate, with contact forces drawn. A 3 kg crate at 0.20 m, then 5 kg
-    at 0.30 m; RP1 in MuJoCo.</figcaption>
+  <figcaption>Left: the planner's keyframes sent to the policy directly; the hands never reach the crate. Right: the
+    same keyframes through the whole-body IK layer. An earlier RP1 policy without hands; with the keyframes sent
+    directly it lifted no crate and fell in 39% of the runs.</figcaption>
 </figure>
-<p>Over 6 start poses, crate heights 0.10&ndash;0.40 m and 1.5, 3 and 5 kg, the keyframes sent directly lift no crate
-  and fall in 39% of the runs (every run at 0.10&ndash;0.15 m). Through the IK layer (squeeze 10&ndash;14 cm, 216 runs)
-  59% are lifted and 3% fall: 81% at 1.5 kg, 64% at 3 kg, 33% at 5 kg. Most remaining failures are the grip: the
-  squeeze the policy produces levels off near 36&ndash;39 N per hand, while 5 kg needs about 27 N per hand at this
-  friction just to be held, so heavy crates slide out. The policy was trained with a hidden wrist payload, not to
-  squeeze.</p>
-<p class="note">MuJoCo sim2sim with elliptic friction cones (impratio 10); each hand's collision shape is the RP1
-  model's capsule.</p>
+<p class="note">MuJoCo sim2sim with elliptic friction cones (impratio 10); the DH116S palms and finger links collide
+  with the object. Lifted: the object is held clear of its support at the end of the plan; dropped: it fell out of the
+  hands.</p>
 
 <footer>
   PartyMimic builds on <a href="https://github.com/fuyichen0725/blinkmimic">BlinkMimic</a>,

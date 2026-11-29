@@ -96,6 +96,28 @@ bash scripts/train.sh logs/g1_ft --robot g1mj --motion_dir <a few clips> --init 
 The export checks the ONNX against the PyTorch policy on a few training clips (at least 4). Without the training
 library it uses the LAFAN1 clips for G1; for RP1 point `MOTION_DIR` at a directory of RP1 motion npz clips.
 
+### RP1 with DH116S hands: picking things up
+
+The checkpoint of [Picking things up on uneven ground](https://roboparty.github.io/PartyMimic/#agent-load) (recipe
+and evaluation on the project page): RP1 with DH116S hands, sparse keypoint references, world model with load,
+load estimator, 30,000 iterations. Its training code (the grip and load terms, the `rp1h` robot) is not in this
+repository; the checkpoint holds the policy, world model and critic as above, and the ONNX + YAML run as the
+other deploy files do.
+
+| File | Contents |
+|---|---|
+| [`checkpoints/rp1_dh116s_g3.onnx`](checkpoints/rp1_dh116s_g3.onnx) + [`.yaml`](checkpoints/rp1_dh116s_g3.yaml) | deploy policy (28 body joints, 50 Hz) |
+| [`checkpoints/rp1_dh116s_g3.pt`](checkpoints/rp1_dh116s_g3.pt) | policy, world model, critic (no optimizer state) |
+| [`assets/rp1_dh116s/urdf/`](assets/rp1_dh116s/urdf) | URDF with RP1 and DH116S meshes ([`meshes/`](assets/rp1_dh116s/meshes)) |
+| [`assets/rp1_dh116s/mjcf/`](assets/rp1_dh116s/mjcf) | the training MJCF (hands rigid, primitive collision shapes) |
+
+ONNX inputs, history H = 10: `proprio` [H·90] (joint pos − default, joint vel, root angular velocity, projected
+gravity, previous action), `root_quat_hist` [H·8] (robot and reference root quaternions), `ref_kp` [11·6·7] (world
+position + wxyz quaternion of pelvis, torso, wrists and ankles at the current and 10 future frames), `hold` [H]
+(1: squeeze-hold the object between the hands). Outputs: `action` [28] and `load_est` [3] (friction / 50 N,
+squeeze / 50 N, object slip speed in m/s). The policy does not drive the fingers; close them with their own
+controller while `hold` is 1.
+
 ## Setup
 
 Linux x86_64, an NVIDIA GPU with a CUDA 12.8 driver, and [uv](https://docs.astral.sh/uv/).
