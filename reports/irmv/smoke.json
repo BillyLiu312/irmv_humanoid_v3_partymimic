@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "iteration": 10,
+  "metric_rows": 10,
+  "checkpoint": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/logs/irmv_general_wbc/smoke_integration_20261130/last.pt",
+  "finite_modules": [
+    "wm",
+    "pi",
+    "critic"
+  ],
+  "finite_loss_metrics": true,
+  "launcher_exit_code": 0,
+  "resume_iteration": 12,
+  "resume_metrics": {
+    "iteration": "11",
+    "wall_h": "0.18247",
+    "sim_steps": "9920",
+    "wm_loss": "2.60139",
+    "wm_err8": "5.31732",
+    "pi_loss": "-0.282938",
+    "v_loss": "0.00687368",
+    "imag_rew": "0.085728",
+    "pi_gradnorm": "0.507885",
+    "imag_survival": "0.365624",
+    "sim_rew": "0.162708",
+    "ep_len": "35.463",
+    "ep_ret_norm": "0.153326",
+    "term_frac": "0.774648",
+    "it_per_s": "0.0160186",
+    "lr": "0.0004"
+  },
+  "resume_checkpoint": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/logs/irmv_general_wbc/smoke_resume_logfix_20261130/last.pt",
+  "resume_log_note": "Upstream omits CSV headers when resuming into a new log directory; parsed legacy 16-field row and fixed logger for empty files.",
+  "resume_header_validation": "PASS new log dir has header and a finite iteration-12 row",
+  "onnx_parity": "PASS 20 cases, max absolute error 1.1920928955078125e-07",
+  "physical_evaluation_entry": "PASS",
+  "smoke_policy_quality": "Not trained: failed the walking integration clip after 12 updates",
+  "evaluation": {
+    "norm_return": 0.13753999769687653,
+    "norm_return_framew": 0.13753999769687653,
+    "n_failed": 1,
+    "fail_rate": 1.0,
+    "failed": [
+      "walk1_subject1"
+    ],
+    "per_clip": {
+      "walk1_subject1": 0.1375
+    },
+    "per_clip_fail_rate": {
+      "walk1_subject1": 1.0
+    },
+    "per_clip_progress": {
+      "walk1_subject1": 0.30300000309944153
+    }
+  }
+}

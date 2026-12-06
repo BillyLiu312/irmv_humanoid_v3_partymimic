@@ -1,0 +1,64 @@
+{
+  "train": {
+    "clips": 381,
+    "minutes": 99.15699999999998,
+    "source_clips": 34,
+    "categories": {
+      "dance": {
+        "clips": 83,
+        "seconds": 762.76
+      },
+      "fallAndGetUp": {
+        "clips": 88,
+        "seconds": 475.1200000000001
+      },
+      "fight": {
+        "clips": 29,
+        "seconds": 413.5000000000001
+      },
+      "fightAndSports": {
+        "clips": 44,
+        "seconds": 301.4200000000001
+      },
+      "jumps": {
+        "clips": 28,
+        "seconds": 641.2200000000001
+      },
+      "run": {
+        "clips": 31,
+        "seconds": 831.72
+      },
+      "sprint": {
+        "clips": 19,
+        "seconds": 528.58
+      },
+      "walk": {
+        "clips": 59,
+        "seconds": 1995.099999999999
+      }
+    }
+  },
+  "test": {
+    "clips": 59,
+    "minutes": 16.67866666666667,
+    "source_clips": 6,
+    "categories": {
+      "dance": {
+        "clips": 14,
+        "seconds": 329.3
+      },
+      "fallAndGetUp": {
+        "clips": 17,
+        "seconds": 84.14
+      },
+      "fight": {
+        "clips": 15,
+        "seconds": 157.46
+      },
+      "walk": {
+        "clips": 13,
+        "seconds": 429.82000000000005
+      }
+    }
+  }
+}

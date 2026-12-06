@@ -1,0 +1,60 @@
+{
+  "video": "source_vs_irmv_examples.mp4",
+  "fps": 25,
+  "duration_s": 37.52,
+  "clips": 4,
+  "calibration": "both elbows 0 rad, user accepted",
+  "selection": "all complete clips; user decides acceptance",
+  "root_postprocessing": false,
+  "physics": false,
+  "sections": [
+    {
+      "source": "walk3_subject3",
+      "start_frame": 8660,
+      "frames": 1000,
+      "selection": "User-requested examples; same source intervals as prior audit",
+      "index": 1,
+      "video_start_s": 0.0,
+      "source_start_s": 173.2,
+      "source_end_s": 193.2,
+      "duration_s": 20.0,
+      "csv_sha256": "a863c3f1eca369dd6fe2a00a4fe98c8ac2f177199ea758041dd77b638d8da444"
+    },
+    {
+      "source": "walk2_subject3",
+      "start_frame": 9045,
+      "frames": 300,
+      "selection": "User-requested examples; same source intervals as prior audit",
+      "index": 2,
+      "video_start_s": 20.0,
+      "source_start_s": 180.9,
+      "source_end_s": 186.9,
+      "duration_s": 6.0,
+      "csv_sha256": "19adfba9bc0712eda234640f6dfd77cd643a1fba52cc168f316f265e004f0715"
+    },
+    {
+      "source": "fight1_subject3",
+      "start_frame": 10040,
+      "frames": 300,
+      "selection": "User-requested examples; same source intervals as prior audit",
+      "index": 3,
+      "video_start_s": 26.0,
+      "source_start_s": 200.8,
+      "source_end_s": 206.8,
+      "duration_s": 6.0,
+      "csv_sha256": "fef830a4d6f3e6781cd7941e80e32a692d2121a1f78b6db36af50816abc1637d"
+    },
+    {
+      "source": "fallAndGetUp2_subject3",
+      "start_frame": 7920,
+      "frames": 275,
+      "selection": "User-requested examples; same source intervals as prior audit",
+      "index": 4,
+      "video_start_s": 32.0,
+      "source_start_s": 158.4,
+      "source_end_s": 163.92,
+      "duration_s": 5.52,
+      "csv_sha256": "c82eb411a6c44c24b972baae06b2e88dbdecb5fe11e0a73f4c343929abff3cee"
+    }
+  ]
+}

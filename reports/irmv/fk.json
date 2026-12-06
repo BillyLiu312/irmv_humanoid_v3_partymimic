@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "scope": "Unmodified upstream PartyMimic CPU FK with real mjlab imports",
+  "samples": 16,
+  "joints": 25,
+  "total_mass_kg": 45.399461,
+  "max_position_error_m": 1.5544661269295545e-07,
+  "max_rotation_element_error": 1.573430885581928e-07
+}

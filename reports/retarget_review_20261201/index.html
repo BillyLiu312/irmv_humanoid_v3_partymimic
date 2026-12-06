@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>IRMV 动作复核</title>
+<style>body{font:16px system-ui,sans-serif;max-width:1280px;margin:32px auto;padding:0 20px;background:#f5f6f8;color:#1d2735}h1{font-size:26px}p{line-height:1.7}video{width:100%;background:#111;border-radius:10px}.card{background:white;border-radius:14px;padding:24px;margin:24px 0;box-shadow:0 2px 14px #00000008}.buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;margin-top:14px}button{text-align:left;border:1px solid #d9e1e8;border-radius:7px;padding:12px;background:#fff;color:inherit;cursor:pointer}button:hover{background:#edf4fa;border-color:#3679a8}button span{font-weight:bold;color:#3679a8}small{display:block;color:#657385;margin-top:5px}a{color:#236793}label{display:inline-flex;gap:8px;align-items:center;margin:10px 15px 0 0}</style>
+<h1>IRMV 重定向动作复核</h1>
+<p>左：G1 来源参考。右：IRMV 重定向结果。双肘标定 0°，根部高度直接来自 IK 输出；全部动作保留，未做筛除。视频为运动学播放，供你判断动作是否合适。</p>
+<div class="card"><h2>40 条总览 · 每条 2 秒</h2><p>按名称排序，各取完整动作中间的连续 2 秒。点击动作名称可跳转；完整动作没有被截短。</p>
+<video id="overview" controls preload="metadata" src="all_40_motions_2s_each.mp4"></video>
+<label>播放速度 <select data-player="overview"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+<div class="buttons"><button data-player="overview" data-start="0.0"><span>01</span> dance1_subject1 <small>源 64.74–66.74 秒</small></button>
+<button data-player="overview" data-start="2.0"><span>02</span> dance1_subject2 <small>源 64.74–66.74 秒</small></button>
+<button data-player="overview" data-start="4.0"><span>03</span> dance1_subject3 <small>源 64.74–66.74 秒</small></button>
+<button data-player="overview" data-start="6.0"><span>04</span> dance2_subject1 <small>源 111.84–113.84 秒</small></button>
+<button data-player="overview" data-start="8.0"><span>05</span> dance2_subject2 <small>源 111.84–113.84 秒</small></button>
+<button data-player="overview" data-start="10.0"><span>06</span> dance2_subject3 <small>源 111.84–113.84 秒</small></button>
+<button data-player="overview" data-start="12.0"><span>07</span> dance2_subject4 <small>源 111.84–113.84 秒</small></button>
+<button data-player="overview" data-start="14.0"><span>08</span> dance2_subject5 <small>源 111.84–113.84 秒</small></button>
+<button data-player="overview" data-start="16.0"><span>09</span> fallAndGetUp1_subject1 <small>源 83.10–85.10 秒</small></button>
+<button data-player="overview" data-start="18.0"><span>10</span> fallAndGetUp1_subject4 <small>源 83.10–85.10 秒</small></button>
+<button data-player="overview" data-start="20.0"><span>11</span> fallAndGetUp1_subject5 <small>源 83.10–85.10 秒</small></button>
+<button data-player="overview" data-start="22.0"><span>12</span> fallAndGetUp2_subject2 <small>源 80.96–82.96 秒</small></button>
+<button data-player="overview" data-start="24.0"><span>13</span> fallAndGetUp2_subject3 <small>源 80.96–82.96 秒</small></button>
+<button data-player="overview" data-start="26.0"><span>14</span> fallAndGetUp3_subject1 <small>源 50.08–52.08 秒</small></button>
+<button data-player="overview" data-start="28.0"><span>15</span> fight1_subject2 <small>源 121.44–123.44 秒</small></button>
+<button data-player="overview" data-start="30.0"><span>16</span> fight1_subject3 <small>源 121.44–123.44 秒</small></button>
+<button data-player="overview" data-start="32.0"><span>17</span> fight1_subject5 <small>源 121.44–123.44 秒</small></button>
+<button data-player="overview" data-start="34.0"><span>18</span> fightAndSports1_subject1 <small>源 121.56–123.56 秒</small></button>
+<button data-player="overview" data-start="36.0"><span>19</span> fightAndSports1_subject4 <small>源 121.56–123.56 秒</small></button>
+<button data-player="overview" data-start="38.0"><span>20</span> jumps1_subject1 <small>源 121.22–123.22 秒</small></button>
+<button data-player="overview" data-start="40.0"><span>21</span> jumps1_subject2 <small>源 121.22–123.22 秒</small></button>
+<button data-player="overview" data-start="42.0"><span>22</span> jumps1_subject5 <small>源 121.22–123.22 秒</small></button>
+<button data-player="overview" data-start="44.0"><span>23</span> run1_subject2 <small>源 117.90–119.90 秒</small></button>
+<button data-player="overview" data-start="46.0"><span>24</span> run1_subject5 <small>源 117.90–119.90 秒</small></button>
+<button data-player="overview" data-start="48.0"><span>25</span> run2_subject1 <small>源 121.40–123.40 秒</small></button>
+<button data-player="overview" data-start="50.0"><span>26</span> run2_subject4 <small>源 121.40–123.40 秒</small></button>
+<button data-player="overview" data-start="52.0"><span>27</span> sprint1_subject2 <small>源 135.56–137.56 秒</small></button>
+<button data-player="overview" data-start="54.0"><span>28</span> sprint1_subject4 <small>源 135.56–137.56 秒</small></button>
+<button data-player="overview" data-start="56.0"><span>29</span> walk1_subject1 <small>源 129.66–131.66 秒</small></button>
+<button data-player="overview" data-start="58.0"><span>30</span> walk1_subject2 <small>源 129.66–131.66 秒</small></button>
+<button data-player="overview" data-start="60.0"><span>31</span> walk1_subject5 <small>源 129.66–131.66 秒</small></button>
+<button data-player="overview" data-start="62.0"><span>32</span> walk2_subject1 <small>源 118.08–120.08 秒</small></button>
+<button data-player="overview" data-start="64.0"><span>33</span> walk2_subject3 <small>源 118.08–120.08 秒</small></button>
+<button data-player="overview" data-start="66.0"><span>34</span> walk2_subject4 <small>源 118.08–120.08 秒</small></button>
+<button data-player="overview" data-start="68.0"><span>35</span> walk3_subject1 <small>源 122.30–124.30 秒</small></button>
+<button data-player="overview" data-start="70.0"><span>36</span> walk3_subject2 <small>源 122.30–124.30 秒</small></button>
+<button data-player="overview" data-start="72.0"><span>37</span> walk3_subject3 <small>源 122.30–124.30 秒</small></button>
+<button data-player="overview" data-start="74.0"><span>38</span> walk3_subject4 <small>源 122.30–124.30 秒</small></button>
+<button data-player="overview" data-start="76.0"><span>39</span> walk3_subject5 <small>源 122.30–124.30 秒</small></button>
+<button data-player="overview" data-start="78.0"><span>40</span> walk4_subject1 <small>源 80.96–82.96 秒</small></button></div></div>
+<div class="card"><h2>此前讨论的区间 · G1 与 IRMV 对比</h2><p>保留源时间和地面高度，未添加模型高度修正。具体是来源动作还是重定向造成的问题，由你判读。</p>
+<video id="examples" controls preload="metadata" src="source_vs_irmv_examples.mp4"></video>
+<label>播放速度 <select data-player="examples"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+<div class="buttons"><button data-player="examples" data-start="0.0"><span>01</span> walk3_subject3 <small>源 173.20–193.20 秒</small></button>
+<button data-player="examples" data-start="20.0"><span>02</span> walk2_subject3 <small>源 180.90–186.90 秒</small></button>
+<button data-player="examples" data-start="26.0"><span>03</span> fight1_subject3 <small>源 200.80–206.80 秒</small></button>
+<button data-player="examples" data-start="32.0"><span>04</span> fallAndGetUp2_subject3 <small>源 158.40–163.92 秒</small></button></div></div>
+<p><a href="all_40_motions_2s_each.csv">总览源时间索引</a> · <a href="source_vs_irmv_examples.csv">例子源时间索引</a></p>
+<script>document.querySelectorAll('button[data-start]').forEach(b=>b.onclick=()=>{const v=document.getElementById(b.dataset.player);v.currentTime=Number(b.dataset.start);v.play();v.scrollIntoView({behavior:'smooth',block:'center'});});document.querySelectorAll('select').forEach(s=>s.onchange=()=>{document.getElementById(s.dataset.player).playbackRate=Number(s.value);});</script></html>

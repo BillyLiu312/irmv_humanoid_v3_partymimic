@@ -20,3 +20,15 @@ results/
 *.pdf
 # virtual environment
 .venv/
+
+# IRMV local dependencies, diagnostic output and superseded asset snapshots
+external/
+MUJOCO_LOG.TXT
+.ruff_cache/
+reports/**/before/
+reports/**/*.log
+reports/**/*.jsonl
+.env
+.env.*
+*.pem
+*.key

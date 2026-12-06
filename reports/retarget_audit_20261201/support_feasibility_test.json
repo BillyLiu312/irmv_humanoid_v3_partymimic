@@ -1,0 +1,1059 @@
+{
+  "scope": "10 Hz kinematic necessary-condition diagnostic; >5 cm whole-body gap sustained >=0.9 s and smoothed COM acceleration incompatible with free fall; not a full inverse-dynamics certificate",
+  "total_test_clips": 59,
+  "test_clips_failing_any_repeat": 18,
+  "sustained_unsupported_clips": 20,
+  "flagged_clips_failing_any_repeat": 11,
+  "clips": [
+    {
+      "name": "dance1_subject3__f000000_000721",
+      "source": "dance1_subject3",
+      "source_start_frame": 0,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        4.194032968330625,
+        5.075599472895449,
+        5.66395443595342
+      ],
+      "no_body_within_5cm_fraction": 0.5724137931034483,
+      "median_vertical_com_acceleration_m_s2": 0.002304696424195729,
+      "unsupported_nonballistic_intervals": [
+        {
+          "start_s": 0.0,
+          "end_s": 5.7,
+          "duration_s": 5.7,
+          "lowest_body_cm": 5.030087518382525
+        },
+        {
+          "start_s": 10.600000000000001,
+          "end_s": 11.8,
+          "duration_s": 1.2000000000000002,
+          "lowest_body_cm": 5.019355605467235
+        }
+      ]
+    },
+    {
+      "name": "dance1_subject3__f000800_001491",
+      "source": "dance1_subject3",
+      "source_start_frame": 800,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        3.737493448808682,
+        5.098195931908974,
+        5.8185481143507936
+      ],
+      "no_body_within_5cm_fraction": 0.5683453237410072,
+      "median_vertical_com_acceleration_m_s2": 0.01858851871361844,
+      "unsupported_nonballistic_intervals": [
+        {
+          "start_s": 0.7000000000000001,
+          "end_s": 3.4000000000000004,
+          "duration_s": 2.7,
+          "lowest_body_cm": 5.025622362884312
+        },
+        {
+          "start_s": 3.6,
+          "end_s": 6.7,
+          "duration_s": 3.1,
+          "lowest_body_cm": 5.072848836318783
+        }
+      ]
+    },
+    {
+      "name": "dance1_subject3__f001520_001696",
+      "source": "dance1_subject3",
+      "source_start_frame": 1520,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        4.769608036467586,
+        5.744953830385622,
+        7.522540034589641
+      ],
+      "no_body_within_5cm_fraction": 0.8888888888888888,
+      "median_vertical_com_acceleration_m_s2": -0.03843019939801762,
+      "unsupported_nonballistic_intervals": [
+        {
+          "start_s": 1.4000000000000001,
+          "end_s": 3.6,
+          "duration_s": 2.2,
+          "lowest_body_cm": 5.103401552161012
+        }
+      ]
+    },
+    {
+      "name": "dance1_subject3__f001725_002051",
+      "source": "dance1_subject3",
+      "source_start_frame": 1725,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        3.2207002897103263,
+        4.179932204215033,
+        5.19135099879475
+      ],
+      "no_body_within_5cm_fraction": 0.07575757575757576,
+      "median_vertical_com_acceleration_m_s2": 0.026119010479259575,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "dance1_subject3__f002080_002466",
+      "source": "dance1_subject3",
+      "source_start_frame": 2080,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        3.0608223821236766,
+        4.642794707781544,
+        5.8583802621462375
+      ],
+      "no_body_within_5cm_fraction": 0.34615384615384615,
+      "median_vertical_com_acceleration_m_s2": 0.03224243783537667,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "dance1_subject3__f002550_002741",
+      "source": "dance1_subject3",
+      "source_start_frame": 2550,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        1.050085524085544,
+        3.3718535846753177,
+        5.13048343091617
+      ],
+      "no_body_within_5cm_fraction": 0.07692307692307693,
+      "median_vertical_com_acceleration_m_s2": 0.022859630048333246,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "dance1_subject3__f002825_004231",
+      "source": "dance1_subject3",
+      "source_start_frame": 2825,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        1.9190227362792176,
+        4.085985391568093,
+        5.372000313359045
+      ],
+      "no_body_within_5cm_fraction": 0.13829787234042554,
+      "median_vertical_com_acceleration_m_s2": -0.004186892406988885,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "dance1_subject3__f004265_005236",
+      "source": "dance1_subject3",
+      "source_start_frame": 4265,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        1.942945065987542,
+        3.7445398421034013,
+        5.51996799782802
+      ],
+      "no_body_within_5cm_fraction": 0.18461538461538463,
+      "median_vertical_com_acceleration_m_s2": 0.00043846926381241325,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "dance1_subject3__f005265_006574",
+      "source": "dance1_subject3",
+      "source_start_frame": 5265,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        1.5652964846418023,
+        3.8654336126366684,
+        5.3044056162555195
+      ],
+      "no_body_within_5cm_fraction": 0.1297709923664122,
+      "median_vertical_com_acceleration_m_s2": -0.00023081786454492992,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "dance2_subject3__f000000_008151",
+      "source": "dance2_subject3",
+      "source_start_frame": 0,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        1.4765543664980145,
+        3.22341602897352,
+        4.807632566047
+      ],
+      "no_body_within_5cm_fraction": 0.04230533415082771,
+      "median_vertical_com_acceleration_m_s2": 0.0031079894224033122,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "dance2_subject3__f008180_008291",
+      "source": "dance2_subject3",
+      "source_start_frame": 8180,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        -0.26191268222830993,
+        1.6464469076805703,
+        2.1406811265825807
+      ],
+      "no_body_within_5cm_fraction": 0.0,
+      "median_vertical_com_acceleration_m_s2": -0.1006599578162517,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "dance2_subject3__f009015_010316",
+      "source": "dance2_subject3",
+      "source_start_frame": 9015,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        2.204302935541863,
+        3.1646803372985213,
+        4.202810618761483
+      ],
+      "no_body_within_5cm_fraction": 0.007662835249042145,
+      "median_vertical_com_acceleration_m_s2": 0.01257124918514485,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "dance2_subject3__f010530_010921",
+      "source": "dance2_subject3",
+      "source_start_frame": 10530,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        -0.1368429816944066,
+        2.0714512833687273,
+        3.6643606390281325
+      ],
+      "no_body_within_5cm_fraction": 0.0,
+      "median_vertical_com_acceleration_m_s2": 0.010767674037041486,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "dance2_subject3__f010950_011284",
+      "source": "dance2_subject3",
+      "source_start_frame": 10950,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        2.085606206967401,
+        3.4850518523742906,
+        4.283870768284048
+      ],
+      "no_body_within_5cm_fraction": 0.0,
+      "median_vertical_com_acceleration_m_s2": 0.0014239995660449978,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "fallAndGetUp2_subject3__f000000_000321",
+      "source": "fallAndGetUp2_subject3",
+      "source_start_frame": 0,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        -1.080832153682352,
+        4.304058851628905,
+        4.742008465469467
+      ],
+      "no_body_within_5cm_fraction": 0.0,
+      "median_vertical_com_acceleration_m_s2": 0.004509033736847856,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "fallAndGetUp2_subject3__f000365_000466",
+      "source": "fallAndGetUp2_subject3",
+      "source_start_frame": 365,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        -1.8754327259118477,
+        0.5036090251358996,
+        0.8064731341053246
+      ],
+      "no_body_within_5cm_fraction": 0.0,
+      "median_vertical_com_acceleration_m_s2": 0.007635005503069225,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "fallAndGetUp2_subject3__f000520_000681",
+      "source": "fallAndGetUp2_subject3",
+      "source_start_frame": 520,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        -1.2624211444563278,
+        -0.23499210274235405,
+        4.161796921366997
+      ],
+      "no_body_within_5cm_fraction": 0.0,
+      "median_vertical_com_acceleration_m_s2": -0.017866996893522724,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "fallAndGetUp2_subject3__f000765_001041",
+      "source": "fallAndGetUp2_subject3",
+      "source_start_frame": 765,
+      "failure_fraction": 1.0,
+      "body_minimum_z_cm": [
+        0.9073793381165922,
+        3.386296234287838,
+        12.186960983786925
+      ],
+      "no_body_within_5cm_fraction": 0.17857142857142858,
+      "median_vertical_com_acceleration_m_s2": -0.0903120227676435,
+      "unsupported_nonballistic_intervals": [
+        {
+          "start_s": 0.2,
+          "end_s": 1.2000000000000002,
+          "duration_s": 1.0,
+          "lowest_body_cm": 5.041384958830347
+        }
+      ]
+    },
+    {
+      "name": "fallAndGetUp2_subject3__f001545_001851",
+      "source": "fallAndGetUp2_subject3",
+      "source_start_frame": 1545,
+      "failure_fraction": 1.0,
+      "body_minimum_z_cm": [
+        -0.3341348668136771,
+        1.8260132695174607,
+        3.76592885224903
+      ],
+      "no_body_within_5cm_fraction": 0.0,
+      "median_vertical_com_acceleration_m_s2": -0.01740711302539577,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "fallAndGetUp2_subject3__f002090_002411",
+      "source": "fallAndGetUp2_subject3",
+      "source_start_frame": 2090,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        -0.3390590670257041,
+        3.6025620013971276,
+        4.678690529396234
+      ],
+      "no_body_within_5cm_fraction": 0.03076923076923077,
+      "median_vertical_com_acceleration_m_s2": -0.03345452092886303,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "fallAndGetUp2_subject3__f002660_003046",
+      "source": "fallAndGetUp2_subject3",
+      "source_start_frame": 2660,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        0.8280039912409513,
+        3.561136849366491,
+        4.6219375122662525
+      ],
+      "no_body_within_5cm_fraction": 0.05128205128205128,
+      "median_vertical_com_acceleration_m_s2": -0.0057179037625758045,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "fallAndGetUp2_subject3__f003130_003306",
+      "source": "fallAndGetUp2_subject3",
+      "source_start_frame": 3130,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        -0.8165366470312568,
+        2.899563848804341,
+        3.9301922652375674
+      ],
+      "no_body_within_5cm_fraction": 0.0,
+      "median_vertical_com_acceleration_m_s2": -0.23180628876723886,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "fallAndGetUp2_subject3__f003545_003736",
+      "source": "fallAndGetUp2_subject3",
+      "source_start_frame": 3545,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        -1.0430458088192758,
+        3.1963152222043942,
+        5.557713275868891
+      ],
+      "no_body_within_5cm_fraction": 0.15384615384615385,
+      "median_vertical_com_acceleration_m_s2": -0.06964077556547466,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "fallAndGetUp2_subject3__f003790_003901",
+      "source": "fallAndGetUp2_subject3",
+      "source_start_frame": 3790,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        -1.5067498919495115,
+        -0.5601864066178894,
+        5.898916369265954
+      ],
+      "no_body_within_5cm_fraction": 0.08695652173913043,
+      "median_vertical_com_acceleration_m_s2": 0.22638662460210537,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "fallAndGetUp2_subject3__f003930_004116",
+      "source": "fallAndGetUp2_subject3",
+      "source_start_frame": 3930,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        -0.5627661771412288,
+        3.295562914604901,
+        5.99498406476269
+      ],
+      "no_body_within_5cm_fraction": 0.18421052631578946,
+      "median_vertical_com_acceleration_m_s2": -0.03144568792649394,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "fallAndGetUp2_subject3__f004285_004506",
+      "source": "fallAndGetUp2_subject3",
+      "source_start_frame": 4285,
+      "failure_fraction": 1.0,
+      "body_minimum_z_cm": [
+        0.9197343638987966,
+        3.2095724821050524,
+        5.1859647311811745
+      ],
+      "no_body_within_5cm_fraction": 0.06666666666666667,
+      "median_vertical_com_acceleration_m_s2": -0.10042643467121004,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "fallAndGetUp2_subject3__f004870_005151",
+      "source": "fallAndGetUp2_subject3",
+      "source_start_frame": 4870,
+      "failure_fraction": 1.0,
+      "body_minimum_z_cm": [
+        1.6499913312176464,
+        3.448574525018781,
+        4.153585634800074
+      ],
+      "no_body_within_5cm_fraction": 0.03508771929824561,
+      "median_vertical_com_acceleration_m_s2": -0.03959234290653235,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "fallAndGetUp2_subject3__f005630_005981",
+      "source": "fallAndGetUp2_subject3",
+      "source_start_frame": 5630,
+      "failure_fraction": 1.0,
+      "body_minimum_z_cm": [
+        2.3665670090203084,
+        3.628689994744684,
+        14.135726681949837
+      ],
+      "no_body_within_5cm_fraction": 0.23943661971830985,
+      "median_vertical_com_acceleration_m_s2": -0.029969426520879194,
+      "unsupported_nonballistic_intervals": [
+        {
+          "start_s": 5.5,
+          "end_s": 7.1000000000000005,
+          "duration_s": 1.6,
+          "lowest_body_cm": 5.192061972661632
+        }
+      ]
+    },
+    {
+      "name": "fallAndGetUp2_subject3__f006375_006606",
+      "source": "fallAndGetUp2_subject3",
+      "source_start_frame": 6375,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        2.1536730412430978,
+        3.2864970221205296,
+        4.57445867990383
+      ],
+      "no_body_within_5cm_fraction": 0.02127659574468085,
+      "median_vertical_com_acceleration_m_s2": -0.01485165497489449,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "fallAndGetUp2_subject3__f007135_007446",
+      "source": "fallAndGetUp2_subject3",
+      "source_start_frame": 7135,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        1.5719238538085096,
+        3.238895910975352,
+        6.483972659684434
+      ],
+      "no_body_within_5cm_fraction": 0.09523809523809523,
+      "median_vertical_com_acceleration_m_s2": -0.08584253118237606,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "fallAndGetUp2_subject3__f007920_008196",
+      "source": "fallAndGetUp2_subject3",
+      "source_start_frame": 7920,
+      "failure_fraction": 1.0,
+      "body_minimum_z_cm": [
+        -1.6771833889168386,
+        2.025703497412027,
+        4.046922906333547
+      ],
+      "no_body_within_5cm_fraction": 0.0,
+      "median_vertical_com_acceleration_m_s2": -0.022869586931036134,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "fight1_subject3__f000000_000136",
+      "source": "fight1_subject3",
+      "source_start_frame": 0,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        5.197925214177185,
+        5.2660298684760125,
+        5.4049169297322655
+      ],
+      "no_body_within_5cm_fraction": 1.0,
+      "median_vertical_com_acceleration_m_s2": 0.0018255704331203715,
+      "unsupported_nonballistic_intervals": [
+        {
+          "start_s": 0.0,
+          "end_s": 2.8000000000000003,
+          "duration_s": 2.8000000000000003,
+          "lowest_body_cm": 5.186171444258808
+        }
+      ]
+    },
+    {
+      "name": "fight1_subject3__f001315_001846",
+      "source": "fight1_subject3",
+      "source_start_frame": 1315,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        1.7060969227410887,
+        3.83014243248233,
+        5.892962637455559
+      ],
+      "no_body_within_5cm_fraction": 0.102803738317757,
+      "median_vertical_com_acceleration_m_s2": -0.039755057254743265,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "fight1_subject3__f003310_003606",
+      "source": "fight1_subject3",
+      "source_start_frame": 3310,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        4.349266984582889,
+        5.508209680103176,
+        6.438783640705649
+      ],
+      "no_body_within_5cm_fraction": 0.85,
+      "median_vertical_com_acceleration_m_s2": -0.007325953476035596,
+      "unsupported_nonballistic_intervals": [
+        {
+          "start_s": 0.0,
+          "end_s": 1.4000000000000001,
+          "duration_s": 1.4000000000000001,
+          "lowest_body_cm": 5.191787484810332
+        },
+        {
+          "start_s": 1.5,
+          "end_s": 3.3000000000000003,
+          "duration_s": 1.8,
+          "lowest_body_cm": 5.058705367544002
+        }
+      ]
+    },
+    {
+      "name": "fight1_subject3__f003735_004061",
+      "source": "fight1_subject3",
+      "source_start_frame": 3735,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        3.0303452080551128,
+        4.52132378044711,
+        6.349453063926538
+      ],
+      "no_body_within_5cm_fraction": 0.3787878787878788,
+      "median_vertical_com_acceleration_m_s2": 0.04730014504446611,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "fight1_subject3__f004205_004321",
+      "source": "fight1_subject3",
+      "source_start_frame": 4205,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        4.018369454982808,
+        4.942937831927192,
+        6.159653466770239
+      ],
+      "no_body_within_5cm_fraction": 0.4166666666666667,
+      "median_vertical_com_acceleration_m_s2": 0.12314273353224459,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "fight1_subject3__f004360_006086",
+      "source": "fight1_subject3",
+      "source_start_frame": 4360,
+      "failure_fraction": 1.0,
+      "body_minimum_z_cm": [
+        3.1049399727727227,
+        4.812483697742842,
+        5.934678497872474
+      ],
+      "no_body_within_5cm_fraction": 0.4046242774566474,
+      "median_vertical_com_acceleration_m_s2": 0.002096977836368308,
+      "unsupported_nonballistic_intervals": [
+        {
+          "start_s": 2.8000000000000003,
+          "end_s": 4.6000000000000005,
+          "duration_s": 1.8,
+          "lowest_body_cm": 5.091277752100959
+        },
+        {
+          "start_s": 9.600000000000001,
+          "end_s": 10.5,
+          "duration_s": 0.9,
+          "lowest_body_cm": 5.098908024831916
+        },
+        {
+          "start_s": 12.3,
+          "end_s": 14.5,
+          "duration_s": 2.2,
+          "lowest_body_cm": 5.035090556400386
+        }
+      ]
+    },
+    {
+      "name": "fight1_subject3__f006175_006486",
+      "source": "fight1_subject3",
+      "source_start_frame": 6175,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        2.0085331375058435,
+        3.781496136799828,
+        7.600231539848255
+      ],
+      "no_body_within_5cm_fraction": 0.23809523809523808,
+      "median_vertical_com_acceleration_m_s2": -0.007066698685738948,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "fight1_subject3__f006715_007166",
+      "source": "fight1_subject3",
+      "source_start_frame": 6715,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        2.690517693866293,
+        4.206727095744116,
+        5.480840820887386
+      ],
+      "no_body_within_5cm_fraction": 0.21978021978021978,
+      "median_vertical_com_acceleration_m_s2": 0.011393798426726498,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "fight1_subject3__f007210_008456",
+      "source": "fight1_subject3",
+      "source_start_frame": 7210,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        2.4699114830408333,
+        5.303595014885783,
+        7.803336040537651
+      ],
+      "no_body_within_5cm_fraction": 0.6,
+      "median_vertical_com_acceleration_m_s2": 0.01712610139797699,
+      "unsupported_nonballistic_intervals": [
+        {
+          "start_s": 8.200000000000001,
+          "end_s": 9.1,
+          "duration_s": 0.9,
+          "lowest_body_cm": 5.29062505567432
+        },
+        {
+          "start_s": 22.200000000000003,
+          "end_s": 23.6,
+          "duration_s": 1.4000000000000001,
+          "lowest_body_cm": 5.185700966184676
+        },
+        {
+          "start_s": 23.700000000000003,
+          "end_s": 24.6,
+          "duration_s": 0.9,
+          "lowest_body_cm": 5.017141968450119
+        }
+      ]
+    },
+    {
+      "name": "fight1_subject3__f008485_008891",
+      "source": "fight1_subject3",
+      "source_start_frame": 8485,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        2.5102306242802617,
+        4.8751267344532,
+        6.192743747595745
+      ],
+      "no_body_within_5cm_fraction": 0.43902439024390244,
+      "median_vertical_com_acceleration_m_s2": -0.05365514897893747,
+      "unsupported_nonballistic_intervals": [
+        {
+          "start_s": 0.1,
+          "end_s": 1.2000000000000002,
+          "duration_s": 1.1,
+          "lowest_body_cm": 5.2362365060565
+        },
+        {
+          "start_s": 1.7000000000000002,
+          "end_s": 2.8000000000000003,
+          "duration_s": 1.1,
+          "lowest_body_cm": 5.002814783017957
+        }
+      ]
+    },
+    {
+      "name": "fight1_subject3__f009210_010006",
+      "source": "fight1_subject3",
+      "source_start_frame": 9210,
+      "failure_fraction": 0.333,
+      "body_minimum_z_cm": [
+        2.5408782842546875,
+        5.2126479487506785,
+        7.380802894361863
+      ],
+      "no_body_within_5cm_fraction": 0.56875,
+      "median_vertical_com_acceleration_m_s2": -0.013506349758731995,
+      "unsupported_nonballistic_intervals": [
+        {
+          "start_s": 2.7,
+          "end_s": 4.0,
+          "duration_s": 1.3,
+          "lowest_body_cm": 5.0048756521446025
+        },
+        {
+          "start_s": 4.1000000000000005,
+          "end_s": 5.9,
+          "duration_s": 1.8,
+          "lowest_body_cm": 5.296224300054384
+        },
+        {
+          "start_s": 8.5,
+          "end_s": 10.700000000000001,
+          "duration_s": 2.2,
+          "lowest_body_cm": 5.111134788558687
+        }
+      ]
+    },
+    {
+      "name": "fight1_subject3__f010040_010156",
+      "source": "fight1_subject3",
+      "source_start_frame": 10040,
+      "failure_fraction": 1.0,
+      "body_minimum_z_cm": [
+        10.21096685706538,
+        12.866118252954687,
+        15.978645110117451
+      ],
+      "no_body_within_5cm_fraction": 1.0,
+      "median_vertical_com_acceleration_m_s2": -0.021537485779738845,
+      "unsupported_nonballistic_intervals": [
+        {
+          "start_s": 0.0,
+          "end_s": 2.4000000000000004,
+          "duration_s": 2.4000000000000004,
+          "lowest_body_cm": 9.900381958907198
+        }
+      ]
+    },
+    {
+      "name": "fight1_subject3__f010205_010826",
+      "source": "fight1_subject3",
+      "source_start_frame": 10205,
+      "failure_fraction": 0.333,
+      "body_minimum_z_cm": [
+        0.48056839073006213,
+        3.861471169193157,
+        6.437069643820512
+      ],
+      "no_body_within_5cm_fraction": 0.248,
+      "median_vertical_com_acceleration_m_s2": -0.03276778769823685,
+      "unsupported_nonballistic_intervals": [
+        {
+          "start_s": 4.2,
+          "end_s": 6.0,
+          "duration_s": 1.8,
+          "lowest_body_cm": 5.149040209068357
+        }
+      ]
+    },
+    {
+      "name": "fight1_subject3__f010905_011161",
+      "source": "fight1_subject3",
+      "source_start_frame": 10905,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        0.6304613657568647,
+        3.8682659705027556,
+        6.371477933602974
+      ],
+      "no_body_within_5cm_fraction": 0.3076923076923077,
+      "median_vertical_com_acceleration_m_s2": -0.04036579341703528,
+      "unsupported_nonballistic_intervals": [
+        {
+          "start_s": 0.5,
+          "end_s": 1.6,
+          "duration_s": 1.1,
+          "lowest_body_cm": 5.1314749736353304
+        }
+      ]
+    },
+    {
+      "name": "fight1_subject3__f011705_012244",
+      "source": "fight1_subject3",
+      "source_start_frame": 11705,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        1.9986716606390498,
+        4.255289778153045,
+        6.879221457070968
+      ],
+      "no_body_within_5cm_fraction": 0.28703703703703703,
+      "median_vertical_com_acceleration_m_s2": 0.03536706362231004,
+      "unsupported_nonballistic_intervals": [
+        {
+          "start_s": 5.2,
+          "end_s": 6.300000000000001,
+          "duration_s": 1.1,
+          "lowest_body_cm": 5.057108827277614
+        }
+      ]
+    },
+    {
+      "name": "walk2_subject3__f000000_007161",
+      "source": "walk2_subject3",
+      "source_start_frame": 0,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        0.3362904430075245,
+        2.3218435246008937,
+        3.817214476112577
+      ],
+      "no_body_within_5cm_fraction": 0.0013956734124214933,
+      "median_vertical_com_acceleration_m_s2": -0.0012913024214902258,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "walk2_subject3__f007190_008851",
+      "source": "walk2_subject3",
+      "source_start_frame": 7190,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        -0.539668787065998,
+        2.267776206562687,
+        4.6810892022793915
+      ],
+      "no_body_within_5cm_fraction": 0.03003003003003003,
+      "median_vertical_com_acceleration_m_s2": 0.005830598941044096,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "walk2_subject3__f009045_009276",
+      "source": "walk2_subject3",
+      "source_start_frame": 9045,
+      "failure_fraction": 1.0,
+      "body_minimum_z_cm": [
+        -0.9227433490839732,
+        0.1737362453659696,
+        2.73850134753892
+      ],
+      "no_body_within_5cm_fraction": 0.0,
+      "median_vertical_com_acceleration_m_s2": -0.06365900916668343,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "walk2_subject3__f009480_009756",
+      "source": "walk2_subject3",
+      "source_start_frame": 9480,
+      "failure_fraction": 0.333,
+      "body_minimum_z_cm": [
+        -0.6181956913642848,
+        1.0902238236852322,
+        3.0232070173357743
+      ],
+      "no_body_within_5cm_fraction": 0.017857142857142856,
+      "median_vertical_com_acceleration_m_s2": -0.034511294888409816,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "walk2_subject3__f010215_011909",
+      "source": "walk2_subject3",
+      "source_start_frame": 10215,
+      "failure_fraction": 0.333,
+      "body_minimum_z_cm": [
+        0.6067236670742256,
+        2.673152621996616,
+        4.156598752807489
+      ],
+      "no_body_within_5cm_fraction": 0.0029498525073746312,
+      "median_vertical_com_acceleration_m_s2": -0.006521832765927327,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "walk3_subject3__f000000_006281",
+      "source": "walk3_subject3",
+      "source_start_frame": 0,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        1.559910822172882,
+        3.0060303721189183,
+        4.061932570407735
+      ],
+      "no_body_within_5cm_fraction": 0.002386634844868735,
+      "median_vertical_com_acceleration_m_s2": -0.005603435804232948,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "walk3_subject3__f007520_008631",
+      "source": "walk3_subject3",
+      "source_start_frame": 7520,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        1.465162682605585,
+        3.1437217146179695,
+        7.403552768168512
+      ],
+      "no_body_within_5cm_fraction": 0.08071748878923767,
+      "median_vertical_com_acceleration_m_s2": -0.01164089657550793,
+      "unsupported_nonballistic_intervals": []
+    },
+    {
+      "name": "walk3_subject3__f008660_009686",
+      "source": "walk3_subject3",
+      "source_start_frame": 8660,
+      "failure_fraction": 1.0,
+      "body_minimum_z_cm": [
+        12.591228238362037,
+        16.67150890844726,
+        19.215236492354844
+      ],
+      "no_body_within_5cm_fraction": 0.9951456310679612,
+      "median_vertical_com_acceleration_m_s2": -0.017199077324119683,
+      "unsupported_nonballistic_intervals": [
+        {
+          "start_s": 0.0,
+          "end_s": 20.5,
+          "duration_s": 20.5,
+          "lowest_body_cm": 5.363811871670382
+        }
+      ]
+    },
+    {
+      "name": "walk3_subject3__f009930_010041",
+      "source": "walk3_subject3",
+      "source_start_frame": 9930,
+      "failure_fraction": 1.0,
+      "body_minimum_z_cm": [
+        3.0564407526142188,
+        8.368674940767418,
+        14.60127053150264
+      ],
+      "no_body_within_5cm_fraction": 0.782608695652174,
+      "median_vertical_com_acceleration_m_s2": -0.15502627469624197,
+      "unsupported_nonballistic_intervals": [
+        {
+          "start_s": 0.1,
+          "end_s": 1.9000000000000001,
+          "duration_s": 1.8,
+          "lowest_body_cm": 5.928548176365411
+        }
+      ]
+    },
+    {
+      "name": "walk3_subject3__f010160_010311",
+      "source": "walk3_subject3",
+      "source_start_frame": 10160,
+      "failure_fraction": 1.0,
+      "body_minimum_z_cm": [
+        3.0657071151831445,
+        7.888841647270234,
+        9.729447768519957
+      ],
+      "no_body_within_5cm_fraction": 0.8709677419354839,
+      "median_vertical_com_acceleration_m_s2": -0.08466997762143469,
+      "unsupported_nonballistic_intervals": [
+        {
+          "start_s": 0.30000000000000004,
+          "end_s": 3.0,
+          "duration_s": 2.7,
+          "lowest_body_cm": 5.038282689999734
+        }
+      ]
+    },
+    {
+      "name": "walk3_subject3__f010350_010531",
+      "source": "walk3_subject3",
+      "source_start_frame": 10350,
+      "failure_fraction": 1.0,
+      "body_minimum_z_cm": [
+        3.907826196956026,
+        8.831013451565717,
+        9.767646044772087
+      ],
+      "no_body_within_5cm_fraction": 0.918918918918919,
+      "median_vertical_com_acceleration_m_s2": -0.07066037882300602,
+      "unsupported_nonballistic_intervals": [
+        {
+          "start_s": 0.1,
+          "end_s": 3.5,
+          "duration_s": 3.4000000000000004,
+          "lowest_body_cm": 5.167067484635404
+        }
+      ]
+    },
+    {
+      "name": "walk3_subject3__f010695_012146",
+      "source": "walk3_subject3",
+      "source_start_frame": 10695,
+      "failure_fraction": 1.0,
+      "body_minimum_z_cm": [
+        2.8037153977736375,
+        8.349141654762434,
+        12.155601284745462
+      ],
+      "no_body_within_5cm_fraction": 0.8316151202749141,
+      "median_vertical_com_acceleration_m_s2": 0.0009743145051398505,
+      "unsupported_nonballistic_intervals": [
+        {
+          "start_s": 0.30000000000000004,
+          "end_s": 14.0,
+          "duration_s": 13.700000000000001,
+          "lowest_body_cm": 5.034768045547003
+        },
+        {
+          "start_s": 16.1,
+          "end_s": 18.6,
+          "duration_s": 2.5,
+          "lowest_body_cm": 5.097617538453203
+        },
+        {
+          "start_s": 19.5,
+          "end_s": 23.200000000000003,
+          "duration_s": 3.7,
+          "lowest_body_cm": 5.487503903973797
+        },
+        {
+          "start_s": 23.700000000000003,
+          "end_s": 25.5,
+          "duration_s": 1.8,
+          "lowest_body_cm": 5.231178067970093
+        },
+        {
+          "start_s": 26.3,
+          "end_s": 28.8,
+          "duration_s": 2.5,
+          "lowest_body_cm": 5.39198250700951
+        }
+      ]
+    },
+    {
+      "name": "walk3_subject3__f012175_012331",
+      "source": "walk3_subject3",
+      "source_start_frame": 12175,
+      "failure_fraction": 0,
+      "body_minimum_z_cm": [
+        -2.511365602937538,
+        0.47816449329483957,
+        2.6918803604306873
+      ],
+      "no_body_within_5cm_fraction": 0.0,
+      "median_vertical_com_acceleration_m_s2": -0.1479957339478163,
+      "unsupported_nonballistic_intervals": []
+    }
+  ]
+}

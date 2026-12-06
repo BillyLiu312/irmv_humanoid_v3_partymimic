@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "motion_dir": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/data/r2r_output/lafan_raw_v2",
+  "clips": 40,
+  "frames": 441140,
+  "fps": 50,
+  "joints": 25,
+  "loadable": true,
+  "hashes_match_manifest": true,
+  "training_launched": false,
+  "cuda_available": true,
+  "training_script_default": "data/r2r_output/lafan_raw_v2",
+  "user_accepts_all_motions": true
+}

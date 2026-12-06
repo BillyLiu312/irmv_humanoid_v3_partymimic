@@ -1,0 +1,6 @@
+{
+  "training_motions_unchanged": true,
+  "robot_assets_and_policy_source_unchanged": true,
+  "final_checkpoint_unchanged": true,
+  "scope": "Diagnostic files and videos only; no retraining"
+}

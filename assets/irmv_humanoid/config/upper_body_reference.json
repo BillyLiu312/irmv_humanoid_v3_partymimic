@@ -1,0 +1,40 @@
+{
+  "source": "Explicit user instructions: neck/arms use 6020, waist uses 8520 and bounded +/-90 degrees; all upper-body default positions zero; Kp=25, Kd=1, effort=50 Nm, velocity=30 rad/s; latest user correction: waist Kp70/Kd2",
+  "joint_names": [
+    "torso_yaw",
+    "neck_yaw",
+    "neck_pitch",
+    "left_shoulder_pitch",
+    "left_shoulder_roll",
+    "left_shoulder_yaw",
+    "left_elbow",
+    "left_forearm_yaw",
+    "left_forearm_roll",
+    "right_shoulder_pitch",
+    "right_shoulder_roll",
+    "right_shoulder_yaw",
+    "right_elbow",
+    "right_forearm_yaw",
+    "right_forearm_roll"
+  ],
+  "armature_constant": "ARMATURE_6020",
+  "parameters": {
+    "stiffness": 25.0,
+    "damping": 1.0,
+    "effort": 50.0,
+    "velocity": 30.0,
+    "default_pos": 0.0
+  },
+  "joint_overrides": {
+    "torso_yaw": {
+      "armature_constant": "ARMATURE_8520",
+      "joint_type": "revolute",
+      "parameters": {
+        "lower": -1.5707963267948966,
+        "upper": 1.5707963267948966,
+        "stiffness": 70.0,
+        "damping": 2.0
+      }
+    }
+  }
+}

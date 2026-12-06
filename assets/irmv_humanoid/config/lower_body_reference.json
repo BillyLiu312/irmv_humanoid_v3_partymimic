@@ -1,0 +1,276 @@
+{
+  "source": "irmv_v3.py",
+  "source_sha256": "15e654bb0a451789edf6cb620de480e573b7d21abeac598843a35693b01a5136",
+  "initial_root_height_m": 0.75,
+  "joints": {
+    "left_hip_pitch": {
+      "default_pos": -0.3,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "stiffness": 80.0,
+      "damping": 3.0,
+      "armature": 0.125579552
+    },
+    "left_hip_roll": {
+      "default_pos": 0.0,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "stiffness": 80.0,
+      "damping": 3.0,
+      "armature": 0.125579552
+    },
+    "left_hip_yaw": {
+      "default_pos": 0.0,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "stiffness": 70.0,
+      "damping": 2.0,
+      "armature": 0.125579552
+    },
+    "left_knee": {
+      "default_pos": 0.6,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "stiffness": 70.0,
+      "damping": 0.5,
+      "armature": 0.125579552
+    },
+    "right_hip_pitch": {
+      "default_pos": -0.3,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "stiffness": 80.0,
+      "damping": 3.0,
+      "armature": 0.125579552
+    },
+    "right_hip_roll": {
+      "default_pos": 0.0,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "stiffness": 80.0,
+      "damping": 3.0,
+      "armature": 0.125579552
+    },
+    "right_hip_yaw": {
+      "default_pos": 0.0,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "stiffness": 70.0,
+      "damping": 2.0,
+      "armature": 0.125579552
+    },
+    "right_knee": {
+      "default_pos": 0.6,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "stiffness": 70.0,
+      "damping": 0.5,
+      "armature": 0.125579552
+    },
+    "left_ankle_pitch": {
+      "default_pos": -0.3,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "stiffness": 40.0,
+      "damping": 1.0,
+      "armature": 0.0716121192
+    },
+    "left_ankle_roll": {
+      "default_pos": 0.0,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "stiffness": 40.0,
+      "damping": 1.0,
+      "armature": 0.0716121192
+    },
+    "right_ankle_pitch": {
+      "default_pos": -0.3,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "stiffness": 40.0,
+      "damping": 1.0,
+      "armature": 0.0716121192
+    },
+    "right_ankle_roll": {
+      "default_pos": 0.0,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "stiffness": 40.0,
+      "damping": 1.0,
+      "armature": 0.0716121192
+    },
+    "torso_yaw": {
+      "stiffness": 70.0,
+      "damping": 2.0,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "default_pos": 0.0,
+      "armature": 0.125579552,
+      "lower": -1.5707963267948966,
+      "upper": 1.5707963267948966
+    },
+    "neck_yaw": {
+      "stiffness": 25.0,
+      "damping": 1.0,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "default_pos": 0.0,
+      "armature": 0.0358060596
+    },
+    "neck_pitch": {
+      "stiffness": 25.0,
+      "damping": 1.0,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "default_pos": 0.0,
+      "armature": 0.0358060596
+    },
+    "left_shoulder_pitch": {
+      "stiffness": 25.0,
+      "damping": 1.0,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "default_pos": 0.0,
+      "armature": 0.0358060596
+    },
+    "left_shoulder_roll": {
+      "stiffness": 25.0,
+      "damping": 1.0,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "default_pos": 0.0,
+      "armature": 0.0358060596
+    },
+    "left_shoulder_yaw": {
+      "stiffness": 25.0,
+      "damping": 1.0,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "default_pos": 0.0,
+      "armature": 0.0358060596
+    },
+    "left_elbow": {
+      "stiffness": 25.0,
+      "damping": 1.0,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "default_pos": 0.0,
+      "armature": 0.0358060596
+    },
+    "left_forearm_yaw": {
+      "stiffness": 25.0,
+      "damping": 1.0,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "default_pos": 0.0,
+      "armature": 0.0358060596
+    },
+    "left_forearm_roll": {
+      "stiffness": 25.0,
+      "damping": 1.0,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "default_pos": 0.0,
+      "armature": 0.0358060596
+    },
+    "right_shoulder_pitch": {
+      "stiffness": 25.0,
+      "damping": 1.0,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "default_pos": 0.0,
+      "armature": 0.0358060596
+    },
+    "right_shoulder_roll": {
+      "stiffness": 25.0,
+      "damping": 1.0,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "default_pos": 0.0,
+      "armature": 0.0358060596
+    },
+    "right_shoulder_yaw": {
+      "stiffness": 25.0,
+      "damping": 1.0,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "default_pos": 0.0,
+      "armature": 0.0358060596
+    },
+    "right_elbow": {
+      "stiffness": 25.0,
+      "damping": 1.0,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "default_pos": 0.0,
+      "armature": 0.0358060596
+    },
+    "right_forearm_yaw": {
+      "stiffness": 25.0,
+      "damping": 1.0,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "default_pos": 0.0,
+      "armature": 0.0358060596
+    },
+    "right_forearm_roll": {
+      "stiffness": 25.0,
+      "damping": 1.0,
+      "effort": 50.0,
+      "velocity": 30.0,
+      "default_pos": 0.0,
+      "armature": 0.0358060596
+    }
+  },
+  "groups": [
+    {
+      "group": "legs",
+      "joints": [
+        "left_hip_pitch",
+        "left_hip_roll",
+        "left_hip_yaw",
+        "left_knee",
+        "right_hip_pitch",
+        "right_hip_roll",
+        "right_hip_yaw",
+        "right_knee"
+      ]
+    },
+    {
+      "group": "feet",
+      "joints": [
+        "left_ankle_pitch",
+        "left_ankle_roll",
+        "right_ankle_pitch",
+        "right_ankle_roll"
+      ]
+    },
+    {
+      "group": "upper_body_user",
+      "joints": [
+        "torso_yaw",
+        "neck_yaw",
+        "neck_pitch",
+        "left_shoulder_pitch",
+        "left_shoulder_roll",
+        "left_shoulder_yaw",
+        "left_elbow",
+        "left_forearm_yaw",
+        "left_forearm_roll",
+        "right_shoulder_pitch",
+        "right_shoulder_roll",
+        "right_shoulder_yaw",
+        "right_elbow",
+        "right_forearm_yaw",
+        "right_forearm_roll"
+      ]
+    }
+  ],
+  "joint_type_overrides": {
+    "torso_yaw": "revolute"
+  },
+  "upper_body_source": "config/upper_body_reference.json",
+  "upper_body_source_sha256": "5d332b0a827f1f07e84ebb5532e019dc3fc61651594e330fad69d02adf8c1ba4",
+  "default_position_semantics": "Isaac Lab zero-initialized joint buffer, overwritten by explicit matching joint_pos patterns",
+  "note": "Lower-body prior simulation settings plus explicit user upper-body settings. Pose/height not calibrated for whole-body v3."
+}

@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-01",
+  "scope": "All 40 complete motions in data/r2r_output/lafan_raw_v2",
+  "decision": "User reviewed retargeting videos and accepted all motions. User confirmed crawling sections are correct.",
+  "training_selection": "All 40 full clips; no automatic quality filtering",
+  "root_postprocessing": false,
+  "elbow_calibration_rad": 0.0
+}

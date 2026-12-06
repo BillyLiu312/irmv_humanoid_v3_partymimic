@@ -1,0 +1,162 @@
+[
+  {
+    "name": "dance1_subject1.npz",
+    "sha256": "b400e0f541a1711d00116b3324a67f74df8c5cf3093c53f5f522790deb165010"
+  },
+  {
+    "name": "dance1_subject2.npz",
+    "sha256": "a804c924f7d3a45094bc1eb9658b69c852693c2aac4fbf7bcb38a24be460228f"
+  },
+  {
+    "name": "dance1_subject3.npz",
+    "sha256": "5e21d58b94b773034a8bb167e58421b544b60b74dd12b0049cc6bd94179bf8a9"
+  },
+  {
+    "name": "dance2_subject1.npz",
+    "sha256": "a79df7986dbd74583506f6b26abea8a3d7a56676a91d0f8c5983667c59c04a27"
+  },
+  {
+    "name": "dance2_subject2.npz",
+    "sha256": "1bf93c4f20e2674678211f1eea0429d00a0a37e988423ddaf906ec54ded23150"
+  },
+  {
+    "name": "dance2_subject3.npz",
+    "sha256": "35152bd6dcf91c9f5c8aceea1050de79854317d51f71ef2ccbc34aad4beb1060"
+  },
+  {
+    "name": "dance2_subject4.npz",
+    "sha256": "a0f3f49407c52b3a68d3ec2ae65c62a5bd84934c63e1ae6b398f1b2d27b76e09"
+  },
+  {
+    "name": "dance2_subject5.npz",
+    "sha256": "9f2f531621f49d962781cc0d80bf0c72b9313a691f4b47c55bf4bd3bf21e10df"
+  },
+  {
+    "name": "fallAndGetUp1_subject1.npz",
+    "sha256": "2bb118cab613dc18a6ce8e2b42d903c665b8fc5ec676f4e567629fc0dbf34f54"
+  },
+  {
+    "name": "fallAndGetUp1_subject4.npz",
+    "sha256": "268b67c83f9a16f75ca72f9114974651664a52572dc759a87855efa9874118d7"
+  },
+  {
+    "name": "fallAndGetUp1_subject5.npz",
+    "sha256": "bd763619a5cb0619bd2a9c2ae344249cb29ce92845026672e9cff969920b1989"
+  },
+  {
+    "name": "fallAndGetUp2_subject2.npz",
+    "sha256": "2e215af2b0569e95f37a9c4d053045e56c6253c83abe97604f1617872f611c33"
+  },
+  {
+    "name": "fallAndGetUp2_subject3.npz",
+    "sha256": "a2c5e55eed437a5e2aac16f4e052e0274aa5ce51f3e694b6c9251da4bc822e11"
+  },
+  {
+    "name": "fallAndGetUp3_subject1.npz",
+    "sha256": "a93c0ba34cd96311640b4b70a736b70d191495a7e80c4a4b4f998962561bd2b6"
+  },
+  {
+    "name": "fight1_subject2.npz",
+    "sha256": "3b3a08a52ae0dcecaca30c96b0f83a47074918a6b71113ceb0b0bf2b36493dcb"
+  },
+  {
+    "name": "fight1_subject3.npz",
+    "sha256": "b65f1738bacc9bac36c7a2fb2a124c247f73e3c1aab55dfa74cdfc4bb9f01d35"
+  },
+  {
+    "name": "fight1_subject5.npz",
+    "sha256": "5f4c8c9e2cc953e7f3af059d8d5818f077911c6cf68acd443bfc2e8f86f0cda8"
+  },
+  {
+    "name": "fightAndSports1_subject1.npz",
+    "sha256": "ff7296f16a78bcf74f6affba71221aad1af1444334f71dca461622415dc70b2f"
+  },
+  {
+    "name": "fightAndSports1_subject4.npz",
+    "sha256": "344a839b2b9043b306e7d58546a132dc87be64d3785a57dcdb7fa7c7f2711e9c"
+  },
+  {
+    "name": "jumps1_subject1.npz",
+    "sha256": "9d539a5c41f07e07b40ac68cbf6eef0ae98dc68a783f9b38c6eac9116d0787eb"
+  },
+  {
+    "name": "jumps1_subject2.npz",
+    "sha256": "506d6a78876ef8c57d3a110df7eb38d97b0ed4b6cef0074b00b348e0f17fe761"
+  },
+  {
+    "name": "jumps1_subject5.npz",
+    "sha256": "1511344ede1a9e8fe4577de0175777be1ade481f13ff52b8a41e512f8cc3aaab"
+  },
+  {
+    "name": "run1_subject2.npz",
+    "sha256": "4ecaf411f19f122842bcfd2b38a4ba6b5fc4b87175d9ca09a84607178d4fef1b"
+  },
+  {
+    "name": "run1_subject5.npz",
+    "sha256": "02a2a8aecf58f6e939a2b48b00e7c50a000c949bfe695105b9613db7fce8edc4"
+  },
+  {
+    "name": "run2_subject1.npz",
+    "sha256": "b47f3f5d0db9afe9a52f25577caf892c68a81eb1e5302ec39364f13316120408"
+  },
+  {
+    "name": "run2_subject4.npz",
+    "sha256": "c1fdbbf93dab5d08acae6db8c73efbaf6891f621efc2174a9c14b6f5c3743a12"
+  },
+  {
+    "name": "sprint1_subject2.npz",
+    "sha256": "fdf67bde83bb10c88897192efe898b48d7712a760f76a23d3feaf5b2b902d577"
+  },
+  {
+    "name": "sprint1_subject4.npz",
+    "sha256": "b68c4f845107138d5aa233f653337db5343633f8823bbe443a467c6bb1ad2676"
+  },
+  {
+    "name": "walk1_subject1.npz",
+    "sha256": "1900cb543de6aa147566b67db05e21dbe8815423534fa97b5b5c3b755f8d15f8"
+  },
+  {
+    "name": "walk1_subject2.npz",
+    "sha256": "caee7862a1c05ddc53d77dcd7da2c3004a1b192390717f5468f8afee6fb135e2"
+  },
+  {
+    "name": "walk1_subject5.npz",
+    "sha256": "92b892e364fce6d4efa5626d84b2168861b9b7a3662522e6a74a54a3f134cc12"
+  },
+  {
+    "name": "walk2_subject1.npz",
+    "sha256": "7060b83e66e6ffd919cc989fa7b758d67405cc5207d5112b022111f2c10f83c2"
+  },
+  {
+    "name": "walk2_subject3.npz",
+    "sha256": "c9d9a9f8fdb51fb8a87b1983e39db13559928de5141afd5d88ec7602e7251dca"
+  },
+  {
+    "name": "walk2_subject4.npz",
+    "sha256": "d230d4bfeef004a445d70fdd01c82e34cc761f7e3dbe0d1c26765a11ff79629b"
+  },
+  {
+    "name": "walk3_subject1.npz",
+    "sha256": "0ccdc066d47b7bc24ebd959dd78cc4b35d7ccdaf9bee21aef6833b92932108c2"
+  },
+  {
+    "name": "walk3_subject2.npz",
+    "sha256": "df22b2dc1b5e6ccd9d887a7e3eab19d62a530b6f837be504d64700b23208a08d"
+  },
+  {
+    "name": "walk3_subject3.npz",
+    "sha256": "ef2030f3150cd44eb62e7208e7f0047a811333ec2b88e513af67f9f562677450"
+  },
+  {
+    "name": "walk3_subject4.npz",
+    "sha256": "8a1589a5b575ed09b0de965a001e5c9d703c417dd3be4869bc295101cca6584e"
+  },
+  {
+    "name": "walk3_subject5.npz",
+    "sha256": "1c15ed786ddd3cfc543a7cb3b4784a296f24a3c3168988a6f87124d4304dc09b"
+  },
+  {
+    "name": "walk4_subject1.npz",
+    "sha256": "8e15cca986cb9a31f177592644d026530cc67cab6f33c974695c6591f9c832b2"
+  }
+]

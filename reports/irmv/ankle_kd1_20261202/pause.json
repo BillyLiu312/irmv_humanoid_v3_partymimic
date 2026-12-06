@@ -1,0 +1,30 @@
+{
+  "stage": "paused_by_user",
+  "updated_at": "2026-12-02 16:22:00",
+  "run_dir": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/logs/irmv_general_wbc/raw_v2_ankle_kd1_s0_20261202",
+  "smoke_dir": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/logs/irmv_general_wbc/raw_v2_ankle_kd1_s0_20261202_smoke",
+  "motion_dir": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/data/r2r_output/lafan_raw_v2",
+  "motion_count": 40,
+  "no_quality_filtering": true,
+  "smoke_validation": {
+    "status": "PASS",
+    "iteration": 10,
+    "num_envs": 64,
+    "motion_count": 40,
+    "transitions": 5696,
+    "training_wall_minutes": 1.0787198781967162,
+    "finite_modules": [
+      "pi",
+      "wm",
+      "critic"
+    ],
+    "logged_metric_points": 10,
+    "checkpoint_sha256": "4c2c30c367aabab42ff8a4ec9522d4aabe62909377de6144fe00f56f5f02b084"
+  },
+  "target_iterations": 12000,
+  "previous_stage": "full_training",
+  "paused_at": "2026-12-02 16:23:17",
+  "process_group": 1366097,
+  "pause_method": "SIGSTOP",
+  "reason": "User requested hand model review before further training"
+}

@@ -1,0 +1,47 @@
+{
+  "scope": "kinematic only; source timeline aligned at 30 to 50 Hz; no artificial floor adjustment",
+  "sections": [
+    {
+      "source": "walk3_subject3",
+      "start": 500,
+      "end": 900,
+      "label": "Walking: early accepted section; policy succeeds",
+      "video_start_seconds": 0.0
+    },
+    {
+      "source": "walk3_subject3",
+      "start": 8660,
+      "end": 9060,
+      "label": "Walking/crouch: accepted section; policy fails 3/3",
+      "video_start_seconds": 8.0
+    },
+    {
+      "source": "walk2_subject3",
+      "start": 9045,
+      "end": 9276,
+      "label": "Crouch transition: accepted section; policy fails 3/3",
+      "video_start_seconds": 16.0
+    },
+    {
+      "source": "fallAndGetUp2_subject3",
+      "start": 7920,
+      "end": 8196,
+      "label": "Get-up: accepted section; policy fails 3/3",
+      "video_start_seconds": 20.64
+    },
+    {
+      "source": "fight1_subject3",
+      "start": 10040,
+      "end": 10340,
+      "label": "Fight: failed accepted segment plus raw context",
+      "video_start_seconds": 26.16
+    },
+    {
+      "source": "dance2_subject3",
+      "start": 9015,
+      "end": 9415,
+      "label": "Dance: accepted section; policy succeeds",
+      "video_start_seconds": 32.16
+    }
+  ]
+}

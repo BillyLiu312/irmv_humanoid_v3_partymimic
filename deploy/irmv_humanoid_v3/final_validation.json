@@ -1,0 +1,222 @@
+{
+  "status": "PASS",
+  "training_iterations": 12000,
+  "approved_full_motions": 40,
+  "evaluation_rollouts": 120,
+  "completed_rollouts": 112,
+  "failed_rollouts": 8,
+  "completion_rate": 0.9333333333333333,
+  "mean_normalized_return": 0.7912406325340271,
+  "heldout_evaluation": false,
+  "parameter_changes": [
+    {
+      "joint": "left_ankle_pitch",
+      "field": "damping",
+      "before": 2.0,
+      "after": 1.0
+    },
+    {
+      "joint": "left_ankle_roll",
+      "field": "damping",
+      "before": 2.0,
+      "after": 1.0
+    },
+    {
+      "joint": "right_ankle_pitch",
+      "field": "damping",
+      "before": 2.0,
+      "after": 1.0
+    },
+    {
+      "joint": "right_ankle_roll",
+      "field": "damping",
+      "before": 2.0,
+      "after": 1.0
+    }
+  ],
+  "hand_replacement": {
+    "kind": "g1_rubber_hand_assembly",
+    "units": {
+      "length": "m",
+      "mass": "kg"
+    },
+    "note": "Rigid donor wrist-yaw shell plus rubber hand; IRMV wrist origins, axes and joint count retained. Only G1 donor masses and inertias are used, transformed with the installation. No old IRMV hand inertias or extra adapter mass are used.",
+    "source_files": [
+      {
+        "path": "provenance/g1_hands/g1_custom_collision_29dof.urdf",
+        "sha256": "1dae45dfebc3182139ceda531b501aed50486d851ac2d12b8d60d44960d1cb7f"
+      },
+      {
+        "path": "config/g1_hand_mount.json",
+        "sha256": "711524d0aab9a9c3bbe022ca64528dfccbd802e4e5d9a26e5fc6e4da9513b93a"
+      },
+      {
+        "path": "provenance/g1_hands/left_wrist_yaw_link.STL",
+        "sha256": "83f8fb3a726bf9613d65dd14f0f447cb918c3c95b3938042a0c9c09749267d3b"
+      },
+      {
+        "path": "provenance/g1_hands/left_rubber_hand.STL",
+        "sha256": "cff2221a690fa69303f61fce68f2d155c1517b52efb6ca9262dd56e0bc6e70fe"
+      },
+      {
+        "path": "provenance/g1_hands/right_wrist_yaw_link.STL",
+        "sha256": "bc9dece2d12509707e0057ba2e48df8f3d56db0c79410212963a25e8a50f61a6"
+      },
+      {
+        "path": "provenance/g1_hands/right_rubber_hand.STL",
+        "sha256": "99533b778bca6246144fa511bb9d4e555e075c641f2a0251e04372869cd99d67"
+      }
+    ],
+    "bodies": {
+      "left_wrist_end_link": {
+        "mass": 0.25457647,
+        "com": "0.0953244302010514 -0.00280825470879963 -0.031382583860811",
+        "fullinertia": "0.000150445179172576 0.000643113268533374 0.000560113947503971 3.76027540900261e-05 -2.95494158590577e-06 3.77548424129157e-06",
+        "inertial_urdf_xml": "<inertial><origin xyz=\"0.0953244302010514 -0.00280825470879963 -0.031382583860811\" rpy=\"0 0 0\" /><mass value=\"0.25457647\" /><inertia ixx=\"0.000150445179172576\" iyy=\"0.000643113268533374\" izz=\"0.000560113947503971\" ixy=\"3.76027540900261e-05\" ixz=\"-2.95494158590577e-06\" iyz=\"3.77548424129157e-06\" /></inertial>",
+        "visual_mesh": "visual/g1_left_hand_assembly.stl",
+        "bounds": [
+          [
+            0.006507345184683801,
+            -0.0479060634970665,
+            -0.07602889853715897
+          ],
+          [
+            0.19782935118675232,
+            0.027000001192092896,
+            0.030449896872043608
+          ]
+        ],
+        "donor_bodies": [
+          "left_wrist_yaw_link",
+          "left_rubber_hand"
+        ],
+        "assembly_mount_transform": {
+          "rpy": [
+            0,
+            0,
+            0
+          ],
+          "translation": [
+            0.0245,
+            -0.003,
+            -0.033
+          ]
+        },
+        "donor_palm_fixed_transform": {
+          "xyz": "0.0415 0.003 0",
+          "rpy": "0 0 0"
+        }
+      },
+      "right_wrist_end_link": {
+        "mass": 0.25457647,
+        "com": "0.0953244302010514 0.00280825470879963 -0.031382583860811",
+        "fullinertia": "0.000150445179172576 0.000643113268533374 0.000560113947503971 -3.76027540900261e-05 -2.95494158590577e-06 -3.77548424129157e-06",
+        "inertial_urdf_xml": "<inertial><origin xyz=\"0.0953244302010514 0.00280825470879963 -0.031382583860811\" rpy=\"0 0 0\" /><mass value=\"0.25457647\" /><inertia ixx=\"0.000150445179172576\" iyy=\"0.000643113268533374\" izz=\"0.000560113947503971\" ixy=\"-3.76027540900261e-05\" ixz=\"-2.95494158590577e-06\" iyz=\"-3.77548424129157e-06\" /></inertial>",
+        "visual_mesh": "visual/g1_right_hand_assembly.stl",
+        "bounds": [
+          [
+            0.006507345184683801,
+            -0.026999999329447747,
+            -0.07602892461419106
+          ],
+          [
+            0.19782809948921204,
+            0.0479060634970665,
+            0.030449896872043608
+          ]
+        ],
+        "donor_bodies": [
+          "right_wrist_yaw_link",
+          "right_rubber_hand"
+        ],
+        "assembly_mount_transform": {
+          "rpy": [
+            0,
+            0,
+            0
+          ],
+          "translation": [
+            0.0245,
+            0.003,
+            -0.033
+          ]
+        },
+        "donor_palm_fixed_transform": {
+          "xyz": "0.0415 -0.003 0",
+          "rpy": "0 0 0"
+        }
+      }
+    }
+  },
+  "visualization_videos": 8,
+  "onnx_parity": {
+    "status": "PASS",
+    "cases": 20,
+    "max_absolute_action_error": 3.0994415283203125e-06,
+    "robot": "irmv",
+    "action_dimension": 25,
+    "sha256": "7da95a541e53e5b3c9e6bcf8efceabeb388d827c12d8495619b64eec2cb2b7a2"
+  },
+  "artifacts": {
+    "last.pt": {
+      "bytes": 127014017,
+      "sha256": "828e8402c12307ce462bded5338d8d70313b9848a9ac22e1edaee852de4df086"
+    },
+    "ckpt_012000.pt": {
+      "bytes": 78957149,
+      "sha256": "c774436d390fa2fced65f7a5a363f4c377e9514042a2e567b2f09236b82ebbfd"
+    },
+    "deploy/irmv_wbc.onnx": {
+      "bytes": 34878590,
+      "sha256": "7da95a541e53e5b3c9e6bcf8efceabeb388d827c12d8495619b64eec2cb2b7a2"
+    },
+    "deploy/irmv_wbc.yaml": {
+      "bytes": 4259,
+      "sha256": "1ddeac74d15431930e1995ee52e1ec8fc8122245ec9fb7f9c039a5dd99ebf6d1"
+    },
+    "deploy/irmv_wbc.parity.json": {
+      "bytes": 217,
+      "sha256": "fe88368ce9b647f7f0eba4f221d1043804955a5d14f35cdddd8bea7fb6613d4c"
+    },
+    "eval_train.json": {
+      "bytes": 2705,
+      "sha256": "7c4a67a8aa264829160ffbb99ce78b87f04b64bc6d8d47ed08e09b59e70194f9"
+    },
+    "training_validation.json": {
+      "bytes": 342,
+      "sha256": "cf26431e4ab2589efc3bb2448d679e7ba2f1ff932896328ab2522702907bc770"
+    },
+    "training_curves.png": {
+      "bytes": 153792,
+      "sha256": "c9abbe2b05dbedb539762724fbfb51ffe0a70cea069bb48ce1740216f6cc287f"
+    },
+    "visualizations/final_policy_montage.mp4": {
+      "bytes": 13185054,
+      "sha256": "a5fe0d0410df03da3e6b3360a400f79dbbb32f9634acd6c8c79149e5af2b3921"
+    },
+    "visualizations/index.html": {
+      "bytes": 2850,
+      "sha256": "8d0849110798243f525ec2c7b2fa3577cae834d877044126d3a9cdfe349a8662"
+    },
+    "visualizations/visualization_validation.json": {
+      "bytes": 2402,
+      "sha256": "7dbdde50c278733015a35b5c8460242ab409cffd7366d6cad261af53f6c114c0"
+    },
+    "baseline_comparison.json": {
+      "bytes": 5313,
+      "sha256": "2d40d3ccdb86ab960a0ceb073655f8015a676a1e74bf1370501fdb56ad335147"
+    },
+    "per_motion_results.csv": {
+      "bytes": 1852,
+      "sha256": "8463e7fdcd59e22c19f9747376fab0a34222a042c833b425c7e44f2a6ecf8e14"
+    },
+    "visualizations/contact_sheet.jpg": {
+      "bytes": 98757,
+      "sha256": "ea2feaed69fb7cec4b5a3505d0dcaca3e3ba47fa644bcdda7d172cbb4b02564f"
+    },
+    "inputs/mount_validation.json": {
+      "bytes": 1704,
+      "sha256": "8c58e5d2bb7cdfe5cadb921d8f6bf4dcda991af5b5fd911893d303f45a6c1b06"
+    }
+  }
+}

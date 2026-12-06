@@ -1,0 +1,44 @@
+{
+  "description": "Align G1 palm/support assembly to the IRMV terminal hand mounting face measured from original CAD; retain all IRMV joint frames. User explicitly requires donor G1 hand/support inertia only.",
+  "inertia_source": "G1 wrist_yaw_link + rubber_hand only; no old IRMV terminal-body inertia",
+  "target_face": {
+    "source_mesh": "visual/Humanoid_left_forearm_roll.stl",
+    "point": [
+      0.066,
+      0,
+      -0.033
+    ],
+    "normal": [
+      1,
+      0,
+      0
+    ],
+    "evidence": "Original terminal bracket distal planar face at x=0.066 m; bracket component ends at x=0.066000208 m with face centered at z=-0.033 m."
+  },
+  "sides": {
+    "left": {
+      "rpy": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0.0245,
+        -0.003,
+        -0.033
+      ]
+    },
+    "right": {
+      "rpy": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0.0245,
+        0.003,
+        -0.033
+      ]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "scope": "Two isolated 8-second IK reruns; same URDF, IK settings and source; only elbow calibration differs; no policy retraining, no causal estimate of completion gain",
+  "clips": [
+    {
+      "name": "walk_upright",
+      "source": "walk3_subject3",
+      "source_start_seconds": 10.0,
+      "forearm_direction_error_deg": {
+        "original": {
+          "median": 22.061422322194552,
+          "p95": 31.168873972582624
+        },
+        "zero_candidate": {
+          "median": 7.881936922592932,
+          "p95": 9.853436150902871
+        }
+      }
+    },
+    {
+      "name": "walk_crouch",
+      "source": "walk3_subject3",
+      "source_start_seconds": 173.2,
+      "forearm_direction_error_deg": {
+        "original": {
+          "median": 65.89100371547876,
+          "p95": 73.67179503640861
+        },
+        "zero_candidate": {
+          "median": 11.042544473972988,
+          "p95": 14.211753653802344
+        }
+      }
+    }
+  ]
+}

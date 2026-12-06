@@ -1,0 +1,197 @@
+model_path: irmv_wbc.onnx
+joint_names_simulation: &id001
+- torso_yaw
+- left_shoulder_pitch
+- left_shoulder_roll
+- left_shoulder_yaw
+- left_elbow
+- left_forearm_yaw
+- left_forearm_roll
+- right_shoulder_pitch
+- right_shoulder_roll
+- right_shoulder_yaw
+- right_elbow
+- right_forearm_yaw
+- right_forearm_roll
+- left_hip_pitch
+- left_hip_roll
+- left_hip_yaw
+- left_knee
+- left_ankle_pitch
+- left_ankle_roll
+- right_hip_pitch
+- right_hip_roll
+- right_hip_yaw
+- right_knee
+- right_ankle_pitch
+- right_ankle_roll
+body_names_simulation:
+- base_link
+- torso_link
+- neck_yaw_link
+- head_link
+- left_shoulder_pitch_link
+- left_shoulder_roll_link
+- left_shoulder_yaw_link
+- left_elbow_link
+- left_forearm_yaw_link
+- left_wrist_end_link
+- right_shoulder_pitch_link
+- right_shoulder_roll_link
+- right_shoulder_yaw_link
+- right_elbow_link
+- right_forearm_yaw_link
+- right_wrist_end_link
+- left_hip_pitch_link
+- left_hip_roll_link
+- left_hip_yaw_link
+- left_knee_link
+- left_ankle_pitch_link
+- left_ankle_roll_link
+- right_hip_pitch_link
+- right_hip_roll_link
+- right_hip_yaw_link
+- right_knee_link
+- right_ankle_pitch_link
+- right_ankle_roll_link
+policy_joint_names: *id001
+default_joint_pos:
+  torso_yaw: 0.0
+  left_shoulder_pitch: 0.0
+  left_shoulder_roll: 0.0
+  left_shoulder_yaw: 0.0
+  left_elbow: 0.0
+  left_forearm_yaw: 0.0
+  left_forearm_roll: 0.0
+  right_shoulder_pitch: 0.0
+  right_shoulder_roll: 0.0
+  right_shoulder_yaw: 0.0
+  right_elbow: 0.0
+  right_forearm_yaw: 0.0
+  right_forearm_roll: 0.0
+  left_hip_pitch: -0.3
+  left_hip_roll: 0.0
+  left_hip_yaw: 0.0
+  left_knee: 0.6
+  left_ankle_pitch: -0.3
+  left_ankle_roll: 0.0
+  right_hip_pitch: -0.3
+  right_hip_roll: 0.0
+  right_hip_yaw: 0.0
+  right_knee: 0.6
+  right_ankle_pitch: -0.3
+  right_ankle_roll: 0.0
+action_scale:
+  torso_yaw: 0.17857142857142858
+  left_shoulder_pitch: 0.5
+  left_shoulder_roll: 0.5
+  left_shoulder_yaw: 0.5
+  left_elbow: 0.5
+  left_forearm_yaw: 0.5
+  left_forearm_roll: 0.5
+  right_shoulder_pitch: 0.5
+  right_shoulder_roll: 0.5
+  right_shoulder_yaw: 0.5
+  right_elbow: 0.5
+  right_forearm_yaw: 0.5
+  right_forearm_roll: 0.5
+  left_hip_pitch: 0.15625
+  left_hip_roll: 0.15625
+  left_hip_yaw: 0.17857142857142858
+  left_knee: 0.17857142857142858
+  left_ankle_pitch: 0.3125
+  left_ankle_roll: 0.3125
+  right_hip_pitch: 0.15625
+  right_hip_roll: 0.15625
+  right_hip_yaw: 0.17857142857142858
+  right_knee: 0.17857142857142858
+  right_ankle_pitch: 0.3125
+  right_ankle_roll: 0.3125
+joint_kp:
+  torso_yaw: 70.0
+  left_shoulder_pitch: 25.0
+  left_shoulder_roll: 25.0
+  left_shoulder_yaw: 25.0
+  left_elbow: 25.0
+  left_forearm_yaw: 25.0
+  left_forearm_roll: 25.0
+  right_shoulder_pitch: 25.0
+  right_shoulder_roll: 25.0
+  right_shoulder_yaw: 25.0
+  right_elbow: 25.0
+  right_forearm_yaw: 25.0
+  right_forearm_roll: 25.0
+  left_hip_pitch: 80.0
+  left_hip_roll: 80.0
+  left_hip_yaw: 70.0
+  left_knee: 70.0
+  left_ankle_pitch: 40.0
+  left_ankle_roll: 40.0
+  right_hip_pitch: 80.0
+  right_hip_roll: 80.0
+  right_hip_yaw: 70.0
+  right_knee: 70.0
+  right_ankle_pitch: 40.0
+  right_ankle_roll: 40.0
+joint_kd:
+  torso_yaw: 2.0
+  left_shoulder_pitch: 1.0
+  left_shoulder_roll: 1.0
+  left_shoulder_yaw: 1.0
+  left_elbow: 1.0
+  left_forearm_yaw: 1.0
+  left_forearm_roll: 1.0
+  right_shoulder_pitch: 1.0
+  right_shoulder_roll: 1.0
+  right_shoulder_yaw: 1.0
+  right_elbow: 1.0
+  right_forearm_yaw: 1.0
+  right_forearm_roll: 1.0
+  left_hip_pitch: 3.0
+  left_hip_roll: 3.0
+  left_hip_yaw: 2.0
+  left_knee: 0.5
+  left_ankle_pitch: 1.0
+  left_ankle_roll: 1.0
+  right_hip_pitch: 3.0
+  right_hip_roll: 3.0
+  right_hip_yaw: 2.0
+  right_knee: 0.5
+  right_ankle_pitch: 1.0
+  right_ankle_roll: 1.0
+motion:
+  future_steps: &id002
+  - -1
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  joint_names: *id001
+  body_names:
+  - base_link
+  root_body_name: base_link
+  anchor_body_name: base_link
+observation:
+  proprio:
+    proprio:
+      _target_: supermimic.proprio_history
+      history_steps: 10
+  root_quat_hist:
+    root_quat_hist:
+      _target_: supermimic.root_quat_history
+      history_steps: 10
+  ref_joint_pos:
+    ref_joint_pos:
+      _target_: supermimic.ref_joint_pos
+      future_steps: *id002
+  ref_root:
+    ref_root:
+      _target_: supermimic.ref_anchor
+      future_steps: *id002

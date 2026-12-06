@@ -1,0 +1,6 @@
+{
+  "pid": 1366097,
+  "run_id": "raw_v2_ankle_kd1_s0_20261202",
+  "script": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/training-job-scripts/partymimic/irmv_general_wbc/train_ankle_kd1_1gpu.sh",
+  "started_at": "2026-12-02 16:19:09"
+}

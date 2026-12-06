@@ -1,0 +1,29 @@
+calibrated_joint_q:
+  left_ankle_pitch: 0.0
+  left_ankle_roll: 0.0
+  left_elbow: 0.0
+  left_forearm_roll: 0.0
+  left_forearm_yaw: 0.0
+  left_hip_pitch: 0.0
+  left_hip_roll: 0.0
+  left_hip_yaw: 0.0
+  left_knee: 0.0
+  left_shoulder_pitch: 0.0
+  left_shoulder_roll: 0.0
+  left_shoulder_yaw: 0.0
+  right_ankle_pitch: 0.0
+  right_ankle_roll: 0.0
+  right_elbow: 0.0
+  right_forearm_roll: 0.0
+  right_forearm_yaw: 0.0
+  right_hip_pitch: 0.0
+  right_hip_roll: 0.0
+  right_hip_yaw: 0.0
+  right_knee: 0.0
+  right_shoulder_pitch: 0.0
+  right_shoulder_roll: 0.0
+  right_shoulder_yaw: 0.0
+  torso_yaw: 0.0
+kind: robot_to_robot
+source_robot: g1
+target_robot: irmv

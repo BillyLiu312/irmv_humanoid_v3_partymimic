@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "target_mount_face": {
+    "point": [
+      0.066,
+      0.0,
+      -0.033
+    ],
+    "normal": [
+      1,
+      0,
+      0
+    ],
+    "source": "Original IRMV terminal CAD bracket distal hand mounting plane"
+  },
+  "sides": [
+    {
+      "side": "left",
+      "mount_transform": {
+        "rpy": [
+          0,
+          0,
+          0
+        ],
+        "translation": [
+          0.0245,
+          -0.003,
+          -0.033
+        ]
+      },
+      "palm_mount_plane_max_error_m": 2.0391221369209234e-06,
+      "palm_mount_origin": [
+        0.066,
+        0.0,
+        -0.033
+      ],
+      "mass_kg": 0.25457647,
+      "com_m": [
+        0.0953244302010514,
+        -0.00280825470879963,
+        -0.031382583860811
+      ],
+      "inertia_source": "G1 wrist_yaw + rubber_hand only; translated together; no old IRMV hand inertia"
+    },
+    {
+      "side": "right",
+      "mount_transform": {
+        "rpy": [
+          0,
+          0,
+          0
+        ],
+        "translation": [
+          0.0245,
+          0.003,
+          -0.033
+        ]
+      },
+      "palm_mount_plane_max_error_m": 2.963414772239048e-06,
+      "palm_mount_origin": [
+        0.066,
+        0.0,
+        -0.033
+      ],
+      "mass_kg": 0.25457647,
+      "com_m": [
+        0.0953244302010514,
+        0.00280825470879963,
+        -0.031382583860811
+      ],
+      "inertia_source": "G1 wrist_yaw + rubber_hand only; translated together; no old IRMV hand inertia"
+    }
+  ],
+  "all_joint_frames_unchanged": true,
+  "total_mass_kg": 45.08763594,
+  "active_joints": 25,
+  "limitation": "Mesh mating-plane alignment for simulation; physical bolt pattern and a manufactured adapter are not validated."
+}

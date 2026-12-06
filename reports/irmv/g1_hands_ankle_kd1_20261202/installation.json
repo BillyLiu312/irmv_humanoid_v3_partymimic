@@ -1,0 +1,86 @@
+{
+  "kind": "g1_rubber_hand_assembly",
+  "units": {
+    "length": "m",
+    "mass": "kg"
+  },
+  "note": "Rigid donor wrist-yaw shell plus rubber hand; IRMV wrist origins, axes and joint count retained. Adapter/mount mass is not modeled.",
+  "source_files": [
+    {
+      "path": "provenance/g1_hands/g1_custom_collision_29dof.urdf",
+      "sha256": "1dae45dfebc3182139ceda531b501aed50486d851ac2d12b8d60d44960d1cb7f"
+    },
+    {
+      "path": "provenance/g1_hands/left_wrist_yaw_link.STL",
+      "sha256": "83f8fb3a726bf9613d65dd14f0f447cb918c3c95b3938042a0c9c09749267d3b"
+    },
+    {
+      "path": "provenance/g1_hands/left_rubber_hand.STL",
+      "sha256": "cff2221a690fa69303f61fce68f2d155c1517b52efb6ca9262dd56e0bc6e70fe"
+    },
+    {
+      "path": "provenance/g1_hands/right_wrist_yaw_link.STL",
+      "sha256": "bc9dece2d12509707e0057ba2e48df8f3d56db0c79410212963a25e8a50f61a6"
+    },
+    {
+      "path": "provenance/g1_hands/right_rubber_hand.STL",
+      "sha256": "99533b778bca6246144fa511bb9d4e555e075c641f2a0251e04372869cd99d67"
+    }
+  ],
+  "bodies": {
+    "left_wrist_end_link": {
+      "mass": 0.25457647,
+      "com": "0.0708244302010514 0.000191745291200366 0.00161741613918898",
+      "fullinertia": "0.000150445179172576 0.000643113268533374 0.000560113947503971 3.76027540900261e-05 -2.95494158590577e-06 3.77548424129157e-06",
+      "inertial_urdf_xml": "<inertial><origin xyz=\"0.0708244302010514 0.000191745291200366 0.00161741613918898\" rpy=\"0 0 0\" /><mass value=\"0.25457647\" /><inertia ixx=\"0.000150445179172576\" iyy=\"0.000643113268533374\" izz=\"0.000560113947503971\" ixy=\"3.76027540900261e-05\" ixz=\"-2.95494158590577e-06\" iyz=\"3.77548424129157e-06\" /></inertial>",
+      "visual_mesh": "visual/g1_left_hand_assembly.stl",
+      "bounds": [
+        [
+          -0.0179926548153162,
+          -0.044906063497066495,
+          -0.043028898537158966
+        ],
+        [
+          0.17332935118675233,
+          0.030000001192092896,
+          0.06344989687204361
+        ]
+      ],
+      "donor_bodies": [
+        "left_wrist_yaw_link",
+        "left_rubber_hand"
+      ],
+      "donor_palm_fixed_transform": {
+        "xyz": "0.0415 0.003 0",
+        "rpy": "0 0 0"
+      }
+    },
+    "right_wrist_end_link": {
+      "mass": 0.25457647,
+      "com": "0.0708244302010514 -0.000191745291200366 0.00161741613918898",
+      "fullinertia": "0.000150445179172576 0.000643113268533374 0.000560113947503971 -3.76027540900261e-05 -2.95494158590577e-06 -3.77548424129157e-06",
+      "inertial_urdf_xml": "<inertial><origin xyz=\"0.0708244302010514 -0.000191745291200366 0.00161741613918898\" rpy=\"0 0 0\" /><mass value=\"0.25457647\" /><inertia ixx=\"0.000150445179172576\" iyy=\"0.000643113268533374\" izz=\"0.000560113947503971\" ixy=\"-3.76027540900261e-05\" ixz=\"-2.95494158590577e-06\" iyz=\"-3.77548424129157e-06\" /></inertial>",
+      "visual_mesh": "visual/g1_right_hand_assembly.stl",
+      "bounds": [
+        [
+          -0.0179926548153162,
+          -0.029999999329447746,
+          -0.043028924614191055
+        ],
+        [
+          0.17332809948921205,
+          0.044906063497066495,
+          0.06344989687204361
+        ]
+      ],
+      "donor_bodies": [
+        "right_wrist_yaw_link",
+        "right_rubber_hand"
+      ],
+      "donor_palm_fixed_transform": {
+        "xyz": "0.0415 -0.003 0",
+        "rpy": "0 0 0"
+      }
+    }
+  }
+}

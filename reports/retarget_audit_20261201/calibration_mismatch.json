@@ -1,0 +1,35 @@
+[
+  {
+    "model": "g1",
+    "elbow_rad": 0,
+    "label": "G1 actual URDF zero",
+    "left_elbow_to_wrist_m": [
+      0.22550038263662983,
+      0.004845306462084004,
+      -0.01001209769179745
+    ],
+    "forearm_elevation_deg": -2.541646778386762
+  },
+  {
+    "model": "irmv",
+    "elbow_rad": 0,
+    "label": "IRMV actual URDF zero",
+    "left_elbow_to_wrist_m": [
+      0.18500000000000538,
+      0.0,
+      0.017999999999991023
+    ],
+    "forearm_elevation_deg": 5.557232209547903
+  },
+  {
+    "model": "irmv",
+    "elbow_rad": 1.5707963267948966,
+    "label": "IRMV calibration used in training",
+    "left_elbow_to_wrist_m": [
+      0.017999999999991138,
+      0.0,
+      -0.18500000000000538
+    ],
+    "forearm_elevation_deg": -84.44276779045207
+  }
+]

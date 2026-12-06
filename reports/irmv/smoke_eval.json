@@ -1,0 +1,18 @@
+{
+ "norm_return": 0.13753999769687653,
+ "norm_return_framew": 0.13753999769687653,
+ "n_failed": 1,
+ "fail_rate": 1.0,
+ "failed": [
+  "walk1_subject1"
+ ],
+ "per_clip": {
+  "walk1_subject1": 0.1375
+ },
+ "per_clip_fail_rate": {
+  "walk1_subject1": 1.0
+ },
+ "per_clip_progress": {
+  "walk1_subject1": 0.30300000309944153
+ }
+}

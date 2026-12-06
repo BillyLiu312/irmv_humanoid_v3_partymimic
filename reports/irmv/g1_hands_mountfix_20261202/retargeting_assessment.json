@@ -1,0 +1,773 @@
+{
+  "status": "PASS",
+  "active_joints": 25,
+  "joint_frames_and_limits_unchanged": true,
+  "max_fk_difference": 0.0,
+  "mass_before_kg": 45.399461,
+  "mass_after_kg": 45.08763594,
+  "sample_hz": 5,
+  "clips": [
+    {
+      "motion": "dance1_subject1",
+      "samples": 658,
+      "old_hand_min_z_m": [
+        -0.01209209318721971,
+        0.4917943164593395,
+        0.6520680492450874
+      ],
+      "new_hand_min_z_m": [
+        -0.012233703234088567,
+        0.5579229884227029,
+        0.6959029344627083
+      ],
+      "previous_contact_samples": 2,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.06369913430866267,
+      "hand_self_penetration_above_3cm_fraction": 0.0121580547112462,
+      "npz_sha256": "b400e0f541a1711d00116b3324a67f74df8c5cf3093c53f5f522790deb165010"
+    },
+    {
+      "motion": "dance1_subject2",
+      "samples": 658,
+      "old_hand_min_z_m": [
+        0.3849575548389553,
+        0.546804415798586,
+        0.761325022745713
+      ],
+      "new_hand_min_z_m": [
+        0.4474424429297569,
+        0.6073425949032236,
+        0.7861062862296947
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.07173916860887972,
+      "hand_self_penetration_above_3cm_fraction": 0.034954407294832825,
+      "npz_sha256": "a804c924f7d3a45094bc1eb9658b69c852693c2aac4fbf7bcb38a24be460228f"
+    },
+    {
+      "motion": "dance1_subject3",
+      "samples": 658,
+      "old_hand_min_z_m": [
+        0.49952835414713925,
+        0.5572091061750046,
+        0.7996754918961928
+      ],
+      "new_hand_min_z_m": [
+        0.5698470501912405,
+        0.6191717922217949,
+        0.8002128938257913
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.0692741286985231,
+      "hand_self_penetration_above_3cm_fraction": 0.025835866261398176,
+      "npz_sha256": "5e21d58b94b773034a8bb167e58421b544b60b74dd12b0049cc6bd94179bf8a9"
+    },
+    {
+      "motion": "dance2_subject1",
+      "samples": 1129,
+      "old_hand_min_z_m": [
+        0.08314112226180659,
+        0.45428312898699913,
+        0.6252265885396577
+      ],
+      "new_hand_min_z_m": [
+        0.15206302796802645,
+        0.5262933712552353,
+        0.6725401562835744
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.07920468312334462,
+      "hand_self_penetration_above_3cm_fraction": 0.015943312666076175,
+      "npz_sha256": "a79df7986dbd74583506f6b26abea8a3d7a56676a91d0f8c5983667c59c04a27"
+    },
+    {
+      "motion": "dance2_subject2",
+      "samples": 1129,
+      "old_hand_min_z_m": [
+        0.3764429814804119,
+        0.5323778777251983,
+        0.6873184336026905
+      ],
+      "new_hand_min_z_m": [
+        0.4544395577828194,
+        0.59617925870867,
+        0.7250825917323754
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.09899566391744982,
+      "hand_self_penetration_above_3cm_fraction": 0.011514614703277236,
+      "npz_sha256": "1bf93c4f20e2674678211f1eea0429d00a0a37e988423ddaf906ec54ded23150"
+    },
+    {
+      "motion": "dance2_subject3",
+      "samples": 1129,
+      "old_hand_min_z_m": [
+        0.43460968377892706,
+        0.5458666248064192,
+        0.7652069214266487
+      ],
+      "new_hand_min_z_m": [
+        0.510352684229691,
+        0.6137865104204402,
+        0.7743434513230866
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.06528470583116064,
+      "hand_self_penetration_above_3cm_fraction": 0.025686448184233834,
+      "npz_sha256": "35152bd6dcf91c9f5c8aceea1050de79854317d51f71ef2ccbc34aad4beb1060"
+    },
+    {
+      "motion": "dance2_subject4",
+      "samples": 1129,
+      "old_hand_min_z_m": [
+        -0.06796354772411495,
+        0.5065354601309925,
+        0.7255197954979825
+      ],
+      "new_hand_min_z_m": [
+        -0.08283004367463129,
+        0.5764335499225044,
+        0.7478813116001694
+      ],
+      "previous_contact_samples": 9,
+      "previous_contact_now_above_5cm": 1,
+      "max_hand_self_penetration_m": 0.08045870068650492,
+      "hand_self_penetration_above_3cm_fraction": 0.03720106288751107,
+      "npz_sha256": "a0f3f49407c52b3a68d3ec2ae65c62a5bd84934c63e1ae6b398f1b2d27b76e09"
+    },
+    {
+      "motion": "dance2_subject5",
+      "samples": 1129,
+      "old_hand_min_z_m": [
+        0.35434465080001937,
+        0.48662011676886285,
+        0.5923404321800836
+      ],
+      "new_hand_min_z_m": [
+        0.42158994739183264,
+        0.5584716280398999,
+        0.6434179706849915
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.04068005396510264,
+      "hand_self_penetration_above_3cm_fraction": 0.0008857395925597874,
+      "npz_sha256": "9f2f531621f49d962781cc0d80bf0c72b9313a691f4b47c55bf4bd3bf21e10df"
+    },
+    {
+      "motion": "fallAndGetUp1_subject1",
+      "samples": 842,
+      "old_hand_min_z_m": [
+        -0.12802856516632638,
+        -0.03685604358798019,
+        0.5054623693060305
+      ],
+      "new_hand_min_z_m": [
+        -0.11030779875438587,
+        -0.029331108749831726,
+        0.5739462633501282
+      ],
+      "previous_contact_samples": 170,
+      "previous_contact_now_above_5cm": 15,
+      "max_hand_self_penetration_m": 0.08228238714564423,
+      "hand_self_penetration_above_3cm_fraction": 0.007125890736342043,
+      "npz_sha256": "2bb118cab613dc18a6ce8e2b42d903c665b8fc5ec676f4e567629fc0dbf34f54"
+    },
+    {
+      "motion": "fallAndGetUp1_subject4",
+      "samples": 842,
+      "old_hand_min_z_m": [
+        -0.1972109650127199,
+        -0.07842580697406487,
+        0.27319484523208226
+      ],
+      "new_hand_min_z_m": [
+        -0.19966262893042597,
+        -0.07774496630789039,
+        0.2951773600403653
+      ],
+      "previous_contact_samples": 250,
+      "previous_contact_now_above_5cm": 2,
+      "max_hand_self_penetration_m": 0.1305480699990015,
+      "hand_self_penetration_above_3cm_fraction": 0.13182897862232779,
+      "npz_sha256": "268b67c83f9a16f75ca72f9114974651664a52572dc759a87855efa9874118d7"
+    },
+    {
+      "motion": "fallAndGetUp1_subject5",
+      "samples": 842,
+      "old_hand_min_z_m": [
+        -0.08335409870550681,
+        -0.024052524954625735,
+        0.39986354228920207
+      ],
+      "new_hand_min_z_m": [
+        -0.09917349620778282,
+        -0.037214968276558125,
+        0.4510969838657047
+      ],
+      "previous_contact_samples": 134,
+      "previous_contact_now_above_5cm": 2,
+      "max_hand_self_penetration_m": 0.07007566690935413,
+      "hand_self_penetration_above_3cm_fraction": 0.013064133016627079,
+      "npz_sha256": "bd763619a5cb0619bd2a9c2ae344249cb29ce92845026672e9cff969920b1989"
+    },
+    {
+      "motion": "fallAndGetUp2_subject2",
+      "samples": 820,
+      "old_hand_min_z_m": [
+        -0.13514615102257618,
+        -0.058147281943889406,
+        0.15309991534645864
+      ],
+      "new_hand_min_z_m": [
+        -0.13837633878073854,
+        -0.059626418422841936,
+        0.1629417026443068
+      ],
+      "previous_contact_samples": 204,
+      "previous_contact_now_above_5cm": 2,
+      "max_hand_self_penetration_m": 0.0666454979405343,
+      "hand_self_penetration_above_3cm_fraction": 0.025609756097560974,
+      "npz_sha256": "2e215af2b0569e95f37a9c4d053045e56c6253c83abe97604f1617872f611c33"
+    },
+    {
+      "motion": "fallAndGetUp2_subject3",
+      "samples": 820,
+      "old_hand_min_z_m": [
+        -0.21560121650675357,
+        -0.06980198564161676,
+        0.12482749888973632
+      ],
+      "new_hand_min_z_m": [
+        -0.14862853330729814,
+        -0.06549942314507999,
+        0.14618840805229696
+      ],
+      "previous_contact_samples": 320,
+      "previous_contact_now_above_5cm": 3,
+      "max_hand_self_penetration_m": 0.08548989706865655,
+      "hand_self_penetration_above_3cm_fraction": 0.0475609756097561,
+      "npz_sha256": "a2c5e55eed437a5e2aac16f4e052e0274aa5ce51f3e694b6c9251da4bc822e11"
+    },
+    {
+      "motion": "fallAndGetUp3_subject1",
+      "samples": 511,
+      "old_hand_min_z_m": [
+        -0.14034946210740246,
+        0.01995460119898107,
+        0.5721288556026988
+      ],
+      "new_hand_min_z_m": [
+        -0.143906704695415,
+        0.0180931472007134,
+        0.6440798250870879
+      ],
+      "previous_contact_samples": 31,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.05171141195855908,
+      "hand_self_penetration_above_3cm_fraction": 0.003913894324853229,
+      "npz_sha256": "a93c0ba34cd96311640b4b70a736b70d191495a7e80c4a4b4f998962561bd2b6"
+    },
+    {
+      "motion": "fight1_subject2",
+      "samples": 1225,
+      "old_hand_min_z_m": [
+        0.28790051480334566,
+        0.5327723494778391,
+        0.8029977514655425
+      ],
+      "new_hand_min_z_m": [
+        0.3432485721778634,
+        0.5933116756144324,
+        0.8131853147512694
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.06757533825747324,
+      "hand_self_penetration_above_3cm_fraction": 0.03918367346938775,
+      "npz_sha256": "3b3a08a52ae0dcecaca30c96b0f83a47074918a6b71113ceb0b0bf2b36493dcb"
+    },
+    {
+      "motion": "fight1_subject3",
+      "samples": 1225,
+      "old_hand_min_z_m": [
+        -0.07697212944557622,
+        0.4669714529930218,
+        0.7966432965472073
+      ],
+      "new_hand_min_z_m": [
+        -0.012055005572284075,
+        0.5332133331012457,
+        0.8012387584601761
+      ],
+      "previous_contact_samples": 6,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.06415408560734974,
+      "hand_self_penetration_above_3cm_fraction": 0.015510204081632653,
+      "npz_sha256": "b65f1738bacc9bac36c7a2fb2a124c247f73e3c1aab55dfa74cdfc4bb9f01d35"
+    },
+    {
+      "motion": "fight1_subject5",
+      "samples": 1225,
+      "old_hand_min_z_m": [
+        0.2655269564092808,
+        0.5805470770468663,
+        0.8842342563157538
+      ],
+      "new_hand_min_z_m": [
+        0.35788696339166093,
+        0.6343075040341108,
+        0.8765330246701103
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.06883043595772653,
+      "hand_self_penetration_above_3cm_fraction": 0.03510204081632653,
+      "npz_sha256": "5f4c8c9e2cc953e7f3af059d8d5818f077911c6cf68acd443bfc2e8f86f0cda8"
+    },
+    {
+      "motion": "fightAndSports1_subject1",
+      "samples": 1226,
+      "old_hand_min_z_m": [
+        0.1427669029275758,
+        0.4806993886937093,
+        0.89408660171136
+      ],
+      "new_hand_min_z_m": [
+        0.18822057781252743,
+        0.5365158720201159,
+        0.8874423698353604
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.09038594836175645,
+      "hand_self_penetration_above_3cm_fraction": 0.010603588907014683,
+      "npz_sha256": "ff7296f16a78bcf74f6affba71221aad1af1444334f71dca461622415dc70b2f"
+    },
+    {
+      "motion": "fightAndSports1_subject4",
+      "samples": 1226,
+      "old_hand_min_z_m": [
+        0.26934750842658917,
+        0.47256977499845626,
+        0.7097619873516892
+      ],
+      "new_hand_min_z_m": [
+        0.3400772509664909,
+        0.5379778427709008,
+        0.7288411141761688
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.07035309816358724,
+      "hand_self_penetration_above_3cm_fraction": 0.04404567699836868,
+      "npz_sha256": "344a839b2b9043b306e7d58546a132dc87be64d3785a57dcdb7fa7c7f2711e9c"
+    },
+    {
+      "motion": "jumps1_subject1",
+      "samples": 1223,
+      "old_hand_min_z_m": [
+        0.3297680991142445,
+        0.46745340227724497,
+        0.5786261964980187
+      ],
+      "new_hand_min_z_m": [
+        0.3978992922900301,
+        0.5365665269039426,
+        0.6406600264626207
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.02195668139557092,
+      "hand_self_penetration_above_3cm_fraction": 0.0,
+      "npz_sha256": "9d539a5c41f07e07b40ac68cbf6eef0ae98dc68a783f9b38c6eac9116d0787eb"
+    },
+    {
+      "motion": "jumps1_subject2",
+      "samples": 1223,
+      "old_hand_min_z_m": [
+        -0.18057174459293623,
+        -0.034096372704842254,
+        0.5983349439261686
+      ],
+      "new_hand_min_z_m": [
+        -0.13978057901062846,
+        -0.0249251350213119,
+        0.6523285205897148
+      ],
+      "previous_contact_samples": 160,
+      "previous_contact_now_above_5cm": 6,
+      "max_hand_self_penetration_m": 0.08128297831736382,
+      "hand_self_penetration_above_3cm_fraction": 0.011447260834014717,
+      "npz_sha256": "506d6a78876ef8c57d3a110df7eb38d97b0ed4b6cef0074b00b348e0f17fe761"
+    },
+    {
+      "motion": "jumps1_subject5",
+      "samples": 1223,
+      "old_hand_min_z_m": [
+        0.3886517041273806,
+        0.4831164676579412,
+        0.6271597248965086
+      ],
+      "new_hand_min_z_m": [
+        0.46604974537605376,
+        0.5539777489740328,
+        0.6656733831742425
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.04779592513345834,
+      "hand_self_penetration_above_3cm_fraction": 0.001635322976287817,
+      "npz_sha256": "1511344ede1a9e8fe4577de0175777be1ade481f13ff52b8a41e512f8cc3aaab"
+    },
+    {
+      "motion": "run1_subject2",
+      "samples": 1190,
+      "old_hand_min_z_m": [
+        0.40174049335381434,
+        0.5398477018915336,
+        0.7418173462168907
+      ],
+      "new_hand_min_z_m": [
+        0.449191397343496,
+        0.6046435924470016,
+        0.7587803168318616
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.036996174791547605,
+      "hand_self_penetration_above_3cm_fraction": 0.0008403361344537816,
+      "npz_sha256": "4ecaf411f19f122842bcfd2b38a4ba6b5fc4b87175d9ca09a84607178d4fef1b"
+    },
+    {
+      "motion": "run1_subject5",
+      "samples": 1190,
+      "old_hand_min_z_m": [
+        0.31858796362723185,
+        0.49662986243528934,
+        0.6886397630671428
+      ],
+      "new_hand_min_z_m": [
+        0.39404348759467644,
+        0.5648566555849707,
+        0.7082324771112778
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.03617324222140522,
+      "hand_self_penetration_above_3cm_fraction": 0.0008403361344537816,
+      "npz_sha256": "02a2a8aecf58f6e939a2b48b00e7c50a000c949bfe695105b9613db7fce8edc4"
+    },
+    {
+      "motion": "run2_subject1",
+      "samples": 1225,
+      "old_hand_min_z_m": [
+        0.2531417514810379,
+        0.4550206721935046,
+        0.6078797404265283
+      ],
+      "new_hand_min_z_m": [
+        0.3230089682656607,
+        0.5236807185740027,
+        0.6590647227063302
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.05695214963165127,
+      "hand_self_penetration_above_3cm_fraction": 0.0032653061224489797,
+      "npz_sha256": "b47f3f5d0db9afe9a52f25577caf892c68a81eb1e5302ec39364f13316120408"
+    },
+    {
+      "motion": "run2_subject4",
+      "samples": 1225,
+      "old_hand_min_z_m": [
+        0.28517885370965435,
+        0.46030557255339033,
+        0.617480856867691
+      ],
+      "new_hand_min_z_m": [
+        0.375538051842996,
+        0.5247584535287356,
+        0.662255101819581
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.11246085281138048,
+      "hand_self_penetration_above_3cm_fraction": 0.09959183673469388,
+      "npz_sha256": "c1fdbbf93dab5d08acae6db8c73efbaf6891f621efc2174a9c14b6f5c3743a12"
+    },
+    {
+      "motion": "sprint1_subject2",
+      "samples": 1366,
+      "old_hand_min_z_m": [
+        0.3370686934417919,
+        0.4300494238102185,
+        0.5710478401231165
+      ],
+      "new_hand_min_z_m": [
+        0.4102234348590308,
+        0.512166946992378,
+        0.6321873533816336
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.056358421402828096,
+      "hand_self_penetration_above_3cm_fraction": 0.04685212298682284,
+      "npz_sha256": "fdf67bde83bb10c88897192efe898b48d7712a760f76a23d3feaf5b2b902d577"
+    },
+    {
+      "motion": "sprint1_subject4",
+      "samples": 1366,
+      "old_hand_min_z_m": [
+        0.24526422201510908,
+        0.42774070492766697,
+        0.5576357133391381
+      ],
+      "new_hand_min_z_m": [
+        0.33305287709488224,
+        0.500884640597624,
+        0.6213580122351824
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.08595044497460064,
+      "hand_self_penetration_above_3cm_fraction": 0.2891654465592972,
+      "npz_sha256": "b68c4f845107138d5aa233f653337db5343633f8823bbe443a467c6bb1ad2676"
+    },
+    {
+      "motion": "walk1_subject1",
+      "samples": 1307,
+      "old_hand_min_z_m": [
+        0.4599784126353782,
+        0.5040867360332727,
+        0.5906605429596519
+      ],
+      "new_hand_min_z_m": [
+        0.5311362031965527,
+        0.5800569735844592,
+        0.6430714493942216
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.055074162863893515,
+      "hand_self_penetration_above_3cm_fraction": 0.001530221882172915,
+      "npz_sha256": "1900cb543de6aa147566b67db05e21dbe8815423534fa97b5b5c3b755f8d15f8"
+    },
+    {
+      "motion": "walk1_subject2",
+      "samples": 1307,
+      "old_hand_min_z_m": [
+        0.4500626202034563,
+        0.5037373481009232,
+        0.5556907007604367
+      ],
+      "new_hand_min_z_m": [
+        0.5218929139129391,
+        0.5825014673040863,
+        0.622483403264174
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.02413844111169518,
+      "hand_self_penetration_above_3cm_fraction": 0.0,
+      "npz_sha256": "caee7862a1c05ddc53d77dcd7da2c3004a1b192390717f5468f8afee6fb135e2"
+    },
+    {
+      "motion": "walk1_subject5",
+      "samples": 1307,
+      "old_hand_min_z_m": [
+        0.3959629243712902,
+        0.46260057448525177,
+        0.5371625827216149
+      ],
+      "new_hand_min_z_m": [
+        0.4617150401054057,
+        0.5374730458349405,
+        0.6047110103274387
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.03131273564458531,
+      "hand_self_penetration_above_3cm_fraction": 0.0007651109410864575,
+      "npz_sha256": "92b892e364fce6d4efa5626d84b2168861b9b7a3662522e6a74a54a3f134cc12"
+    },
+    {
+      "motion": "walk2_subject1",
+      "samples": 1191,
+      "old_hand_min_z_m": [
+        0.2590642739561475,
+        0.40816319229451287,
+        0.609734308554704
+      ],
+      "new_hand_min_z_m": [
+        0.3473191427880642,
+        0.48834248393418594,
+        0.6659913954225573
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.08044566155573149,
+      "hand_self_penetration_above_3cm_fraction": 0.02938706968933669,
+      "npz_sha256": "7060b83e66e6ffd919cc989fa7b758d67405cc5207d5112b022111f2c10f83c2"
+    },
+    {
+      "motion": "walk2_subject3",
+      "samples": 1191,
+      "old_hand_min_z_m": [
+        0.012230786027570079,
+        0.18109984309823918,
+        0.5482422734128551
+      ],
+      "new_hand_min_z_m": [
+        0.05939419043402164,
+        0.2096549107399534,
+        0.6084361046892697
+      ],
+      "previous_contact_samples": 9,
+      "previous_contact_now_above_5cm": 9,
+      "max_hand_self_penetration_m": 0.07389189361387515,
+      "hand_self_penetration_above_3cm_fraction": 0.027707808564231738,
+      "npz_sha256": "c9d9a9f8fdb51fb8a87b1983e39db13559928de5141afd5d88ec7602e7251dca"
+    },
+    {
+      "motion": "walk2_subject4",
+      "samples": 1191,
+      "old_hand_min_z_m": [
+        0.3424382186529986,
+        0.46939878503192656,
+        0.5818906746314116
+      ],
+      "new_hand_min_z_m": [
+        0.40032366810335485,
+        0.5334954309824738,
+        0.6376548498811104
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.07039858418954956,
+      "hand_self_penetration_above_3cm_fraction": 0.037783375314861464,
+      "npz_sha256": "d230d4bfeef004a445d70fdd01c82e34cc761f7e3dbe0d1c26765a11ff79629b"
+    },
+    {
+      "motion": "walk3_subject1",
+      "samples": 1234,
+      "old_hand_min_z_m": [
+        -0.1500724982419952,
+        -0.027910559630447362,
+        0.6051966472105227
+      ],
+      "new_hand_min_z_m": [
+        -0.14811643897667182,
+        -0.02768289349116817,
+        0.667337028083304
+      ],
+      "previous_contact_samples": 139,
+      "previous_contact_now_above_5cm": 2,
+      "max_hand_self_penetration_m": 0.04612380720032102,
+      "hand_self_penetration_above_3cm_fraction": 0.017828200972447326,
+      "npz_sha256": "0ccdc066d47b7bc24ebd959dd78cc4b35d7ccdaf9bee21aef6833b92932108c2"
+    },
+    {
+      "motion": "walk3_subject2",
+      "samples": 1234,
+      "old_hand_min_z_m": [
+        0.4531966948850522,
+        0.503637424608211,
+        0.5498010958770994
+      ],
+      "new_hand_min_z_m": [
+        0.5341073850731993,
+        0.5805700325188673,
+        0.6151607614992196
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.0371140720975931,
+      "hand_self_penetration_above_3cm_fraction": 0.004862236628849271,
+      "npz_sha256": "df22b2dc1b5e6ccd9d887a7e3eab19d62a530b6f837be504d64700b23208a08d"
+    },
+    {
+      "motion": "walk3_subject3",
+      "samples": 1234,
+      "old_hand_min_z_m": [
+        -0.002190074873971798,
+        0.22824919427482138,
+        0.5450537869090855
+      ],
+      "new_hand_min_z_m": [
+        0.06808743466929079,
+        0.22985552588487804,
+        0.6120553916694202
+      ],
+      "previous_contact_samples": 1,
+      "previous_contact_now_above_5cm": 1,
+      "max_hand_self_penetration_m": 0.06706100388142348,
+      "hand_self_penetration_above_3cm_fraction": 0.050243111831442464,
+      "npz_sha256": "ef2030f3150cd44eb62e7208e7f0047a811333ec2b88e513af67f9f562677450"
+    },
+    {
+      "motion": "walk3_subject4",
+      "samples": 1234,
+      "old_hand_min_z_m": [
+        -0.07191327168064875,
+        0.06605546752303067,
+        0.5803971967214465
+      ],
+      "new_hand_min_z_m": [
+        -0.09196231501437414,
+        0.08647273673896509,
+        0.6396901869886626
+      ],
+      "previous_contact_samples": 25,
+      "previous_contact_now_above_5cm": 3,
+      "max_hand_self_penetration_m": 0.1309474338451385,
+      "hand_self_penetration_above_3cm_fraction": 0.06482982171799027,
+      "npz_sha256": "8a1589a5b575ed09b0de965a001e5c9d703c417dd3be4869bc295101cca6584e"
+    },
+    {
+      "motion": "walk3_subject5",
+      "samples": 1234,
+      "old_hand_min_z_m": [
+        0.3308917821327302,
+        0.6005652544203771,
+        0.715020826536042
+      ],
+      "new_hand_min_z_m": [
+        0.37258791446367157,
+        0.6174879042244986,
+        0.7132803455033903
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.04861602007594801,
+      "hand_self_penetration_above_3cm_fraction": 0.01539708265802269,
+      "npz_sha256": "1c15ed786ddd3cfc543a7cb3b4784a296f24a3c3168988a6f87124d4304dc09b"
+    },
+    {
+      "motion": "walk4_subject1",
+      "samples": 820,
+      "old_hand_min_z_m": [
+        0.11429835944974581,
+        0.6195067981454583,
+        0.6955964934492533
+      ],
+      "new_hand_min_z_m": [
+        0.19064603736948116,
+        0.6777431194984975,
+        0.73701203801936
+      ],
+      "previous_contact_samples": 0,
+      "previous_contact_now_above_5cm": 0,
+      "max_hand_self_penetration_m": 0.06540502257135522,
+      "hand_self_penetration_above_3cm_fraction": 0.06585365853658537,
+      "npz_sha256": "8e15cca986cb9a31f177592644d026530cc67cab6f33c974695c6591f9c832b2"
+    }
+  ],
+  "retargeting": "Existing joint/root trajectories remain kinematically valid; repeating unchanged IK would produce the same result. Contact geometry changed; dynamic replay is required and failed support motions may need contact-aware retargeting.",
+  "source_motions_modified": false
+}

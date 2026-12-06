@@ -1,0 +1,114 @@
+{
+  "kind": "g1_rubber_hand_assembly",
+  "units": {
+    "length": "m",
+    "mass": "kg"
+  },
+  "note": "Rigid donor wrist-yaw shell plus rubber hand; IRMV wrist origins, axes and joint count retained. Only G1 donor masses and inertias are used, transformed with the installation. No old IRMV hand inertias or extra adapter mass are used.",
+  "source_files": [
+    {
+      "path": "provenance/g1_hands/g1_custom_collision_29dof.urdf",
+      "sha256": "1dae45dfebc3182139ceda531b501aed50486d851ac2d12b8d60d44960d1cb7f"
+    },
+    {
+      "path": "config/g1_hand_mount.json",
+      "sha256": "711524d0aab9a9c3bbe022ca64528dfccbd802e4e5d9a26e5fc6e4da9513b93a"
+    },
+    {
+      "path": "provenance/g1_hands/left_wrist_yaw_link.STL",
+      "sha256": "83f8fb3a726bf9613d65dd14f0f447cb918c3c95b3938042a0c9c09749267d3b"
+    },
+    {
+      "path": "provenance/g1_hands/left_rubber_hand.STL",
+      "sha256": "cff2221a690fa69303f61fce68f2d155c1517b52efb6ca9262dd56e0bc6e70fe"
+    },
+    {
+      "path": "provenance/g1_hands/right_wrist_yaw_link.STL",
+      "sha256": "bc9dece2d12509707e0057ba2e48df8f3d56db0c79410212963a25e8a50f61a6"
+    },
+    {
+      "path": "provenance/g1_hands/right_rubber_hand.STL",
+      "sha256": "99533b778bca6246144fa511bb9d4e555e075c641f2a0251e04372869cd99d67"
+    }
+  ],
+  "bodies": {
+    "left_wrist_end_link": {
+      "mass": 0.25457647,
+      "com": "0.0953244302010514 -0.00280825470879963 -0.031382583860811",
+      "fullinertia": "0.000150445179172576 0.000643113268533374 0.000560113947503971 3.76027540900261e-05 -2.95494158590577e-06 3.77548424129157e-06",
+      "inertial_urdf_xml": "<inertial><origin xyz=\"0.0953244302010514 -0.00280825470879963 -0.031382583860811\" rpy=\"0 0 0\" /><mass value=\"0.25457647\" /><inertia ixx=\"0.000150445179172576\" iyy=\"0.000643113268533374\" izz=\"0.000560113947503971\" ixy=\"3.76027540900261e-05\" ixz=\"-2.95494158590577e-06\" iyz=\"3.77548424129157e-06\" /></inertial>",
+      "visual_mesh": "visual/g1_left_hand_assembly.stl",
+      "bounds": [
+        [
+          0.006507345184683801,
+          -0.0479060634970665,
+          -0.07602889853715897
+        ],
+        [
+          0.19782935118675232,
+          0.027000001192092896,
+          0.030449896872043608
+        ]
+      ],
+      "donor_bodies": [
+        "left_wrist_yaw_link",
+        "left_rubber_hand"
+      ],
+      "assembly_mount_transform": {
+        "rpy": [
+          0,
+          0,
+          0
+        ],
+        "translation": [
+          0.0245,
+          -0.003,
+          -0.033
+        ]
+      },
+      "donor_palm_fixed_transform": {
+        "xyz": "0.0415 0.003 0",
+        "rpy": "0 0 0"
+      }
+    },
+    "right_wrist_end_link": {
+      "mass": 0.25457647,
+      "com": "0.0953244302010514 0.00280825470879963 -0.031382583860811",
+      "fullinertia": "0.000150445179172576 0.000643113268533374 0.000560113947503971 -3.76027540900261e-05 -2.95494158590577e-06 -3.77548424129157e-06",
+      "inertial_urdf_xml": "<inertial><origin xyz=\"0.0953244302010514 0.00280825470879963 -0.031382583860811\" rpy=\"0 0 0\" /><mass value=\"0.25457647\" /><inertia ixx=\"0.000150445179172576\" iyy=\"0.000643113268533374\" izz=\"0.000560113947503971\" ixy=\"-3.76027540900261e-05\" ixz=\"-2.95494158590577e-06\" iyz=\"-3.77548424129157e-06\" /></inertial>",
+      "visual_mesh": "visual/g1_right_hand_assembly.stl",
+      "bounds": [
+        [
+          0.006507345184683801,
+          -0.026999999329447747,
+          -0.07602892461419106
+        ],
+        [
+          0.19782809948921204,
+          0.0479060634970665,
+          0.030449896872043608
+        ]
+      ],
+      "donor_bodies": [
+        "right_wrist_yaw_link",
+        "right_rubber_hand"
+      ],
+      "assembly_mount_transform": {
+        "rpy": [
+          0,
+          0,
+          0
+        ],
+        "translation": [
+          0.0245,
+          0.003,
+          -0.033
+        ]
+      },
+      "donor_palm_fixed_transform": {
+        "xyz": "0.0415 -0.003 0",
+        "rpy": "0 0 0"
+      }
+    }
+  }
+}

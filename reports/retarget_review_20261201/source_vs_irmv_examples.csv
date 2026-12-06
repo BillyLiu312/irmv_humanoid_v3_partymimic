@@ -1,0 +1,5 @@
+index,source,video_start_s,duration_s,source_start_s,source_end_s
+1,walk3_subject3,0.0,20.0,173.2,193.2
+2,walk2_subject3,20.0,6.0,180.9,186.9
+3,fight1_subject3,26.0,6.0,200.8,206.8
+4,fallAndGetUp2_subject3,32.0,5.52,158.4,163.92

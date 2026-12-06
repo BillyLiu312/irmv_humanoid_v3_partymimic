@@ -1,0 +1,243 @@
+{
+  "upstream": {
+    "url": "https://github.com/Roboparty/PartyMimic",
+    "commit": "8ee98945a36b4c4bd4288ba686989ec2029b3112"
+  },
+  "retarget": {
+    "url": "https://github.com/Roboparty/human-humanoid-tools",
+    "commit": "ed8b35045cac0f499ee1ae94aedf7fdfc17f0efd",
+    "ik_iterations": 24,
+    "input_fps": 30,
+    "output_fps": 50,
+    "foot_polish": false,
+    "clip_floor_snap": true,
+    "calibration": "G1 zero pose matched by IRMV elbows +pi/2"
+  },
+  "robot": {
+    "source_urdf_sha256": "f41185509e249e766957d86a32fed29e3e193e9bacacf3e3da47369ac309d1fd",
+    "mesh_source": "IRMV_Humanoid_v1.1 2",
+    "mesh_compatibility": "User confirmed 2026-11-30: v3 and v1.1 share meshes; v3 fixes parameters and URDF bugs",
+    "active_joints": 25,
+    "fixed_neck_joints": 2
+  },
+  "training": {
+    "status": "COMPLETE: 12000 iterations, 123142144 transitions; final nominal eval 3 repeats per clip",
+    "interface": "joint",
+    "shared_policy": true,
+    "mirror": false,
+    "contact_reward": false
+  },
+  "data": {
+    "source": "lvhaidong/LAFAN1_Retargeting_Dataset",
+    "license": "CC BY-NC-ND 4.0",
+    "source_clips": 40,
+    "held_out_rule": "subject3",
+    "claims": "Initial multi-motion baseline; not the upstream 41-hour recipe",
+    "curated_library": {
+      "train": {
+        "clips": 381,
+        "minutes": 99.15699999999998,
+        "source_clips": 34,
+        "categories": {
+          "dance": {
+            "clips": 83,
+            "seconds": 762.76
+          },
+          "fallAndGetUp": {
+            "clips": 88,
+            "seconds": 475.1200000000001
+          },
+          "fight": {
+            "clips": 29,
+            "seconds": 413.5000000000001
+          },
+          "fightAndSports": {
+            "clips": 44,
+            "seconds": 301.4200000000001
+          },
+          "jumps": {
+            "clips": 28,
+            "seconds": 641.2200000000001
+          },
+          "run": {
+            "clips": 31,
+            "seconds": 831.72
+          },
+          "sprint": {
+            "clips": 19,
+            "seconds": 528.58
+          },
+          "walk": {
+            "clips": 59,
+            "seconds": 1995.099999999999
+          }
+        }
+      },
+      "test": {
+        "clips": 59,
+        "minutes": 16.67866666666667,
+        "source_clips": 6,
+        "categories": {
+          "dance": {
+            "clips": 14,
+            "seconds": 329.3
+          },
+          "fallAndGetUp": {
+            "clips": 17,
+            "seconds": 84.14
+          },
+          "fight": {
+            "clips": 15,
+            "seconds": 157.46
+          },
+          "walk": {
+            "clips": 13,
+            "seconds": 429.82000000000005
+          }
+        }
+      }
+    }
+  },
+  "local_upstream_fix": "Write train_log.csv header for an empty log file, including resumed runs in a new directory",
+  "results": {
+    "scope": "IRMV LAFAN baseline; generality limited to the tested references and simulation",
+    "training": {
+      "last_logged_iteration": 12000,
+      "final_training_episode_return": -1.47341
+    },
+    "splits": {
+      "train": {
+        "clips": 381,
+        "mean_return": 0.7868400812149048,
+        "completion": 0.986001749522984,
+        "categories": {
+          "dance": {
+            "clips": 83,
+            "mean_return": 0.7784481927710843,
+            "completion": 1.0
+          },
+          "fallAndGetUp": {
+            "clips": 88,
+            "mean_return": 0.7296352272727273,
+            "completion": 0.962125
+          },
+          "fight": {
+            "clips": 29,
+            "mean_return": 0.8160655172413792,
+            "completion": 1.0
+          },
+          "fightAndSports": {
+            "clips": 44,
+            "mean_return": 0.8276181818181819,
+            "completion": 1.0
+          },
+          "jumps": {
+            "clips": 28,
+            "mean_return": 0.7747142857142858,
+            "completion": 1.0
+          },
+          "run": {
+            "clips": 31,
+            "mean_return": 0.7591870967741935,
+            "completion": 1.0
+          },
+          "sprint": {
+            "clips": 19,
+            "mean_return": 0.7531894736842104,
+            "completion": 0.8947368421052632
+          },
+          "walk": {
+            "clips": 59,
+            "mean_return": 0.870308474576271,
+            "completion": 1.0
+          }
+        }
+      },
+      "test": {
+        "clips": 59,
+        "mean_return": 0.628437340259552,
+        "completion": 0.7401129901409149,
+        "categories": {
+          "dance": {
+            "clips": 14,
+            "mean_return": 0.8323999999999998,
+            "completion": 1.0
+          },
+          "fallAndGetUp": {
+            "clips": 17,
+            "mean_return": 0.5659294117647059,
+            "completion": 0.6470588235294118
+          },
+          "fight": {
+            "clips": 15,
+            "mean_return": 0.6520466666666667,
+            "completion": 0.8222666666666666
+          },
+          "walk": {
+            "clips": 13,
+            "mean_return": 0.4633,
+            "completion": 0.4872307692307692
+          }
+        }
+      }
+    },
+    "onnx_parity": {
+      "status": "PASS",
+      "cases": 20,
+      "max_absolute_action_error": 2.1457672119140625e-06,
+      "robot": "irmv",
+      "action_dimension": 25,
+      "sha256": "1bf6d358b292be25375b51465401f4638c90e4ceafb3784a1657e434b20d06fb"
+    }
+  },
+  "artifacts": {
+    "last.pt": {
+      "bytes": 126981761,
+      "sha256": "fe28d1be95c13113082ef215e9789e5bebb69106e34a54d57d0ed0d9d883e512"
+    },
+    "ckpt_012000.pt": {
+      "bytes": 78957149,
+      "sha256": "ff077ce677c459405cf492c3e4fd81f20358e86a38237c22648283b2ec172ffa"
+    },
+    "deploy/irmv_wbc.onnx": {
+      "bytes": 34878590,
+      "sha256": "1bf6d358b292be25375b51465401f4638c90e4ceafb3784a1657e434b20d06fb"
+    },
+    "deploy/irmv_wbc.yaml": {
+      "bytes": 4259,
+      "sha256": "a0126093ceeca8d9ded19f039a989f169fa72a47b045c0d6e268c118b664cf3f"
+    },
+    "deploy/irmv_wbc.parity.json": {
+      "bytes": 217,
+      "sha256": "d11164357bd5e0a374fd6c4af276646afcceb7663bfc79ea51d5bdd5104bf622"
+    },
+    "RESULTS.md": {
+      "bytes": 1031,
+      "sha256": "6f0836b1d38dd6999cea3fc6651ca0b22828767e44aa803aad542ad042eb26fc"
+    },
+    "summary.json": {
+      "bytes": 2351,
+      "sha256": "4b1031c9c81cfc2fa165b98c7a791839f645be0742e38e741ef42985e41b2936"
+    },
+    "training_curves.png": {
+      "bytes": 156038,
+      "sha256": "c72ece9e5807215553401285916224d4642f1b932f35792a800f91c178cdacad"
+    },
+    "eval_train.json": {
+      "bytes": 35741,
+      "sha256": "b4662df5d78ac0a275e4a3bf530bacafe5313ba9ae83103f5a565a4e8c75b70b"
+    },
+    "eval_test.json": {
+      "bytes": 7335,
+      "sha256": "62e2efc01a63b0697c36b2042f66ef9a7e47fda399959b47e2cbe433000186e7"
+    },
+    "training_validation.json": {
+      "bytes": 338,
+      "sha256": "a2a6889affd5460f4190f648455b53f70c31a0bcffa713bd14b42f01829e8d82"
+    },
+    "representative_test.mp4": {
+      "bytes": 1583175,
+      "sha256": "93462992f4db6cebda2eb774af2d2fb31f2ba96fdaa4e706bc1ce701aaf19ca9"
+    }
+  }
+}

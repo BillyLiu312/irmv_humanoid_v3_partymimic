@@ -1,3 +1,10 @@
+# IRMV humanoid v3 controller package
+
+This private IRMV adaptation preserves PartyMimic training, retargeting, export tools and the 25-joint robot assets. See [the IRMV runbook](README.irmv.zh-CN.md) and [deployment metadata](deploy/irmv_humanoid_v3/README.md).
+Runtime machines can use [`irmv_humanoid_v3_pico_bridge`](https://github.com/BillyLiu312/irmv_humanoid_v3_pico_bridge) and its frozen Release bundle independently. An IRMV hardware SDK backend is still required for real motor control.
+
+The original upstream README follows.
+
 # PartyMimic
 
 <p align="center">

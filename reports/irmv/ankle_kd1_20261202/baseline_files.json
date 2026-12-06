@@ -1,0 +1,30 @@
+[
+  {
+    "path": "irmv_v3.py",
+    "sha256": "c3c863d40724d384f3c32ba7f6447b7b78221177de8cb1751313da6d5b6b1c9a"
+  },
+  {
+    "path": "PartyMimic/assets/irmv_humanoid/provenance/irmv_v3.py",
+    "sha256": "c3c863d40724d384f3c32ba7f6447b7b78221177de8cb1751313da6d5b6b1c9a"
+  },
+  {
+    "path": "PartyMimic/assets/irmv_humanoid/config/robot_parameters.yaml",
+    "sha256": "5519691acbee339ebc2221d318f9eb1a24313eeea71a06052d4d12737476d13a"
+  },
+  {
+    "path": "PartyMimic/assets/irmv_humanoid/config/resolved_parameters.json",
+    "sha256": "93aa0acd9c00eb37fa99747ce0da718cc3f774aa303033d5612d0362a16f26b0"
+  },
+  {
+    "path": "PartyMimic/assets/irmv_humanoid/config/lower_body_reference.json",
+    "sha256": "bdc9ec0d1087737a899437214f8b3ad718727351cdf2235d7cd3e5a764d71bd5"
+  },
+  {
+    "path": "PartyMimic/assets/irmv_humanoid/mjcf/irmv_humanoid_train.xml",
+    "sha256": "058af18459848c68ea4babb2979181c832f507ad614a853343fe86f181439852"
+  },
+  {
+    "path": "PartyMimic/assets/irmv_humanoid/urdf/irmv_humanoid_train.urdf",
+    "sha256": "6bca58b5604674ea47bd9d1e0a22a89d777acc0d7b29097806431acd9a93d03f"
+  }
+]

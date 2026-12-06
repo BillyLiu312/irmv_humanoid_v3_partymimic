@@ -1,0 +1,422 @@
+{
+  "scope": "Read-only upstream support inference on test references; training assets untouched",
+  "seconds": 8.608460664749146,
+  "clips": {
+    "dance1_subject3__f000000_000721": {
+      "boxes": [
+        [
+          -0.306,
+          0.041,
+          1.0,
+          0.05,
+          0.8827,
+          1.0,
+          2.9019
+        ]
+      ],
+      "ok": false,
+      "kinds": [
+        "step/seat",
+        "wall"
+      ],
+      "seat_s": 0.0,
+      "lean_s": 11.3
+    },
+    "dance1_subject3__f000800_001491": null,
+    "dance1_subject3__f001520_001696": null,
+    "dance1_subject3__f001725_002051": null,
+    "dance1_subject3__f002080_002466": null,
+    "dance1_subject3__f002550_002741": null,
+    "dance1_subject3__f002825_004231": null,
+    "dance1_subject3__f004265_005236": null,
+    "dance1_subject3__f005265_006574": null,
+    "dance2_subject3__f000000_008151": {
+      "boxes": [
+        [
+          -0.2518,
+          0.0251,
+          1.0,
+          0.05,
+          0.8112,
+          1.0,
+          2.7391
+        ]
+      ],
+      "ok": false,
+      "kinds": [
+        "step/seat",
+        "wall"
+      ],
+      "seat_s": 0.0,
+      "lean_s": 23.6
+    },
+    "dance2_subject3__f008180_008291": null,
+    "dance2_subject3__f009015_010316": null,
+    "dance2_subject3__f010530_010921": null,
+    "dance2_subject3__f010950_011284": {
+      "boxes": [
+        [
+          3.5426,
+          -0.2916,
+          1.0,
+          0.05,
+          0.6,
+          1.0,
+          3.119
+        ],
+        [
+          3.7598,
+          -0.3151,
+          0.4024,
+          0.0831,
+          0.12,
+          0.4024,
+          1.5689
+        ]
+      ],
+      "ok": false,
+      "kinds": [
+        "step/seat",
+        "wall"
+      ],
+      "seat_s": 0.0,
+      "lean_s": 2.2
+    },
+    "fallAndGetUp2_subject3__f000000_000321": {
+      "boxes": [
+        [
+          -0.2942,
+          0.0346,
+          1.0,
+          0.05,
+          0.8105,
+          1.0,
+          3.0247
+        ],
+        [
+          -0.214,
+          0.0202,
+          0.4471,
+          0.0864,
+          0.12,
+          0.4471,
+          1.539
+        ]
+      ],
+      "ok": false,
+      "kinds": [
+        "step/seat",
+        "wall"
+      ],
+      "seat_s": 0.0,
+      "lean_s": 2.6
+    },
+    "fallAndGetUp2_subject3__f000365_000466": null,
+    "fallAndGetUp2_subject3__f000520_000681": null,
+    "fallAndGetUp2_subject3__f000765_001041": {
+      "boxes": [],
+      "ok": false,
+      "kinds": [
+        "unsupported"
+      ],
+      "seat_s": 0.0,
+      "lean_s": 0.5
+    },
+    "fallAndGetUp2_subject3__f001545_001851": null,
+    "fallAndGetUp2_subject3__f002090_002411": null,
+    "fallAndGetUp2_subject3__f002660_003046": null,
+    "fallAndGetUp2_subject3__f003130_003306": null,
+    "fallAndGetUp2_subject3__f003545_003736": null,
+    "fallAndGetUp2_subject3__f003790_003901": null,
+    "fallAndGetUp2_subject3__f003930_004116": null,
+    "fallAndGetUp2_subject3__f004285_004506": null,
+    "fallAndGetUp2_subject3__f004870_005151": null,
+    "fallAndGetUp2_subject3__f005630_005981": {
+      "boxes": [
+        [
+          0.1183,
+          0.1313,
+          1.0,
+          0.05,
+          0.6,
+          1.0,
+          -2.6804
+        ],
+        [
+          -0.5271,
+          0.5753,
+          0.0687,
+          0.0877,
+          0.12,
+          0.0687,
+          2.8068
+        ]
+      ],
+      "ok": false,
+      "kinds": [
+        "step/seat",
+        "wall"
+      ],
+      "seat_s": 0.0,
+      "lean_s": 1.0
+    },
+    "fallAndGetUp2_subject3__f006375_006606": null,
+    "fallAndGetUp2_subject3__f007135_007446": null,
+    "fallAndGetUp2_subject3__f007920_008196": null,
+    "fight1_subject3__f000000_000136": {
+      "boxes": [
+        [
+          -0.267,
+          0.2515,
+          1.0,
+          0.05,
+          0.6625,
+          1.0,
+          2.8275
+        ]
+      ],
+      "ok": false,
+      "kinds": [
+        "wall"
+      ],
+      "seat_s": 0.0,
+      "lean_s": 2.5
+    },
+    "fight1_subject3__f001315_001846": {
+      "boxes": [
+        [
+          0.6926,
+          -1.0171,
+          1.0,
+          0.05,
+          0.6,
+          1.0,
+          -0.4555
+        ]
+      ],
+      "ok": false,
+      "kinds": [
+        "wall"
+      ],
+      "seat_s": 0.1,
+      "lean_s": 2.2
+    },
+    "fight1_subject3__f003310_003606": null,
+    "fight1_subject3__f003735_004061": null,
+    "fight1_subject3__f004205_004321": null,
+    "fight1_subject3__f004360_006086": {
+      "boxes": [
+        [
+          1.9182,
+          -1.5764,
+          1.0,
+          0.05,
+          0.611,
+          1.0,
+          -2.3344
+        ]
+      ],
+      "ok": false,
+      "kinds": [
+        "step/seat",
+        "wall"
+      ],
+      "seat_s": 0.0,
+      "lean_s": 4.8
+    },
+    "fight1_subject3__f006175_006486": null,
+    "fight1_subject3__f006715_007166": null,
+    "fight1_subject3__f007210_008456": null,
+    "fight1_subject3__f008485_008891": null,
+    "fight1_subject3__f009210_010006": null,
+    "fight1_subject3__f010040_010156": {
+      "boxes": [
+        [
+          0.9703,
+          0.8271,
+          0.0644,
+          0.25,
+          0.25,
+          0.0644,
+          2.6439
+        ]
+      ],
+      "ok": true,
+      "kinds": [
+        "step/seat"
+      ],
+      "seat_s": 0.0,
+      "lean_s": 0.0
+    },
+    "fight1_subject3__f010205_010826": null,
+    "fight1_subject3__f010905_011161": null,
+    "fight1_subject3__f011705_012244": {
+      "boxes": [
+        [
+          -1.1432,
+          1.3283,
+          1.0,
+          0.05,
+          0.6257,
+          1.0,
+          3.0034
+        ]
+      ],
+      "ok": false,
+      "kinds": [
+        "step/seat",
+        "wall"
+      ],
+      "seat_s": 0.0,
+      "lean_s": 3.3
+    },
+    "walk2_subject3__f000000_007161": {
+      "boxes": [
+        [
+          0.082,
+          -0.1317,
+          1.0,
+          0.05,
+          4.2879,
+          1.0,
+          -1.3754
+        ]
+      ],
+      "ok": false,
+      "kinds": [
+        "step/seat",
+        "wall"
+      ],
+      "seat_s": 0.0,
+      "lean_s": 21.4
+    },
+    "walk2_subject3__f007190_008851": null,
+    "walk2_subject3__f009045_009276": {
+      "boxes": [
+        [
+          -4.3152,
+          -1.1391,
+          0.0957,
+          0.05,
+          0.12,
+          0.0957,
+          0.0
+        ]
+      ],
+      "ok": false,
+      "kinds": [
+        "step/seat"
+      ],
+      "seat_s": 1.4,
+      "lean_s": 0.0
+    },
+    "walk2_subject3__f009480_009756": null,
+    "walk2_subject3__f010215_011909": {
+      "boxes": [
+        [
+          3.2911,
+          0.4834,
+          1.0,
+          0.05,
+          0.6544,
+          1.0,
+          3.0007
+        ]
+      ],
+      "ok": false,
+      "kinds": [
+        "step/seat",
+        "wall"
+      ],
+      "seat_s": 0.0,
+      "lean_s": 4.3
+    },
+    "walk3_subject3__f000000_006281": {
+      "boxes": [
+        [
+          -0.0878,
+          -1.4946,
+          1.0,
+          0.05,
+          2.025,
+          1.0,
+          -0.6816
+        ]
+      ],
+      "ok": false,
+      "kinds": [
+        "step/seat",
+        "wall"
+      ],
+      "seat_s": 0.0,
+      "lean_s": 22.0
+    },
+    "walk3_subject3__f007520_008631": null,
+    "walk3_subject3__f008660_009686": {
+      "boxes": [
+        [
+          -0.1988,
+          1.1041,
+          0.0896,
+          0.2938,
+          0.12,
+          0.0896,
+          2.6165
+        ]
+      ],
+      "ok": false,
+      "kinds": [
+        "step/seat"
+      ],
+      "seat_s": 0.0,
+      "lean_s": 0.0
+    },
+    "walk3_subject3__f009930_010041": {
+      "boxes": [
+        [
+          1.348,
+          -0.0672,
+          0.0612,
+          0.1165,
+          0.12,
+          0.0612,
+          -2.4607
+        ]
+      ],
+      "ok": true,
+      "kinds": [
+        "step/seat"
+      ],
+      "seat_s": 0.0,
+      "lean_s": 0.0
+    },
+    "walk3_subject3__f010160_010311": {
+      "boxes": [],
+      "ok": false,
+      "kinds": [
+        "unsupported"
+      ],
+      "seat_s": 0.0,
+      "lean_s": 0.0
+    },
+    "walk3_subject3__f010350_010531": {
+      "boxes": [],
+      "ok": false,
+      "kinds": [
+        "unsupported"
+      ],
+      "seat_s": 0.0,
+      "lean_s": 0.0
+    },
+    "walk3_subject3__f010695_012146": {
+      "boxes": [],
+      "ok": false,
+      "kinds": [
+        "unsupported"
+      ],
+      "seat_s": 0.5,
+      "lean_s": 0.0
+    },
+    "walk3_subject3__f012175_012331": null
+  }
+}

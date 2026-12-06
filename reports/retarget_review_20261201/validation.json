@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "full_motion_count": 40,
+  "overview_count": 40,
+  "overview_seconds": 80,
+  "seconds_per_motion": 2,
+  "raw_ik_root_exactly_preserved": true,
+  "all_source_frames_retained": true,
+  "user_decides_acceptance": true,
+  "source_vs_target_examples_seconds": 37.52,
+  "retrained": false
+}

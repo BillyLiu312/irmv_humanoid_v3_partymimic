@@ -1,0 +1,33 @@
+{
+  "baseline_run": "raw_v2_s0_20261201",
+  "new_run": "raw_v2_ankle_kd1_s0_20261202",
+  "initialization": "fresh",
+  "parameter_changes": [
+    {
+      "joint": "left_ankle_pitch",
+      "field": "damping",
+      "before": 2.0,
+      "after": 1.0
+    },
+    {
+      "joint": "left_ankle_roll",
+      "field": "damping",
+      "before": 2.0,
+      "after": 1.0
+    },
+    {
+      "joint": "right_ankle_pitch",
+      "field": "damping",
+      "before": 2.0,
+      "after": 1.0
+    },
+    {
+      "joint": "right_ankle_roll",
+      "field": "damping",
+      "before": 2.0,
+      "after": 1.0
+    }
+  ],
+  "action_scale_unchanged": true,
+  "motion_data_unchanged": true
+}

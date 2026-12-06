@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "verified_at_utc": "2026-12-03T04:40:58.729368+00:00",
+  "scope": "Offline contract and PyTorch/ONNX numerical alignment; no hardware run or new physics evaluation",
+  "checkpoint_iteration": 12000,
+  "checkpoint_args_equal_args_json": true,
+  "snapshot_parameters_equal_live_parameters": true,
+  "onnx_checker": "PASS",
+  "exact_named_checkpoint_initializer_matches": 24,
+  "normalization_note": "Variance is constant-folded in ONNX; complete forward parity also covers normalization",
+  "onnxruntime_version": "1.32.0",
+  "provider": "CPUExecutionProvider",
+  "parity_cases": 20,
+  "max_absolute_action_error": 3.0994415283203125e-06,
+  "original_check_sample_max_absolute_action_error": 1.430511474609375e-06,
+  "parity_atol": 0.0002,
+  "parity_rtol": 0.0001,
+  "onnx_sha256": "7da95a541e53e5b3c9e6bcf8efceabeb388d827c12d8495619b64eec2cb2b7a2",
+  "checkpoint_sha256": "828e8402c12307ce462bded5338d8d70313b9848a9ac22e1edaee852de4df086",
+  "core_training_source_matches_recorded_run": {
+    "src/partymimic/env.py": true,
+    "src/partymimic/irmv/irmv_constants.py": true,
+    "src/partymimic/mdp.py": true,
+    "src/partymimic/motion.py": true,
+    "src/partymimic/networks.py": true,
+    "src/partymimic/rotations.py": true,
+    "src/partymimic/sensing.py": true
+  },
+  "current_exporter_sources": {
+    "tools/export_deploy_onnx.py": "ce95106774c18603c2faaed9d40f14863e90c4b28eaa97d8ff1beee920b5475e",
+    "tools/deploy_yaml.py": "dd93362c9a923f7003d2a63328a923266d5c0ac22afad09775d99540b27cbefd",
+    "tools/sim2real.patch": "b2675fad9cda1b31c8e6b6237896fc5d8126d83630e8a3e25a9488e5f76c5842"
+  }
+}

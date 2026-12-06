@@ -1,0 +1,11 @@
+<mujoco model="irmv_inspection_scene">
+  <include file="irmv_humanoid.xml" />
+  <visual>
+    <headlight ambient="0.5 0.5 0.5" diffuse="0.7 0.7 0.7" />
+    <global azimuth="135" elevation="-15" offwidth="960" offheight="720" />
+  </visual>
+  <worldbody>
+    <light pos="1 -2 3" dir="-1 2 -3" />
+    <geom name="floor" type="plane" size="3 3 0.05" rgba="0.25 0.28 0.32 1" friction="0.8 0.005 0.0001" />
+  </worldbody>
+</mujoco>

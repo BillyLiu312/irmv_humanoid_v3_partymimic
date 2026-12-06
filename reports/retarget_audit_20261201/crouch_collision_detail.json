@@ -1,0 +1,15 @@
+{
+  "clip": "walk2_subject3__f009045_009276",
+  "frames": 231,
+  "self_penetration_over_1cm_fraction": 0.3852813852813853,
+  "max_self_penetration_cm": 2.7091196435865803,
+  "top_pairs": [
+    {
+      "bodies": [
+        "left_hip_roll_link",
+        "left_knee_link"
+      ],
+      "contact_samples": 89
+    }
+  ]
+}

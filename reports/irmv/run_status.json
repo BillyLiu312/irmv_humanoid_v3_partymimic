@@ -1,0 +1,45 @@
+{
+  "stage": "complete",
+  "updated_at": "2026-12-02 18:19:14",
+  "run_dir": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/logs/irmv_general_wbc/raw_v2_g1hands_mounted_ankle_kd1_s0_20261202",
+  "smoke_dir": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/logs/irmv_general_wbc/raw_v2_g1hands_mounted_ankle_kd1_s0_20261202_smoke",
+  "motion_dir": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/data/r2r_output/lafan_raw_v2",
+  "motion_count": 40,
+  "no_quality_filtering": true,
+  "training_validation": {
+    "status": "PASS",
+    "iteration": 12000,
+    "num_envs": 4096,
+    "motion_count": 40,
+    "transitions": 123142144,
+    "training_wall_minutes": 27.26162616411845,
+    "finite_modules": [
+      "pi",
+      "wm",
+      "critic"
+    ],
+    "logged_metric_points": 240,
+    "checkpoint_sha256": "828e8402c12307ce462bded5338d8d70313b9848a9ac22e1edaee852de4df086"
+  },
+  "evaluation": {
+    "clips": 40,
+    "repeats": 3,
+    "completion": 0.9333333298563957,
+    "mean_return": 0.7912406325340271,
+    "failed_rollouts": 8
+  },
+  "onnx_parity": {
+    "status": "PASS",
+    "cases": 20,
+    "max_absolute_action_error": 3.0994415283203125e-06,
+    "robot": "irmv",
+    "action_dimension": 25,
+    "sha256": "7da95a541e53e5b3c9e6bcf8efceabeb388d827c12d8495619b64eec2cb2b7a2"
+  },
+  "pipeline_wall_minutes": 35.05390193462372,
+  "completed_rollouts": 112,
+  "evaluation_rollouts": 120,
+  "completion_rate": 0.9333333333333333,
+  "visualization_dir": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/logs/irmv_general_wbc/raw_v2_g1hands_mounted_ankle_kd1_s0_20261202/visualizations",
+  "validation": "PASS"
+}

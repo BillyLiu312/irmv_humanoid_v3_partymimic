@@ -1,0 +1,40 @@
+WARNING Mon Nov 30 16:30:54 2026: Attach conflict when attaching 'irmv_humanoid' to 'mjlab scene', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+integrator: parent has 0 (default), child has 3, keeping parent value
+
+WARNING Mon Nov 30 16:45:45 2026: Attach conflict when attaching 'irmv_humanoid' to 'mjlab scene', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+integrator: parent has 0 (default), child has 3, keeping parent value
+
+WARNING Mon Nov 30 16:49:19 2026: Attach conflict when attaching 'irmv_humanoid' to 'mjlab scene', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+integrator: parent has 0 (default), child has 3, keeping parent value
+
+WARNING Mon Nov 30 16:55:27 2026: Attach conflict when attaching 'irmv_humanoid' to 'mjlab scene', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+integrator: parent has 0 (default), child has 3, keeping parent value
+
+WARNING Mon Nov 30 16:57:28 2026: Attach conflict when attaching 'irmv_humanoid' to 'mjlab scene', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+integrator: parent has 0 (default), child has 3, keeping parent value
+
+WARNING Mon Nov 30 17:13:19 2026: Attach conflict when attaching 'irmv_humanoid' to 'mjlab scene', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+integrator: parent has 0 (default), child has 3, keeping parent value
+
+WARNING Mon Nov 30 17:20:23 2026: Attach conflict when attaching 'irmv_humanoid' to 'mjlab scene', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+integrator: parent has 0 (default), child has 3, keeping parent value
+
+WARNING Mon Nov 30 17:37:13 2026: Attach conflict when attaching 'irmv_humanoid' to 'mjlab scene', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+integrator: parent has 0 (default), child has 3, keeping parent value
+
+WARNING Mon Nov 30 17:42:10 2026: Attach conflict when attaching 'irmv_humanoid' to 'mjlab scene', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+integrator: parent has 0 (default), child has 3, keeping parent value
+
+WARNING Mon Nov 30 17:46:00 2026: Attach conflict when attaching 'irmv_humanoid' to 'mjlab scene', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+integrator: parent has 0 (default), child has 3, keeping parent value
+
