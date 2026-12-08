@@ -2,7 +2,7 @@
 
 > 2026-12-08 最新已完成训练：`v1_2_rubber_hands_s0_20261208` 使用用户批准的 v1.2 IRMV 连接件与对应 G1 橡胶手、40 条新重定向完整动作；模型和源码冻结在该运行 `inputs/`，通过 `IRMV_ASSET_DIR` 使用，当前仓库资产已同步为该训练冻结版本。4096 环境从头训练 12000 次，正式库内评估完成 114/120（95.0%）；固定七条可视化回放完成 7/7，ONNX 一致性通过。[物理仿真视频](logs/irmv_general_wbc/v1_2_rubber_hands_s0_20261208/visualizations/index.html) · [结果报告](logs/irmv_general_wbc/v1_2_rubber_hands_s0_20261208/RESULTS.zh-CN.md)。
 
-本仓库保存为 [`irmv_humanoid_v3_partymimic`](https://github.com/BillyLiu312/irmv_humanoid_v3_partymimic)。当前冻结控制器的配置、SDK 清单和评估结果见 [`deploy/irmv_humanoid_v3/`](deploy/irmv_humanoid_v3/README.zh-CN.md)。目标机器只需 [`irmv_humanoid_v3_pico_bridge`](https://github.com/BillyLiu312/irmv_humanoid_v3_pico_bridge) 及其配套 Release；IRMV 真机 SDK 后端尚未实现。
+本仓库保存为 [`irmv_humanoid_v3_partymimic`](https://github.com/BillyLiu312/irmv_humanoid_v3_partymimic)。当前冻结控制器的配置、SDK 清单和评估结果见 [`deploy/irmv_humanoid_v1_2/`](deploy/irmv_humanoid_v1_2/README.zh-CN.md)。目标机器只需 [`irmv_humanoid_v3_pico_bridge`](https://github.com/BillyLiu312/irmv_humanoid_v3_pico_bridge) 及其配套 Release；IRMV 真机 SDK 后端尚未实现。
 
 > 2026-12-08 当前本体：`assets/irmv_humanoid/urdf/irmv_humanoid_train.urdf` 已同步为训练通过的 v1.2 模型，保留 IRMV 连接件并安装对应 G1 橡胶手，不含 G1 腕支架。25 主动关节、颈部零位固定；腰 ±20°，双侧 forearm_yaw ±135.7°、forearm_pitch ±65.7°。最新部署信息见 [v1.2 部署目录](deploy/irmv_humanoid_v1_2/README.zh-CN.md)。
 
