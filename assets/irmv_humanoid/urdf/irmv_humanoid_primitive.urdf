@@ -16,17 +16,17 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0 -4.56348061561584e-06 -0.0053134486079216" rpy="0 0 0" />
+      <origin xyz="-4.91030514240265e-05 -5.99920749664307e-05 -0.0053134486079216" rpy="0 0 0" />
       <geometry>
-        <box size="0.109999999403954 0.23072374612093 0.181630745530128" />
+        <box size="0.110098205506802 0.230834603309631 0.181630745530128" />
       </geometry>
     </collision>
   </link>
   <link name="torso_link">
     <inertial>
-      <origin xyz="-0.004625 -0.000004 0.172941" rpy="0 0 0" />
-      <mass value="11.987909" />
-      <inertia ixx="0.155671" ixy="0.000414" ixz="-0.000705" iyy="0.144315" iyz="-0.000327" izz="0.066381" />
+      <origin xyz="-0.005282 -0.000196 0.176660" rpy="0 0 0" />
+      <mass value="10.486306" />
+      <inertia ixx="0.148810" ixy="0.000398" ixz="-0.000501" iyy="0.140662" iyz="-0.000266" izz="0.061546" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -49,7 +49,7 @@
     <parent link="base_link" />
     <child link="torso_link" />
     <axis xyz="0 0 1" />
-    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="50.0" velocity="30.0" />
+    <limit lower="-0.3490658503988659" upper="0.3490658503988659" effort="50.0" velocity="30.0" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="neck_yaw_link">
@@ -68,9 +68,9 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.00114637799561024 -0.00143021903932095 0.0295518257189542" rpy="0 0 0" />
+      <origin xyz="0.0012841671705246 -0.00143021903932095 0.0295518257189542" rpy="0 0 0" />
       <geometry>
-        <box size="0.0491828434169292 0.0556401833891869 0.0671063526533544" />
+        <box size="0.0489072650671005 0.0556401833891869 0.0671063526533544" />
       </geometry>
     </collision>
   </link>
@@ -105,7 +105,7 @@
     </collision>
   </link>
   <joint name="neck_pitch" type="revolute">
-    <origin xyz="0 0 0.04" rpy="0 0 0" />
+    <origin xyz="0 0 0.0399999999999997" rpy="0 0 0" />
     <parent link="neck_yaw_link" />
     <child link="head_link" />
     <axis xyz="0 1 0" />
@@ -114,9 +114,9 @@
   </joint>
   <link name="left_shoulder_pitch_link">
     <inertial>
-      <origin xyz="-0.017015 0.051651 0.000314" rpy="0 0 0" />
-      <mass value="0.895899" />
-      <inertia ixx="0.000653" ixy="-0.000040" ixz="0.000000" iyy="0.000602" iyz="-0.000005" izz="0.000670" />
+      <origin xyz="-0.017021 0.051645 0.000295" rpy="0 0 0" />
+      <mass value="0.895734" />
+      <inertia ixx="0.000653" ixy="-0.000040" ixz="-0.000001" iyy="0.000602" iyz="-0.000005" izz="0.000670" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -158,9 +158,9 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.00177249126136303 -0.00022822804749012 -0.06596589833498" rpy="0 0 0" />
+      <origin xyz="-0.00203476659953594 9.54996794462204e-05 -0.0660295905545354" rpy="0 0 0" />
       <geometry>
-        <box size="0.0805821381509304 0.0884348936378956 0.182073786854744" />
+        <box size="0.0800575874745846 0.0875794775784016 0.181946402415633" />
       </geometry>
     </collision>
   </link>
@@ -174,9 +174,9 @@
   </joint>
   <link name="left_shoulder_yaw_link">
     <inertial>
-      <origin xyz="-0.000031 0.017013 -0.051726" rpy="0 0 0" />
-      <mass value="0.896143" />
-      <inertia ixx="0.000669" ixy="0.000004" ixz="0.000000" iyy="0.000655" iyz="-0.000044" izz="0.000605" />
+      <origin xyz="-0.000017 0.017038 -0.051740" rpy="0 0 0" />
+      <mass value="0.895422" />
+      <inertia ixx="0.000668" ixy="0.000003" ixz="0.000000" iyy="0.000654" iyz="-0.000043" izz="0.000604" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -188,9 +188,9 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.000155143439769745 0.0161549532786012 -0.0443644383922219" rpy="0 0 0" />
+      <origin xyz="-0.000155143439769745 0.0161549532786012 -0.0442090937867761" rpy="0 0 0" />
       <geometry>
-        <box size="0.0891522690653801 0.0836900901049376 0.0957327168434858" />
+        <box size="0.0891522690653801 0.0836900901049376 0.0954220276325941" />
       </geometry>
     </collision>
   </link>
@@ -218,14 +218,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.0551937501877546 -0.00191637873649597 -0.000280851498246193" rpy="0 0 0" />
+      <origin xyz="0.0552788097411394 0.000110698863863945 -0.000473577529191971" rpy="0 0 0" />
       <geometry>
-        <box size="0.1636180318892 0.0802943557500839 0.0876027531921864" />
+        <box size="0.163724269717932 0.0762402005493641 0.0872173011302948" />
       </geometry>
     </collision>
   </link>
   <joint name="left_elbow" type="revolute">
-    <origin xyz="0 0 -0.0539999999999997" rpy="0 0 0" />
+    <origin xyz="0 0 -0.054" rpy="0 0 0" />
     <parent link="left_shoulder_yaw_link" />
     <child link="left_elbow_link" />
     <axis xyz="0 1 0" />
@@ -234,9 +234,9 @@
   </joint>
   <link name="left_forearm_yaw_link">
     <inertial>
-      <origin xyz="0.051875 0.017254 -0.000045" rpy="0 0 0" />
-      <mass value="0.889121" />
-      <inertia ixx="0.000593" ixy="0.000037" ixz="-0.000001" iyy="0.000648" iyz="-0.000004" izz="0.000660" />
+      <origin xyz="0.051847 0.017205 -0.000044" rpy="0 0 0" />
+      <mass value="0.890758" />
+      <inertia ixx="0.000596" ixy="0.000038" ixz="-0.000001" iyy="0.000650" iyz="-0.000004" izz="0.000662" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -248,9 +248,9 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.0442090937867761 -0.000155143439769745 -0.0161549532786012" rpy="0 0 0" />
+      <origin xyz="0.0443644383922219 0.016157285310328 -0.000301823019981384" rpy="0 0 0" />
       <geometry>
-        <box size="0.0954220276325941 0.0891522690653801 0.0836900901049376" />
+        <box size="0.0957327168434858 0.0836854260414839 0.087560810148716" />
       </geometry>
     </collision>
   </link>
@@ -258,35 +258,41 @@
     <origin xyz="0.131000000000009 0 0" rpy="0 0 0" />
     <parent link="left_elbow_link" />
     <child link="left_forearm_yaw_link" />
-    <axis xyz="1 0 0" />
-    <limit lower="-2.892010571" upper="2.892010571" effort="50.0" velocity="30.0" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-2.368411794956305" upper="2.368411794956305" effort="50.0" velocity="30.0" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="left_wrist_end_link">
     <inertial>
-      <origin xyz="0.0953244302010514 -0.00280825470879963 -0.031382583860811" rpy="0 0 0" />
-      <mass value="0.25457647" />
-      <inertia ixx="0.000150445179172576" iyy="0.000643113268533374" izz="0.000560113947503971" ixy="3.76027540900261e-05" ixz="-2.95494158590577e-06" iyz="3.77548424129157e-06" />
+      <origin xyz="0.091106779159305373 0.025548917021501791 0.0014907237606552304" rpy="0 0 0" />
+      <mass value="0.245654" />
+      <inertia ixx="0.00015037628238940149" iyy="0.00079916465965871653" izz="0.00075664919573181972" ixy="-1.0498701478794824e-05" ixz="-1.1182097110398194e-05" iyz="1.6569057068326085e-06" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="../meshes/visual/g1_left_hand_assembly.stl" />
+        <mesh filename="../meshes/visual/Humanoid_left_forearm_pitch.stl" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.066 0.033 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/visual/left_rubber_hand.STL" />
       </geometry>
     </visual>
     <collision>
-      <origin xyz="0.102168348185718 -0.0104530311524868 -0.0227895008325577" rpy="0 0 0" />
+      <origin xyz="0.0864146754071116 0.022796968087554 0.0102104991674423" rpy="0 0 0" />
       <geometry>
-        <box size="0.191322006002069 0.0749060646891594 0.106478795409203" />
+        <box size="0.222829351559281 0.0754060631692409 0.106478795409203" />
       </geometry>
     </collision>
   </link>
-  <joint name="left_forearm_roll" type="revolute">
-    <origin xyz="0.0539999999999964 0 0.0179999999999911" rpy="0 0 0" />
+  <joint name="left_forearm_pitch" type="revolute">
+    <origin xyz="0.0539999999999962 -0.0179999999999933 0" rpy="0 0 0" />
     <parent link="left_forearm_yaw_link" />
     <child link="left_wrist_end_link" />
-    <axis xyz="0 0 1" />
-    <limit lower="-1.146681319" upper="1.146681319" effort="50.0" velocity="30.0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.1466813185602747" upper="1.1466813185602747" effort="50.0" velocity="30.0" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="right_shoulder_pitch_link">
@@ -305,9 +311,9 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.016157285310328 -0.0443644383922219 0.000301823019981384" rpy="0 0 0" />
+      <origin xyz="-0.0161549532786012 -0.0442090937867761 0.000155143439769745" rpy="0 0 0" />
       <geometry>
-        <box size="0.0836854260414839 0.0957327168434858 0.087560810148716" />
+        <box size="0.0836900901049376 0.0954220276325941 0.0891522690653801" />
       </geometry>
     </collision>
   </link>
@@ -335,9 +341,9 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.00182168371975422 -0.00022822804749012 -0.0660350546240807" rpy="0 0 0" />
+      <origin xyz="-0.00177249126136303 -0.00022822804749012 -0.06596589833498" rpy="0 0 0" />
       <geometry>
-        <box size="0.0806805230677128 0.0884348936378956 0.182212099432945" />
+        <box size="0.0805821381509304 0.0884348936378956 0.182073786854744" />
       </geometry>
     </collision>
   </link>
@@ -351,9 +357,9 @@
   </joint>
   <link name="right_shoulder_yaw_link">
     <inertial>
-      <origin xyz="-0.000086 -0.017007 -0.051713" rpy="0 0 0" />
-      <mass value="0.896308" />
-      <inertia ixx="0.000670" ixy="-0.000001" ixz="0.000001" iyy="0.000655" iyz="0.000044" izz="0.000604" />
+      <origin xyz="-0.000086 -0.017038 -0.051740" rpy="0 0 0" />
+      <mass value="0.895422" />
+      <inertia ixx="0.000668" ixy="-0.000001" ixz="0.000000" iyy="0.000654" iyz="0.000043" izz="0.000604" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -365,9 +371,9 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.000155143439769745 -0.0161549532786012 -0.0443644383922219" rpy="0 0 0" />
+      <origin xyz="0.000155143439769745 -0.0161549532786012 -0.0442090937867761" rpy="0 0 0" />
       <geometry>
-        <box size="0.0891522690653801 0.0836900901049376 0.0957327168434858" />
+        <box size="0.0891522690653801 0.0836900901049376 0.0954220276325941" />
       </geometry>
     </collision>
   </link>
@@ -395,9 +401,9 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.0552788097411394 0.00212091580033302 4.59365546703339e-05" rpy="0 0 0" />
+      <origin xyz="0.0552628394216299 -0.000112885609269142 0.000280851498246193" rpy="0 0 0" />
       <geometry>
-        <box size="0.163724269717932 0.0800820514559746 0.0870205909013748" />
+        <box size="0.163756210356951 0.0762358270585537 0.0876027531921864" />
       </geometry>
     </collision>
   </link>
@@ -411,9 +417,9 @@
   </joint>
   <link name="right_forearm_yaw_link">
     <inertial>
-      <origin xyz="0.051814 -0.017254 -0.000080" rpy="0 0 0" />
-      <mass value="0.889121" />
-      <inertia ixx="0.000593" ixy="-0.000035" ixz="-0.000001" iyy="0.000648" iyz="0.000005" izz="0.000660" />
+      <origin xyz="0.051786 -0.017205 -0.000079" rpy="0 0 0" />
+      <mass value="0.890758" />
+      <inertia ixx="0.000596" ixy="-0.000036" ixz="-0.000001" iyy="0.000649" iyz="0.000005" izz="0.000661" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -425,9 +431,9 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.0443644383922219 -0.000155143439769745 -0.0161549532786012" rpy="0 0 0" />
+      <origin xyz="0.0443644383922219 -0.0161549532786012 0.000155143439769745" rpy="0 0 0" />
       <geometry>
-        <box size="0.0957327168434858 0.0891522690653801 0.0836900901049376" />
+        <box size="0.0957327168434858 0.0836900901049376 0.0891522690653801" />
       </geometry>
     </collision>
   </link>
@@ -435,35 +441,41 @@
     <origin xyz="0.131000000000009 0 0" rpy="0 0 0" />
     <parent link="right_elbow_link" />
     <child link="right_forearm_yaw_link" />
-    <axis xyz="1 0 0" />
-    <limit lower="-2.892010571" upper="2.892010571" effort="50.0" velocity="30.0" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-2.368411794956305" upper="2.368411794956305" effort="50.0" velocity="30.0" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="right_wrist_end_link">
     <inertial>
-      <origin xyz="0.0953244302010514 0.00280825470879963 -0.031382583860811" rpy="0 0 0" />
-      <mass value="0.25457647" />
-      <inertia ixx="0.000150445179172576" iyy="0.000643113268533374" izz="0.000560113947503971" ixy="-3.76027540900261e-05" ixz="-2.95494158590577e-06" iyz="-3.77548424129157e-06" />
+      <origin xyz="0.091106779159305373 -0.025548917021501791 0.0014907237606552304" rpy="0 0 0" />
+      <mass value="0.245654" />
+      <inertia ixx="0.00015037628238940149" iyy="0.00079916465965871653" izz="0.00075664919573181972" ixy="1.0498701478794824e-05" ixz="-1.1182097110398194e-05" iyz="-1.6569057068326085e-06" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="../meshes/visual/g1_right_hand_assembly.stl" />
+        <mesh filename="../meshes/visual/Humanoid_right_forearm_pitch.stl" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.066 -0.033 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/visual/right_rubber_hand.STL" />
       </geometry>
     </visual>
     <collision>
-      <origin xyz="0.102167722336948 0.0104530320838094 -0.0227895138710737" rpy="0 0 0" />
+      <origin xyz="0.0864140495583415 -0.022796968087554 0.0102104861289263" rpy="0 0 0" />
       <geometry>
-        <box size="0.191320754304528 0.0749060628265142 0.106478821486235" />
+        <box size="0.222828099861741 0.0754060631692409 0.106478821486235" />
       </geometry>
     </collision>
   </link>
-  <joint name="right_forearm_roll" type="revolute">
-    <origin xyz="0.0539999999999968 0 0.0180000000000085" rpy="0 0 0" />
+  <joint name="right_forearm_pitch" type="revolute">
+    <origin xyz="0.0539999999999967 0.0180000000000089 0" rpy="0 0 0" />
     <parent link="right_forearm_yaw_link" />
     <child link="right_wrist_end_link" />
-    <axis xyz="0 0 1" />
-    <limit lower="-1.146681319" upper="1.146681319" effort="50.0" velocity="30.0" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-1.1466813185602747" upper="1.1466813185602747" effort="50.0" velocity="30.0" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="left_hip_pitch_link">
@@ -523,7 +535,7 @@
     <parent link="left_hip_pitch_link" />
     <child link="left_hip_roll_link" />
     <axis xyz="1 0 0" />
-    <limit lower="-1" upper="3.14" effort="50.0" velocity="30.0" />
+    <limit lower="-1.0" upper="3.14" effort="50.0" velocity="30.0" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="left_hip_yaw_link">
@@ -542,9 +554,9 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="2.63191759586334e-05 -0.00179465487599373 -0.13101196452044" rpy="0 0 0" />
+      <origin xyz="2.63191759586334e-05 -0.00179905630648136 -0.13101196452044" rpy="0 0 0" />
       <geometry>
-        <box size="0.120052635669708 0.114642761647701 0.270209964830428" />
+        <box size="0.120052635669708 0.114651564508677 0.270209964830428" />
       </geometry>
     </collision>
   </link>
@@ -572,9 +584,9 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.0097638163715601 -0.00152935832738876 -0.14448345080018" rpy="0 0 0" />
+      <origin xyz="-0.00942602567374706 -0.00341530330479145 -0.145293736830354" rpy="0 0 0" />
       <geometry>
-        <box size="0.104299906641245 0.0830587148666382 0.371429972350597" />
+        <box size="0.102395761758089 0.0874407403171062 0.369809400290251" />
       </geometry>
     </collision>
   </link>
@@ -583,7 +595,7 @@
     <parent link="left_hip_yaw_link" />
     <child link="left_knee_link" />
     <axis xyz="0 1 0" />
-    <limit lower="-1" upper="3.14" effort="50.0" velocity="30.0" />
+    <limit lower="-1.0" upper="3.14" effort="50.0" velocity="30.0" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="left_ankle_pitch_link">
@@ -703,7 +715,7 @@
     <parent link="right_hip_pitch_link" />
     <child link="right_hip_roll_link" />
     <axis xyz="1 0 0" />
-    <limit lower="-3.14" upper="1" effort="50.0" velocity="30.0" />
+    <limit lower="-3.14" upper="1.0" effort="50.0" velocity="30.0" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="right_hip_yaw_link">
@@ -722,9 +734,9 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="2.296082675457e-05 0.00196047499775887 -0.13098045415245" rpy="0 0 0" />
+      <origin xyz="2.296082675457e-05 0.00196047499775887 -0.130907656392083" rpy="0 0 0" />
       <geometry>
-        <box size="0.1200459189713 0.114328727126122 0.26985575305298" />
+        <box size="0.1200459189713 0.114328727126122 0.270001348573714" />
       </geometry>
     </collision>
   </link>
@@ -752,9 +764,9 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.0103986170142889 0.00288020633161068 -0.145200422033668" rpy="0 0 0" />
+      <origin xyz="-0.0103986170142889 0.00129937380552292 -0.145266931504011" rpy="0 0 0" />
       <geometry>
-        <box size="0.103030312806368 0.085760373622179 0.369996029883623" />
+        <box size="0.103030312806368 0.0825987085700035 0.369863010942936" />
       </geometry>
     </collision>
   </link>
@@ -763,7 +775,7 @@
     <parent link="right_hip_yaw_link" />
     <child link="right_knee_link" />
     <axis xyz="0 1 0" />
-    <limit lower="-1" upper="3.14" effort="50.0" velocity="30.0" />
+    <limit lower="-1.0" upper="3.14" effort="50.0" velocity="30.0" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="right_ankle_pitch_link">

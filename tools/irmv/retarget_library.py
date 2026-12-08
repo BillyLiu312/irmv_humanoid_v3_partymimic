@@ -5,7 +5,6 @@ import argparse
 import os
 from pathlib import Path
 import subprocess
-import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -27,6 +26,8 @@ def main():
     ap.add_argument("--src", type=Path, default=ROOT / "data/r2r_input/lafan")
     ap.add_argument("--out", type=Path, default=ROOT / "data/r2r_output/lafan_raw_v2")
     ap.add_argument("--finalize-only", action="store_true")
+    ap.add_argument("--asset-dir", type=Path, default=ROOT / "assets/irmv_humanoid")
+    ap.add_argument("--presets-root", type=Path, default=ROOT / "data/hhtools_robots")
     args = ap.parse_args()
     if args.workers < 1:
         ap.error("--workers must be positive")
@@ -42,8 +43,8 @@ def main():
     if args.finalize_only:
         finalize(source, target)
         return
-    env = dict(os.environ, HHTOOLS_ROBOT_PATH=str(ROOT / "data/hhtools_robots"),
-               OMP_NUM_THREADS="4", PYTHONUNBUFFERED="1")
+    env = dict(os.environ, HHTOOLS_ROBOT_PATH=str(args.presets_root.resolve()),
+               OMP_NUM_THREADS=os.environ.get("OMP_NUM_THREADS", "4"), PYTHONUNBUFFERED="1")
     children = []
     try:
         for i in range(args.workers):
@@ -53,6 +54,8 @@ def main():
             log = (logs / f"worker_{i}.log").open("a")
             cmd = [str(interpreter), str(ROOT / "tools/irmv/retarget_raw.py"),
                    "--src", str(args.src.resolve()), "--out", str(target),
+                   "--asset-dir", str(args.asset_dir.resolve()),
+                   "--presets-root", str(args.presets_root.resolve()),
                    "--shard-index", str(i), "--shard-count", str(args.workers)]
             child = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT,
                                      start_new_session=True)

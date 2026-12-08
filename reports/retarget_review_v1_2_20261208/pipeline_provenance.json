@@ -1,0 +1,31 @@
+{
+  "robot_model_sha256": "fafc8166ab6e242ece55e4e75d9cadeeff64592a15a2775dfdc32baf9a929981",
+  "source_code_sha256": {
+    "PartyMimic/tools/irmv/setup_retarget.py": "1998edfcc6a8945b4f49eddc0381cf3c8907fb516d8db60d1be3c207bc867371",
+    "PartyMimic/tools/irmv/retarget_raw.py": "8d0dd4d010aed95b7aba0ec87db517b711db8d453fc354f17c99954baa1a5b89",
+    "PartyMimic/tools/irmv/retarget_library.py": "5b7a69cdcf3ca61a15fe0dcc08c984f9be6c445efe353405f75bf02f35e7fa9a",
+    "PartyMimic/tools/irmv/render_retarget_review.py": "df5b293a18a4feb24361e0532463a3cf1251fa03788cd605c58ccbad9ce79c2b",
+    "PartyMimic/tools/irmv/render_retarget_audit.py": "13cfae8cd7c85a966fadc7b17e8deb4d7923ca99fd8fb1580d36e5354d5a64fd",
+    "PartyMimic/tools/irmv/validate_retarget_revision.py": "d33f780da7ab78e92b13d43b22a6176de0f98946e29361970abc24979e7b70d1",
+    "PartyMimic/tools/irmv/complete_approved_retarget_review.py": "e580a5db01a756b6429e12edd03d58893a63eca89d3542aaf111bf1ce9be08b4"
+  },
+  "hhtools_commit": "ed8b35045cac0f499ee1ae94aedf7fdfc17f0efd",
+  "preset_files_sha256": {
+    "irmv/irmv.urdf": "b62e944a04de7e02698c36b386e75c9fa0543106dbee50d49f460aef1cf33c9f",
+    "irmv/r2r_calibration_g1.yaml": "96fa29771f78ef2aedbdb3d61368f5ac21fe7c40fe47323a7af33f11a9f702e3",
+    "irmv/robot.yaml": "7dcd3d3346254ad1342f5934c765c421e2f7f901f4c79b821842fafab6191b4f"
+  },
+  "solver": {
+    "backend": "newton",
+    "ik_iterations": 24,
+    "source_fps": 30,
+    "output_fps": 50,
+    "zero_elbow_calibration_rad": 0,
+    "floor_snap": false,
+    "feet_stabilizer": false,
+    "foot_postprocess": false,
+    "root_postprocessing": false
+  },
+  "source_frame_selection": "every complete source clip; no quality filtering",
+  "visualization": "kinematic playback with source time matching; no trained policy or physics rollout"
+}

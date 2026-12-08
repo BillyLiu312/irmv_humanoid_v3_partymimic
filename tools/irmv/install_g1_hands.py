@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -23,14 +24,19 @@ def fmt(values):
 
 
 def main():
-    source = ROOT / "data/hhtools_robots/g1"
-    dest = ASSET / "provenance/g1_hands"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--asset-dir", type=Path, default=ASSET)
+    parser.add_argument("--donor-dir", type=Path, default=ROOT / "data/hhtools_robots/g1")
+    args = parser.parse_args()
+    asset = args.asset_dir.resolve()
+    source = args.donor_dir.resolve()
+    dest = asset / "provenance/g1_hands"
     dest.mkdir(parents=True, exist_ok=True)
     urdf = source / "g1_custom_collision_29dof.urdf"
     shutil.copy2(urdf, dest / urdf.name)
     robot = ET.parse(urdf).getroot()
     files = [dest / urdf.name]
-    mount_path = ASSET / "config/g1_hand_mount.json"
+    mount_path = asset / "config/g1_hand_mount.json"
     mount_config = json.loads(mount_path.read_text()) if mount_path.is_file() else None
     if mount_config is not None:
         files.append(mount_path)
@@ -72,8 +78,8 @@ def main():
         assert np.linalg.eigvalsh(inertia).min() > 0
         mesh = trimesh.util.concatenate(pieces)
         mesh_name = f"visual/g1_{side}_hand_assembly.stl"
-        mesh.export(ASSET / "meshes" / mesh_name)
-        mesh.convex_hull.export(ASSET / f"meshes/collision/{side}_wrist_end_link.stl")
+        mesh.export(asset / "meshes" / mesh_name)
+        mesh.convex_hull.export(asset / f"meshes/collision/{side}_wrist_end_link.stl")
         inertial = ET.Element("inertial")
         ET.SubElement(inertial,"origin",xyz=fmt(center),rpy="0 0 0")
         ET.SubElement(inertial,"mass",value=str(mass))
@@ -87,10 +93,10 @@ def main():
             donor_palm_fixed_transform=copy.deepcopy(joint.find("origin").attrib))
     config = dict(kind="g1_rubber_hand_assembly", units=dict(length="m",mass="kg"),
                   note="Rigid donor wrist-yaw shell plus rubber hand; IRMV wrist origins, axes and joint count retained. Only G1 donor masses and inertias are used, transformed with the installation. No old IRMV hand inertias or extra adapter mass are used.",
-                  source_files=[dict(path=str(p.relative_to(ASSET)),sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in files],
+                  source_files=[dict(path=str(p.relative_to(asset)),sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in files],
                   bodies=bodies)
-    (ASSET / "config/hand_replacement.json").write_text(json.dumps(config,indent=2)+"\n")
-    apply_hand_overlay(ASSET)
+    (asset / "config/hand_replacement.json").write_text(json.dumps(config,indent=2)+"\n")
+    apply_hand_overlay(asset)
     print(json.dumps(config,indent=2))
 
 

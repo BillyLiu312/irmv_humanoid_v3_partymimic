@@ -1,0 +1,57 @@
+{
+  "status": "PENDING_USER_MOTION_REVIEW",
+  "model_review": "APPROVED_BY_USER",
+  "approved_urdf": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/incoming/irmv_v1_2_20261208/rubber_hands_review/candidate_asset/urdf/irmv_humanoid_train.urdf",
+  "approved_urdf_sha256": "fafc8166ab6e242ece55e4e75d9cadeeff64592a15a2775dfdc32baf9a929981",
+  "approved_asset_manifest_sha256": "407f8ad90caf1e8e95964534cbc040c95b7d3a48db27bf4bd3e06419ff7cced4",
+  "motion_count": 40,
+  "total_frames": 441140,
+  "fps": 50,
+  "active_joints": 25,
+  "motion_dir": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/data/r2r_output/lafan_v1_2_rubber_hands_20261208",
+  "motion_manifest_sha256": "96faaebdb19bdac04b38ea3533276a737295456854dfe53d1e1e6f96b6a249ee",
+  "target_model_sha256": "bbe3c3ba8de6120ec6eb44a0f5d6bed07728fd6bb8b7db407ca7bd4af9cea73f",
+  "retarget_validation_sha256": "89fd69a2e3df37f538624ab94245dd99d7b8975b9a2d4333d6be912357cb2185",
+  "videos": [
+    {
+      "file": "all_40_motions_2s_each.mp4",
+      "seconds": 80.0,
+      "frames": 2000,
+      "bytes": 6089760,
+      "sha256": "8e4d1509cdd5ac4eec2c52e5c729123085d50d2dc2e6e5c4bb143428b3ad9d3d",
+      "full_decode": "PASS",
+      "approved_model_identity": "PASS",
+      "source_time_identity": "PASS"
+    },
+    {
+      "file": "source_vs_irmv_examples.mp4",
+      "seconds": 37.52,
+      "frames": 938,
+      "bytes": 2319451,
+      "sha256": "e1c4c379a4fb5608287102a4a3283a88f29ab895a28da1098bc3c6970a395a5d",
+      "full_decode": "PASS",
+      "approved_model_identity": "PASS",
+      "source_time_identity": "PASS"
+    }
+  ],
+  "contact_sample_count": 88250,
+  "self_penetration_over_3cm_fraction": 0.04592634560906515,
+  "historical_self_penetration_over_3cm_fraction": 0.04418130311614731,
+  "known_limitations": [
+    "Unfiltered kinematic references retain local self-penetrations",
+    "Short overview does not cover every frame",
+    "No trained-controller physics, live Pico or hardware evaluation"
+  ],
+  "training_authorized": false,
+  "training_started": false,
+  "automatic_training_or_release": false,
+  "worker_recovery": {
+    "shards": [
+      0,
+      4
+    ],
+    "status": "RECOVERED_WITH_ORIGINAL_MODEL_AND_SOLVER_SETTINGS",
+    "completed_outputs_preserved": true,
+    "all_outputs_validated": true
+  }
+}

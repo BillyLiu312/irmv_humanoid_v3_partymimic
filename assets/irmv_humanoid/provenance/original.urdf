@@ -1,6 +1,7 @@
-<robot name="irmv_v3_2611_whole_body">
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="IRMV_Humanoid_v1.2">
   <mujoco>
-    <compiler meshdir="../meshes/v3_2611_whole_body/" balanceinertia="true" discardvisual="true" />
+    <compiler meshdir="../meshes/" balanceinertia="true" discardvisual="true" />
   </mujoco>
   <link name="Humanoid_crotch">
     <inertial>
@@ -11,7 +12,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_crotch.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_crotch.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -20,20 +21,20 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_crotch.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_crotch.stl" />
       </geometry>
     </collision>
   </link>
   <link name="Humanoid_torso_yaw">
     <inertial>
-      <origin xyz="-0.004625 -0.000004 0.172941" rpy="0 0 0" />
-      <mass value="11.987909" />
-      <inertia ixx="0.155671" ixy="0.000414" ixz="-0.000705" iyy="0.144315" iyz="-0.000327" izz="0.066381" />
+      <origin xyz="-0.005282 -0.000196 0.176660" rpy="0 0 0" />
+      <mass value="10.486306" />
+      <inertia ixx="0.148810" ixy="0.000398" ixz="-0.000501" iyy="0.140662" iyz="-0.000266" izz="0.061546" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_torso_yaw.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_torso_yaw.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -42,16 +43,17 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_torso_yaw.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_torso_yaw.stl" />
       </geometry>
     </collision>
   </link>
-  <joint name="torso_yaw" type="continuous">
+  <joint name="torso_yaw" type="revolute">
     <origin xyz="0 0 0.0834999999999999" rpy="0 0 0" />
     <parent link="Humanoid_crotch" />
     <child link="Humanoid_torso_yaw" />
     <axis xyz="0 0 1" />
-    </joint>
+    <limit lower="-0.3490658503988659" upper="0.3490658503988659" effort="50.0" velocity="30.0" />
+  </joint>
   <link name="Humanoid_neck_yaw">
     <inertial>
       <origin xyz="0.000120 -0.001534 0.036888" rpy="0 0 0" />
@@ -61,7 +63,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_neck_yaw.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_neck_yaw.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -70,7 +72,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_neck_yaw.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_neck_yaw.stl" />
       </geometry>
     </collision>
   </link>
@@ -79,8 +81,8 @@
     <parent link="Humanoid_torso_yaw" />
     <child link="Humanoid_neck_yaw" />
     <axis xyz="0 0 1" />
-    <limit lower="-0.872664626" upper="0.872664626" effort="50" />
-    </joint>
+    <limit lower="-0.872664626" upper="0.872664626" effort="50.0" velocity="30.0" />
+  </joint>
   <link name="Humanoid_neck_pitch">
     <inertial>
       <origin xyz="0.006762 0.000336 0.071706" rpy="0 0 0" />
@@ -90,7 +92,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_neck_pitch.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_neck_pitch.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -99,27 +101,27 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_neck_pitch.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_neck_pitch.stl" />
       </geometry>
     </collision>
   </link>
   <joint name="neck_pitch" type="revolute">
-    <origin xyz="0 0 0.04" rpy="0 0 0" />
+    <origin xyz="0 0 0.0399999999999997" rpy="0 0 0" />
     <parent link="Humanoid_neck_yaw" />
     <child link="Humanoid_neck_pitch" />
     <axis xyz="0 1 0" />
-    <limit lower="0.0" upper="1.047197551" effort="50" />
-    </joint>
+    <limit lower="0.0" upper="1.047197551" effort="50.0" velocity="30.0" />
+  </joint>
   <link name="Humanoid_left_shoulder_pitch">
     <inertial>
-      <origin xyz="-0.017015 0.051651 0.000314" rpy="0 0 0" />
-      <mass value="0.895899" />
-      <inertia ixx="0.000653" ixy="-0.000040" ixz="0.000000" iyy="0.000602" iyz="-0.000005" izz="0.000670" />
+      <origin xyz="-0.017021 0.051645 0.000295" rpy="0 0 0" />
+      <mass value="0.895734" />
+      <inertia ixx="0.000653" ixy="-0.000040" ixz="-0.000001" iyy="0.000602" iyz="-0.000005" izz="0.000670" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_shoulder_pitch.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_shoulder_pitch.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -128,7 +130,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_shoulder_pitch.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_shoulder_pitch.stl" />
       </geometry>
     </collision>
   </link>
@@ -137,8 +139,8 @@
     <parent link="Humanoid_torso_yaw" />
     <child link="Humanoid_left_shoulder_pitch" />
     <axis xyz="0 1 0" />
-    <limit lower="-2.892010571" upper="2.892010571" effort="50" />
-    </joint>
+    <limit lower="-2.892010571" upper="2.892010571" effort="50.0" velocity="30.0" />
+  </joint>
   <link name="Humanoid_left_shoulder_roll">
     <inertial>
       <origin xyz="0.002162 -0.000033 -0.113823" rpy="0 0 0" />
@@ -148,7 +150,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_shoulder_roll.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_shoulder_roll.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -157,7 +159,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_shoulder_roll.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_shoulder_roll.stl" />
       </geometry>
     </collision>
   </link>
@@ -166,18 +168,18 @@
     <parent link="Humanoid_left_shoulder_pitch" />
     <child link="Humanoid_left_shoulder_roll" />
     <axis xyz="1 0 0" />
-    <limit lower="-0.488692191" upper="2.617993878" effort="50" />
-    </joint>
+    <limit lower="-0.488692191" upper="2.617993878" effort="50.0" velocity="30.0" />
+  </joint>
   <link name="Humanoid_left_shoulder_yaw">
     <inertial>
-      <origin xyz="-0.000031 0.017013 -0.051726" rpy="0 0 0" />
-      <mass value="0.896143" />
-      <inertia ixx="0.000669" ixy="0.000004" ixz="0.000000" iyy="0.000655" iyz="-0.000044" izz="0.000605" />
+      <origin xyz="-0.000017 0.017038 -0.051740" rpy="0 0 0" />
+      <mass value="0.895422" />
+      <inertia ixx="0.000668" ixy="0.000003" ixz="0.000000" iyy="0.000654" iyz="-0.000043" izz="0.000604" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_shoulder_yaw.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_shoulder_yaw.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -186,7 +188,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_shoulder_yaw.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_shoulder_yaw.stl" />
       </geometry>
     </collision>
   </link>
@@ -195,8 +197,8 @@
     <parent link="Humanoid_left_shoulder_roll" />
     <child link="Humanoid_left_shoulder_yaw" />
     <axis xyz="0 0 1" />
-    <limit lower="-2.892010571" upper="2.892010571" effort="50" />
-    </joint>
+    <limit lower="-2.892010571" upper="2.892010571" effort="50.0" velocity="30.0" />
+  </joint>
   <link name="Humanoid_left_elbow">
     <inertial>
       <origin xyz="0.096644 -0.001564 -0.000225" rpy="0 0 0" />
@@ -206,7 +208,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_elbow.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_elbow.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -215,27 +217,27 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_elbow.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_elbow.stl" />
       </geometry>
     </collision>
   </link>
   <joint name="left_elbow" type="revolute">
-    <origin xyz="0 0 -0.0539999999999997" rpy="0 0 0" />
+    <origin xyz="0 0 -0.054" rpy="0 0 0" />
     <parent link="Humanoid_left_shoulder_yaw" />
     <child link="Humanoid_left_elbow" />
     <axis xyz="0 1 0" />
-    <limit lower="-0.436332313" upper="2.530727415" effort="50" />
-    </joint>
+    <limit lower="-0.436332313" upper="2.530727415" effort="50.0" velocity="30.0" />
+  </joint>
   <link name="Humanoid_left_forearm_yaw">
     <inertial>
-      <origin xyz="0.051875 0.017254 -0.000045" rpy="0 0 0" />
-      <mass value="0.889121" />
-      <inertia ixx="0.000593" ixy="0.000037" ixz="-0.000001" iyy="0.000648" iyz="-0.000004" izz="0.000660" />
+      <origin xyz="0.051847 0.017205 -0.000044" rpy="0 0 0" />
+      <mass value="0.890758" />
+      <inertia ixx="0.000596" ixy="0.000038" ixz="-0.000001" iyy="0.000650" iyz="-0.000004" izz="0.000662" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_forearm_yaw.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_forearm_yaw.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -244,7 +246,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_forearm_yaw.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_forearm_yaw.stl" />
       </geometry>
     </collision>
   </link>
@@ -252,19 +254,19 @@
     <origin xyz="0.131000000000009 0 0" rpy="0 0 0" />
     <parent link="Humanoid_left_elbow" />
     <child link="Humanoid_left_forearm_yaw" />
-    <axis xyz="1 0 0" />
-    <limit lower="-2.892010571" upper="2.892010571" effort="50" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-2.368411794956305" upper="2.368411794956305" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_left_forearm_roll">
+  <link name="Humanoid_left_forearm_pitch">
     <inertial>
-      <origin xyz="0.140700 0.003053 -0.017133" rpy="0 0 0" />
-      <mass value="0.410324" />
-      <inertia ixx="0.000688" ixy="0.000072" ixz="-0.000330" iyy="0.003222" iyz="-0.000028" izz="0.002626" />
+      <origin xyz="0.027051 0.015455 0.000000" rpy="0 0 0" />
+      <mass value="0.075654" />
+      <inertia ixx="0.000038" ixy="0.000024" ixz="0.000000" iyy="0.000069" iyz="0.000000" izz="0.000078" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_forearm_roll.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_forearm_pitch.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -273,16 +275,16 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_forearm_roll.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_forearm_pitch.stl" />
       </geometry>
     </collision>
   </link>
-  <joint name="left_forearm_roll" type="revolute">
-    <origin xyz="0.0539999999999964 0 0.0179999999999911" rpy="0 0 0" />
+  <joint name="left_forearm_pitch" type="revolute">
+    <origin xyz="0.0539999999999962 -0.0179999999999933 0" rpy="0 0 0" />
     <parent link="Humanoid_left_forearm_yaw" />
-    <child link="Humanoid_left_forearm_roll" />
-    <axis xyz="0 0 1" />
-    <limit lower="-1.146681319" upper="1.146681319" effort="50" />
+    <child link="Humanoid_left_forearm_pitch" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.1466813185602747" upper="1.1466813185602747" effort="50.0" velocity="30.0" />
   </joint>
   <link name="Humanoid_right_shoulder_pitch">
     <inertial>
@@ -293,7 +295,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_shoulder_pitch.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_shoulder_pitch.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -302,7 +304,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_shoulder_pitch.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_shoulder_pitch.stl" />
       </geometry>
     </collision>
   </link>
@@ -311,8 +313,8 @@
     <parent link="Humanoid_torso_yaw" />
     <child link="Humanoid_right_shoulder_pitch" />
     <axis xyz="0 1 0" />
-    <limit lower="-2.892010571" upper="2.892010571" effort="50" />
-    </joint>
+    <limit lower="-2.892010571" upper="2.892010571" effort="50.0" velocity="30.0" />
+  </joint>
   <link name="Humanoid_right_shoulder_roll">
     <inertial>
       <origin xyz="0.002162 -0.000033 -0.113823" rpy="0 0 0" />
@@ -322,7 +324,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_shoulder_roll.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_shoulder_roll.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -331,7 +333,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_shoulder_roll.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_shoulder_roll.stl" />
       </geometry>
     </collision>
   </link>
@@ -340,18 +342,18 @@
     <parent link="Humanoid_right_shoulder_pitch" />
     <child link="Humanoid_right_shoulder_roll" />
     <axis xyz="1 0 0" />
-    <limit lower="-2.617993878" upper="0.488692191" effort="50" />
-    </joint>
+    <limit lower="-2.617993878" upper="0.488692191" effort="50.0" velocity="30.0" />
+  </joint>
   <link name="Humanoid_right_shoulder_yaw">
     <inertial>
-      <origin xyz="-0.000086 -0.017007 -0.051713" rpy="0 0 0" />
-      <mass value="0.896308" />
-      <inertia ixx="0.000670" ixy="-0.000001" ixz="0.000001" iyy="0.000655" iyz="0.000044" izz="0.000604" />
+      <origin xyz="-0.000086 -0.017038 -0.051740" rpy="0 0 0" />
+      <mass value="0.895422" />
+      <inertia ixx="0.000668" ixy="-0.000001" ixz="0.000000" iyy="0.000654" iyz="0.000043" izz="0.000604" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_shoulder_yaw.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_shoulder_yaw.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -360,7 +362,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_shoulder_yaw.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_shoulder_yaw.stl" />
       </geometry>
     </collision>
   </link>
@@ -369,8 +371,8 @@
     <parent link="Humanoid_right_shoulder_roll" />
     <child link="Humanoid_right_shoulder_yaw" />
     <axis xyz="0 0 1" />
-    <limit lower="-2.892010571" upper="2.892010571" effort="50" />
-    </joint>
+    <limit lower="-2.892010571" upper="2.892010571" effort="50.0" velocity="30.0" />
+  </joint>
   <link name="Humanoid_right_elbow">
     <inertial>
       <origin xyz="0.096644 0.001564 -0.000158" rpy="0 0 0" />
@@ -380,7 +382,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_elbow.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_elbow.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -389,7 +391,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_elbow.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_elbow.stl" />
       </geometry>
     </collision>
   </link>
@@ -398,18 +400,18 @@
     <parent link="Humanoid_right_shoulder_yaw" />
     <child link="Humanoid_right_elbow" />
     <axis xyz="0 1 0" />
-    <limit lower="-0.436332313" upper="2.530727415" effort="50" />
-    </joint>
+    <limit lower="-0.436332313" upper="2.530727415" effort="50.0" velocity="30.0" />
+  </joint>
   <link name="Humanoid_right_forearm_yaw">
     <inertial>
-      <origin xyz="0.051814 -0.017254 -0.000080" rpy="0 0 0" />
-      <mass value="0.889121" />
-      <inertia ixx="0.000593" ixy="-0.000035" ixz="-0.000001" iyy="0.000648" iyz="0.000005" izz="0.000660" />
+      <origin xyz="0.051786 -0.017205 -0.000079" rpy="0 0 0" />
+      <mass value="0.890758" />
+      <inertia ixx="0.000596" ixy="-0.000036" ixz="-0.000001" iyy="0.000649" iyz="0.000005" izz="0.000661" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_forearm_yaw.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_forearm_yaw.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -418,7 +420,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_forearm_yaw.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_forearm_yaw.stl" />
       </geometry>
     </collision>
   </link>
@@ -426,19 +428,19 @@
     <origin xyz="0.131000000000009 0 0" rpy="0 0 0" />
     <parent link="Humanoid_right_elbow" />
     <child link="Humanoid_right_forearm_yaw" />
-    <axis xyz="1 0 0" />
-    <limit lower="-2.892010571" upper="2.892010571" effort="50" />
-    </joint>
-  <link name="Humanoid_right_forearm_roll">
+    <axis xyz="-1 0 0" />
+    <limit lower="-2.368411794956305" upper="2.368411794956305" effort="50.0" velocity="30.0" />
+  </joint>
+  <link name="Humanoid_right_forearm_pitch">
     <inertial>
-      <origin xyz="0.140719 -0.003053 -0.017133" rpy="0 0 0" />
-      <mass value="0.410654" />
-      <inertia ixx="0.000688" ixy="-0.000072" ixz="-0.000330" iyy="0.003225" iyz="0.000028" izz="0.002627" />
+      <origin xyz="0.027051 -0.015455 0.000000" rpy="0 0 0" />
+      <mass value="0.075654" />
+      <inertia ixx="0.000038" ixy="-0.000024" ixz="0.000000" iyy="0.000069" iyz="0.000000" izz="0.000078" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_forearm_roll.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_forearm_pitch.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -447,16 +449,16 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_forearm_roll.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_forearm_pitch.stl" />
       </geometry>
     </collision>
   </link>
-  <joint name="right_forearm_roll" type="revolute">
-    <origin xyz="0.0539999999999968 0 0.0180000000000085" rpy="0 0 0" />
+  <joint name="right_forearm_pitch" type="revolute">
+    <origin xyz="0.0539999999999967 0.0180000000000089 0" rpy="0 0 0" />
     <parent link="Humanoid_right_forearm_yaw" />
-    <child link="Humanoid_right_forearm_roll" />
-    <axis xyz="0 0 1" />
-    <limit lower="-1.146681319" upper="1.146681319" effort="50" />
+    <child link="Humanoid_right_forearm_pitch" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-1.1466813185602747" upper="1.1466813185602747" effort="50.0" velocity="30.0" />
   </joint>
   <link name="Humanoid_left_hip_pitch">
     <inertial>
@@ -467,7 +469,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_hip_pitch.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_hip_pitch.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -476,7 +478,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_hip_pitch.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_hip_pitch.stl" />
       </geometry>
     </collision>
   </link>
@@ -485,7 +487,7 @@
     <parent link="Humanoid_crotch" />
     <child link="Humanoid_left_hip_pitch" />
     <axis xyz="0 0.866025403784433 -0.500000000000009" />
-      <limit lower="-3.14" upper="3.14" effort="50" />
+    <limit lower="-3.14" upper="3.14" effort="50.0" velocity="30.0" />
   </joint>
   <link name="Humanoid_left_hip_roll">
     <inertial>
@@ -496,7 +498,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_hip_roll.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_hip_roll.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -505,7 +507,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_hip_roll.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_hip_roll.stl" />
       </geometry>
     </collision>
   </link>
@@ -514,7 +516,7 @@
     <parent link="Humanoid_left_hip_pitch" />
     <child link="Humanoid_left_hip_roll" />
     <axis xyz="1 0 0" />
-      <limit lower="-1" upper="3.14" effort="50" />
+    <limit lower="-1.0" upper="3.14" effort="50.0" velocity="30.0" />
   </joint>
   <link name="Humanoid_left_hip_yaw">
     <inertial>
@@ -525,7 +527,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_hip_yaw.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_hip_yaw.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -534,7 +536,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_hip_yaw.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_hip_yaw.stl" />
       </geometry>
     </collision>
   </link>
@@ -543,7 +545,7 @@
     <parent link="Humanoid_left_hip_roll" />
     <child link="Humanoid_left_hip_yaw" />
     <axis xyz="0 0 1" />
-      <limit lower="-1.15" upper="1.15" effort="50" />
+    <limit lower="-1.15" upper="1.15" effort="50.0" velocity="30.0" />
   </joint>
   <link name="Humanoid_left_knee">
     <inertial>
@@ -554,7 +556,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_knee.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_knee.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -563,7 +565,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_knee.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_knee.stl" />
       </geometry>
     </collision>
   </link>
@@ -572,7 +574,7 @@
     <parent link="Humanoid_left_hip_yaw" />
     <child link="Humanoid_left_knee" />
     <axis xyz="0 1 0" />
-      <limit lower="-1" upper="3.14" effort="50" />
+    <limit lower="-1.0" upper="3.14" effort="50.0" velocity="30.0" />
   </joint>
   <link name="Humanoid_left_ankle_pitch">
     <inertial>
@@ -583,7 +585,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_ankle_pitch.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_ankle_pitch.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -592,7 +594,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_ankle_pitch.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_ankle_pitch.stl" />
       </geometry>
     </collision>
   </link>
@@ -601,7 +603,7 @@
     <parent link="Humanoid_left_knee" />
     <child link="Humanoid_left_ankle_pitch" />
     <axis xyz="0 1 0" />
-      <limit lower="-0.77" upper="0.77" effort="0" />
+    <limit lower="-0.77" upper="0.77" effort="50.0" velocity="30.0" />
   </joint>
   <link name="Humanoid_left_ankle_roll">
     <inertial>
@@ -612,7 +614,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_ankle_roll.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_ankle_roll.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -621,7 +623,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_left_ankle_roll.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_left_ankle_roll.stl" />
       </geometry>
     </collision>
   </link>
@@ -630,7 +632,7 @@
     <parent link="Humanoid_left_ankle_pitch" />
     <child link="Humanoid_left_ankle_roll" />
     <axis xyz="1 0 0" />
-      <limit lower="-0.22" upper="0.22" effort="0" />
+    <limit lower="-0.22" upper="0.22" effort="50.0" velocity="30.0" />
   </joint>
   <link name="Humanoid_right_hip_pitch">
     <inertial>
@@ -641,7 +643,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_hip_pitch.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_hip_pitch.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -650,7 +652,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_hip_pitch.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_hip_pitch.stl" />
       </geometry>
     </collision>
   </link>
@@ -659,7 +661,7 @@
     <parent link="Humanoid_crotch" />
     <child link="Humanoid_right_hip_pitch" />
     <axis xyz="0 0.866025403784443 0.499999999999992" />
-      <limit lower="-3.14" upper="3.14" effort="50" />
+    <limit lower="-3.14" upper="3.14" effort="50.0" velocity="30.0" />
   </joint>
   <link name="Humanoid_right_hip_roll">
     <inertial>
@@ -670,7 +672,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_hip_roll.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_hip_roll.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -679,7 +681,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_hip_roll.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_hip_roll.stl" />
       </geometry>
     </collision>
   </link>
@@ -688,7 +690,7 @@
     <parent link="Humanoid_right_hip_pitch" />
     <child link="Humanoid_right_hip_roll" />
     <axis xyz="1 0 0" />
-      <limit lower="-3.14" upper="1" effort="50" />
+    <limit lower="-3.14" upper="1.0" effort="50.0" velocity="30.0" />
   </joint>
   <link name="Humanoid_right_hip_yaw">
     <inertial>
@@ -699,7 +701,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_hip_yaw.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_hip_yaw.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -708,7 +710,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_hip_yaw.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_hip_yaw.stl" />
       </geometry>
     </collision>
   </link>
@@ -717,7 +719,7 @@
     <parent link="Humanoid_right_hip_roll" />
     <child link="Humanoid_right_hip_yaw" />
     <axis xyz="0 0 1" />
-      <limit lower="-1.15" upper="1.15" effort="50" />
+    <limit lower="-1.15" upper="1.15" effort="50.0" velocity="30.0" />
   </joint>
   <link name="Humanoid_right_knee">
     <inertial>
@@ -728,7 +730,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_knee.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_knee.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -737,7 +739,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_knee.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_knee.stl" />
       </geometry>
     </collision>
   </link>
@@ -746,7 +748,7 @@
     <parent link="Humanoid_right_hip_yaw" />
     <child link="Humanoid_right_knee" />
     <axis xyz="0 1 0" />
-      <limit lower="-1" upper="3.14" effort="50" />
+    <limit lower="-1.0" upper="3.14" effort="50.0" velocity="30.0" />
   </joint>
   <link name="Humanoid_right_ankle_pitch">
     <inertial>
@@ -757,7 +759,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_ankle_pitch.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_ankle_pitch.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -766,7 +768,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_ankle_pitch.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_ankle_pitch.stl" />
       </geometry>
     </collision>
   </link>
@@ -775,7 +777,7 @@
     <parent link="Humanoid_right_knee" />
     <child link="Humanoid_right_ankle_pitch" />
     <axis xyz="0 1 0" />
-      <limit lower="-0.77" upper="0.77" effort="0" />
+    <limit lower="-0.77" upper="0.77" effort="50.0" velocity="30.0" />
   </joint>
   <link name="Humanoid_right_ankle_roll">
     <inertial>
@@ -786,7 +788,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_ankle_roll.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_ankle_roll.stl" />
       </geometry>
       <material name="">
         <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
@@ -795,7 +797,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://irmv_v3/meshes/v3_2611_whole_body/Humanoid_right_ankle_roll.stl" />
+        <mesh filename="package://IRMV_Humanoid_v1.2/meshes/Humanoid_right_ankle_roll.stl" />
       </geometry>
     </collision>
   </link>
@@ -804,6 +806,6 @@
     <parent link="Humanoid_right_ankle_pitch" />
     <child link="Humanoid_right_ankle_roll" />
     <axis xyz="1 0 0" />
-      <limit lower="-0.22" upper="0.22" effort="0" />
+    <limit lower="-0.22" upper="0.22" effort="50.0" velocity="30.0" />
   </joint>
 </robot>

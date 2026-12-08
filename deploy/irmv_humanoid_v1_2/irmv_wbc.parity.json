@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "cases": 20,
+  "max_absolute_action_error": 2.5033950805664062e-06,
+  "robot": "irmv",
+  "action_dimension": 25,
+  "sha256": "14102cc1185b765fe3df2c7a9a75c9dc5f7b3a6ca1917c402e471c57e5b4ca42"
+}

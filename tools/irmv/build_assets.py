@@ -31,6 +31,8 @@ def renamed(name):
         "Humanoid_neck_pitch": "head_link",
         "Humanoid_left_forearm_roll": "left_wrist_end_link",
         "Humanoid_right_forearm_roll": "right_wrist_end_link",
+        "Humanoid_left_forearm_pitch": "left_wrist_end_link",
+        "Humanoid_right_forearm_pitch": "right_wrist_end_link",
     }
     return special.get(name, name.removeprefix("Humanoid_") + "_link")
 
@@ -201,16 +203,24 @@ def main():
         type=Path,
         help="authoritative URDF; defaults to irmv_v3_2611.urdf",
     )
+    parser.add_argument("--source-package", type=Path,
+                        help="CAD package supplying both URDF and meshes")
+    parser.add_argument("--asset-dir", type=Path, default=ASSET,
+                        help="Output asset directory; use a separate directory for a new revision")
+    parser.add_argument("--report-dir", type=Path, default=BUNDLE / "reports")
     args = parser.parse_args()
-    sources = [
+    asset = args.asset_dir.resolve()
+    sources = [args.source_package.resolve()] * 2 if args.source_package else [
         args.source_root / "IRMV_Humanoid_v1.1",
         args.source_root / "IRMV_Humanoid_v1.1 2",
     ]
-    legacy_urdf = sources[1] / "urdf/IRMV_Humanoid_v1.1.urdf"
-    original_urdf = args.urdf_source or args.source_root / "irmv_v3_2611.urdf"
+    legacy_urdf = sources[1] / "urdf" / (sources[1].name + ".urdf") if args.source_package else sources[1] / "urdf/IRMV_Humanoid_v1.1.urdf"
+    original_urdf = args.urdf_source or (
+        legacy_urdf if args.source_package
+        else args.source_root / "irmv_v3_2611.urdf")
     assert (
         legacy_urdf.read_bytes()
-        == (sources[0] / "urdf/IRMV_Humanoid_v1.1.urdf").read_bytes()
+        == (legacy_urdf if args.source_package else sources[0] / "urdf/IRMV_Humanoid_v1.1.urdf").read_bytes()
     )
     for directory in (
         "urdf",
@@ -220,22 +230,24 @@ def main():
         "config",
         "provenance",
     ):
-        (ASSET / directory).mkdir(parents=True, exist_ok=True)
-    (BUNDLE / "reports").mkdir(exist_ok=True)
-    shutil.copy2(original_urdf, ASSET / "provenance/original.urdf")
+        (asset / directory).mkdir(parents=True, exist_ok=True)
+    args.report_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(original_urdf, asset / "provenance/original.urdf")
     script = args.source_root / "irmv_v3.py"
     if script.is_file():
-        shutil.copy2(script, ASSET / "provenance/irmv_v3.py")
-    shutil.copy2(legacy_urdf, ASSET / "provenance/legacy_v1_1.urdf")
-    shutil.copy2(sources[1] / "package.xml", ASSET / "provenance/original_package.xml")
+        shutil.copy2(script, asset / "provenance/irmv_v3.py")
+    shutil.copy2(legacy_urdf, asset / "provenance/legacy_v1_1.urdf")
+    shutil.copy2(sources[1] / "package.xml", asset / "provenance/original_package.xml")
     urdf = ET.parse(original_urdf).getroot()
-    reference = load_reference(ASSET)
+    reference = load_reference(asset)
     apply_urdf_limits(urdf, reference)
-    config_path = ASSET / "config/robot_parameters.yaml"
+    config_path = asset / "config/robot_parameters.yaml"
     if config_path.is_file():
         apply_passive_dynamics(urdf, yaml.safe_load(config_path.read_text()))
     urdf.set("name", "irmv_humanoid")
-    urdf.remove(urdf.find("mujoco"))
+    extension = urdf.find("mujoco")
+    if extension is not None:
+        urdf.remove(extension)
     mapping = {
         link.get("name"): renamed(link.get("name")) for link in urdf.findall("link")
     }
@@ -248,7 +260,7 @@ def main():
         fine, simple = [stl_info(d / "meshes" / file) for d in sources]
         mesh = trimesh.load_mesh(sources[1] / "meshes" / file)
         hull = mesh.convex_hull
-        hull.export(ASSET / "meshes/collision" / (name + ".stl"))
+        hull.export(asset / "meshes/collision" / (name + ".stl"))
         hull_faces += len(hull.faces)
         bounds[name] = simple["bounds"]
         comparison.append(
@@ -262,7 +274,7 @@ def main():
                 ),
             )
         )
-        shutil.copy2(sources[1] / "meshes" / file, ASSET / "meshes/visual" / file)
+        shutil.copy2(sources[1] / "meshes" / file, asset / "meshes/visual" / file)
         link.find("visual/geometry/mesh").set("filename", "../meshes/visual/" + file)
         link.find("collision/geometry/mesh").set(
             "filename", f"../meshes/collision/{name}.stl"
@@ -292,7 +304,7 @@ def main():
         discardvisual="false",
         fusestatic="false",
     )
-    write_xml(urdf, ASSET / "urdf/irmv_humanoid.urdf")
+    write_xml(urdf, asset / "urdf/irmv_humanoid.urdf")
     primitive_urdf = copy.deepcopy(urdf)
     for link in primitive_urdf.findall("link"):
         lo, hi = np.array(bounds[link.get("name")])
@@ -301,7 +313,7 @@ def main():
         geometry = collision.find("geometry")
         geometry.clear()
         ET.SubElement(geometry, "box", size=fmt(hi - lo))
-    write_xml(primitive_urdf, ASSET / "urdf/irmv_humanoid_primitive.urdf")
+    write_xml(primitive_urdf, asset / "urdf/irmv_humanoid_primitive.urdf")
     positions = {"base_link": np.zeros(3)}
     for joint in joints:
         positions[joint.find("child").get("link")] = positions[
@@ -315,7 +327,7 @@ def main():
         suffix = "_primitive" if primitive else ""
         write_xml(
             mjcf(urdf, bounds, primitive, root_height, reference),
-            ASSET / f"mjcf/irmv_humanoid{suffix}.xml",
+            asset / f"mjcf/irmv_humanoid{suffix}.xml",
         )
     metadata = dict(
         robot="irmv",
@@ -330,7 +342,8 @@ def main():
         geometry_source=sources[1].name,
         training_parameter_source=reference.get("source"),
         training_parameter_source_sha256=reference.get("source_sha256"),
-        geometry_version_match="UNVERIFIED: v3 mesh files were not supplied",
+        geometry_version_match=("Same supplied CAD package" if args.source_package
+                                else "UNVERIFIED: v3 mesh files were not supplied"),
         tracked_bodies=[
             "base_link",
             "left_hip_roll_link",
@@ -355,7 +368,7 @@ def main():
         mirror_augmentation=False,
         mirror_reason="Disabled pending full physical symmetry validation; axis mirror signs are audited separately.",
     )
-    (ASSET / "config/robot_metadata.json").write_text(
+    (asset / "config/robot_metadata.json").write_text(
         json.dumps(metadata, indent=2) + "\n"
     )
     params = dict(
@@ -379,7 +392,7 @@ def main():
         },
         joints={j.get("name"): {} for j in joints},
     )
-    param_path = ASSET / "config/robot_parameters.yaml"
+    param_path = asset / "config/robot_parameters.yaml"
     if not param_path.exists():
         param_path.write_text(yaml.safe_dump(params, sort_keys=False))
     params = yaml.safe_load(param_path.read_text())
@@ -411,7 +424,7 @@ def main():
     # training generator locks configured joints and creates its own ordering.
     for primitive in (False, True):
         suffix = "_primitive" if primitive else ""
-        path = ASSET / f"mjcf/irmv_humanoid{suffix}.xml"
+        path = asset / f"mjcf/irmv_humanoid{suffix}.xml"
         model = ET.parse(path).getroot()
         for joint in model.findall(".//body/joint"):
             row = {**params.get("defaults", {}), **params["joints"][joint.get("name")]}
@@ -422,7 +435,7 @@ def main():
                 if row.get(source) is not None:
                     joint.set(target, str(row[source]))
         write_xml(model, path)
-    (ASSET / "config/lower_body_reference.json").write_text(
+    (asset / "config/lower_body_reference.json").write_text(
         json.dumps(reference, indent=2) + "\n"
     )
     report = dict(
@@ -442,10 +455,10 @@ def main():
         simplified_mesh_bytes=sum(c["simplified"]["bytes"] for c in comparison),
         meshes=comparison,
     )
-    (BUNDLE / "reports/source_comparison.json").write_text(
+    (args.report_dir / "source_comparison.json").write_text(
         json.dumps(report, indent=2) + "\n"
     )
-    apply_hand_overlay(ASSET)
+    apply_hand_overlay(asset)
 
 
 if __name__ == "__main__":

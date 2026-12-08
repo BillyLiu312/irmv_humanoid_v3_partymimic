@@ -1,0 +1,13 @@
+{
+  "units": "deg",
+  "source": "User-supplied 改动.png, 2026-12-08: red-marked rows",
+  "right_side_source": "User explicitly confirmed right yaw +/-135.7 deg and right pitch +/-65.7 deg",
+  "axis_rule": "Keep previous trained axes outside the forearms, as explicitly confirmed by the user",
+  "joints": {
+    "torso_yaw": {"lower": -20.0, "upper": 20.0},
+    "left_forearm_yaw": {"lower": -135.7, "upper": 135.7},
+    "left_forearm_pitch": {"lower": -65.7, "upper": 65.7},
+    "right_forearm_yaw": {"lower": -135.7, "upper": 135.7},
+    "right_forearm_pitch": {"lower": -65.7, "upper": 65.7}
+  }
+}

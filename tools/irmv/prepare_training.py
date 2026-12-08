@@ -124,8 +124,15 @@ def main():
         help="validate parameters without generating files",
     )
     parser.add_argument("--asset-dir", type=Path, default=ASSET)
+    parser.add_argument("--allow-provisional", action="store_true",
+                        help="Generate geometry-review assets while latest limits are pending; never use for training")
     args = parser.parse_args()
     asset = args.asset_dir.resolve()
+    revision_path = asset / "config/source_revision.json"
+    if revision_path.is_file():
+        revision = json.loads(revision_path.read_text())
+        if revision.get("limits_status") != "confirmed" and not args.allow_provisional:
+            raise SystemExit("Latest waist/red-marked limits are pending; this candidate is for geometry review only")
     config, params, errors = resolve_parameters(asset)
     if errors:
         print(f"TRAINING PARAMETERS INCOMPLETE: {len(errors)} issue(s)")

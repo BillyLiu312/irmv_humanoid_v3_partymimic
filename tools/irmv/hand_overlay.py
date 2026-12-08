@@ -18,7 +18,7 @@ def load_hand_replacement(asset):
     if not path.is_file():
         return None
     config = json.loads(path.read_text())
-    assert config["kind"] == "g1_rubber_hand_assembly"
+    assert config["kind"] in ("g1_rubber_hand_assembly", "irmv_connector_g1_rubber_hand")
     for row in config["source_files"]:
         source = Path(asset) / row["path"]
         assert hashlib.sha256(source.read_bytes()).hexdigest() == row["sha256"], source
@@ -52,9 +52,11 @@ def apply_hand_overlay(asset):
             replace_inertial(link, body)
             for geom in list(link.findall("visual")) + list(link.findall("collision")):
                 link.remove(geom)
-            visual = ET.SubElement(link, "visual")
-            ET.SubElement(visual, "origin", xyz="0 0 0", rpy="0 0 0")
-            ET.SubElement(ET.SubElement(visual, "geometry"), "mesh", filename="../meshes/" + body["visual_mesh"])
+            components = body.get("visual_components", [{"mesh": body["visual_mesh"], "xyz": [0, 0, 0], "rpy": [0, 0, 0]}])
+            for component in components:
+                visual = ET.SubElement(link, "visual")
+                ET.SubElement(visual, "origin", xyz=fmt(component["xyz"]), rpy=fmt(component["rpy"]))
+                ET.SubElement(ET.SubElement(visual, "geometry"), "mesh", filename="../meshes/" + component["mesh"])
             collision = ET.SubElement(link, "collision")
             lo, hi = np.array(body["bounds"])
             ET.SubElement(collision, "origin", xyz=fmt((lo+hi)/2) if suffix else "0 0 0", rpy="0 0 0")

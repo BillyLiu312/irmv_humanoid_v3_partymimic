@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import sys
 import time
+import xml.etree.ElementTree as ET
 
 import numpy as np
 
@@ -28,9 +29,16 @@ def main():
     ap.add_argument("--shard-index", type=int, default=0)
     ap.add_argument("--shard-count", type=int, default=1)
     ap.add_argument("--clip", action="append")
+    ap.add_argument("--asset-dir", type=Path, default=ROOT / "assets/irmv_humanoid")
+    ap.add_argument("--presets-root", type=Path, default=ROOT / "data/hhtools_robots")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    os.environ["HHTOOLS_ROBOT_PATH"] = str(ROOT / "data/hhtools_robots")
+    presets = args.presets_root.resolve()
+    asset = args.asset_dir.resolve()
+    revision = asset / "config/source_revision.json"
+    if revision.is_file() and json.loads(revision.read_text())["limits_status"] != "confirmed":
+        raise RuntimeError("Retargeting requires the confirmed latest waist/red-marked limits")
+    os.environ["HHTOOLS_ROBOT_PATH"] = str(presets)
     spec = importlib.util.spec_from_file_location("irmv_upstream_batch", HHT / "scripts/batch_r2r_retarget.py")
     upstream = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = upstream
@@ -48,19 +56,26 @@ def main():
     assert not pipeline.config.apply_feet_stabilizer
     assert pipeline.config.ground_collision_weight == 0
     assert runtime.calib["left_elbow"] == runtime.calib["right_elbow"] == 0
-    names = json.loads((ROOT / "assets/irmv_humanoid/config/resolved_parameters.json").read_text())["joint_names"]
+    names = json.loads((asset / "config/resolved_parameters.json").read_text())["joint_names"]
+    target_urdf = presets / "irmv/irmv.urdf"
+    dependencies = {str(target_urdf): sha(target_urdf)}
+    for node in ET.parse(target_urdf).findall(".//mesh"):
+        path = (target_urdf.parent / node.get("filename")).resolve()
+        dependencies[str(path)] = sha(path)
+    model_sha = hashlib.sha256(json.dumps(dependencies, sort_keys=True).encode()).hexdigest()
     sources = sorted(src.glob("*.csv"))
     if args.clip:
         sources = [p for p in sources if p.stem in args.clip]
     sources = sources[args.shard_index::args.shard_count]
     for index, source in enumerate(sources, 1):
         csv_path, npz_path, evidence = (out / (source.stem + suffix) for suffix in (".csv", ".npz", ".json"))
-        config_sha = sha(ROOT / "data/hhtools_robots/irmv/robot.yaml")
-        calibration_sha = sha(ROOT / "data/hhtools_robots/irmv/r2r_calibration_g1.yaml")
+        config_sha = sha(presets / "irmv/robot.yaml")
+        calibration_sha = sha(presets / "irmv/r2r_calibration_g1.yaml")
         if evidence.is_file():
             old = json.loads(evidence.read_text())
             if (old["source_sha256"] == sha(source) and old["robot_config_sha256"] == config_sha
                     and old["calibration_sha256"] == calibration_sha
+                    and old.get("target_model_sha256") == model_sha
                     and old["csv_sha256"] == sha(csv_path) and old["npz_sha256"] == sha(npz_path)):
                 print(f"EXISTS {source.stem}", flush=True)
                 continue
@@ -90,6 +105,8 @@ def main():
         assert np.array_equal(np.loadtxt(csv_path, delimiter=",", skiprows=4)[:, :3].astype(np.float32), q[:, :3])
         row = dict(name=source.stem, frames=len(q), fps=float(result.sample_rate), source_sha256=sha(source),
                    robot_config_sha256=config_sha, calibration_sha256=calibration_sha,
+                   target_model_sha256=model_sha, target_model_dependencies=dependencies,
+                   resolved_parameters_sha256=sha(asset / "config/resolved_parameters.json"),
                    csv_sha256=sha(csv_path), npz_sha256=sha(npz_path),
                    raw_ik_root_xyz_sha256=hashlib.sha256(q[:, :3].copy().tobytes()).hexdigest(),
                    exported_root_xyz_sha256=hashlib.sha256(reloaded["body_pos_w"][:, 0].copy().tobytes()).hexdigest(),

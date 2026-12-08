@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IRMV v1.2 重定向视频审查</title><style>body{font:16px system-ui,sans-serif;max-width:1280px;margin:28px auto;padding:0 18px;background:#f4f6f8;color:#1e293b;line-height:1.65}h1{font-size:28px}.card{background:white;padding:22px;margin:20px 0;border-radius:12px}video,img{width:100%;border-radius:7px}.chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:7px;margin-top:12px}button{text-align:left;padding:10px;background:#fff;border:1px solid #ccd6df;border-radius:6px;cursor:pointer}button:hover{background:#edf4fa}small{display:block;color:#64748b}a{color:#21618c}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:7px;border-bottom:1px solid #d9e1e8}label{display:block;margin-top:10px}code{word-break:break-all}</style>
+<h1>IRMV v1.2 重定向视频审查</h1><p><a href="../../logs/irmv_general_wbc/v1_2_rubber_hands_s0_20261208/visualizations/index.html">查看训练后的物理仿真视频</a> · <a href="../../logs/irmv_general_wbc/v1_2_rubber_hands_s0_20261208/RESULTS.zh-CN.md">训练结果报告</a></p><p>训练运行：<code>v1_2_rubber_hands_s0_20261208</code>。<a href="../../logs/irmv_general_wbc/v1_2_rubber_hands_s0_20261208/pipeline_status.json">训练流程状态</a></p>
+<div class="card"><strong>本体与本轮动作均已获你批准，v1.2 从头训练已完成，40 条动作各三次评估完成 114/120（95.0%）。</strong>
+<p>全部 40 条完整动作重新解算，共 441,140 帧、50 Hz、25 主动关节。左边为 G1 来源参考，右边为你确认的 v1.2 IRMV。
+使用 IRMV 原连接件与左右匹配的 G1 橡胶手，掌心相对、拇指朝上，手掌安装 rpy 为零。连接件和橡胶手的质量惯量均保留，未加入 G1 腕部支架。</p>
+<p>腰部 ±20°，双侧 forearm_yaw ±135.7°、forearm_pitch ±65.7°；其他参数沿用已确认模型。双肘标定 0°。
+保存全部帧，不筛选动作、不增加根部贴地平移、不添加脚部稳定后处理。这些视频是运动学播放，不是控制器物理回放。</p>
+<p><a href="../../../incoming/irmv_v1_2_20261208/rubber_hands_review/candidate_asset/urdf/irmv_humanoid_train.urdf">已批准 URDF</a> · <a href="../../../incoming/irmv_v1_2_20261208/rubber_hands_review/index.html">模型安装审查</a> ·
+<a href="model_approval.json">模型批准记录</a> · <a href="approval_request.json">当前动作审批对象及哈希</a></p></div>
+<div class="card"><h2>40 条动作总览 · 80 秒</h2><p>按名称排序，每条取完整动作中间连续 2 秒，无质量筛选。概览不覆盖全部动作帧；原始完整 CSV/NPZ 均保留。</p>
+<video id="overview" controls preload="metadata" src="all_40_motions_2s_each.mp4"></video>
+<label>播放速度 <select data-player="overview"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+<div class="chapters"><button data-player="overview" data-start="0.0">01 dance1_subject1<small>源时间 64.74–66.74 秒</small></button>
+<button data-player="overview" data-start="2.0">02 dance1_subject2<small>源时间 64.74–66.74 秒</small></button>
+<button data-player="overview" data-start="4.0">03 dance1_subject3<small>源时间 64.74–66.74 秒</small></button>
+<button data-player="overview" data-start="6.0">04 dance2_subject1<small>源时间 111.84–113.84 秒</small></button>
+<button data-player="overview" data-start="8.0">05 dance2_subject2<small>源时间 111.84–113.84 秒</small></button>
+<button data-player="overview" data-start="10.0">06 dance2_subject3<small>源时间 111.84–113.84 秒</small></button>
+<button data-player="overview" data-start="12.0">07 dance2_subject4<small>源时间 111.84–113.84 秒</small></button>
+<button data-player="overview" data-start="14.0">08 dance2_subject5<small>源时间 111.84–113.84 秒</small></button>
+<button data-player="overview" data-start="16.0">09 fallAndGetUp1_subject1<small>源时间 83.10–85.10 秒</small></button>
+<button data-player="overview" data-start="18.0">10 fallAndGetUp1_subject4<small>源时间 83.10–85.10 秒</small></button>
+<button data-player="overview" data-start="20.0">11 fallAndGetUp1_subject5<small>源时间 83.10–85.10 秒</small></button>
+<button data-player="overview" data-start="22.0">12 fallAndGetUp2_subject2<small>源时间 80.96–82.96 秒</small></button>
+<button data-player="overview" data-start="24.0">13 fallAndGetUp2_subject3<small>源时间 80.96–82.96 秒</small></button>
+<button data-player="overview" data-start="26.0">14 fallAndGetUp3_subject1<small>源时间 50.08–52.08 秒</small></button>
+<button data-player="overview" data-start="28.0">15 fight1_subject2<small>源时间 121.44–123.44 秒</small></button>
+<button data-player="overview" data-start="30.0">16 fight1_subject3<small>源时间 121.44–123.44 秒</small></button>
+<button data-player="overview" data-start="32.0">17 fight1_subject5<small>源时间 121.44–123.44 秒</small></button>
+<button data-player="overview" data-start="34.0">18 fightAndSports1_subject1<small>源时间 121.56–123.56 秒</small></button>
+<button data-player="overview" data-start="36.0">19 fightAndSports1_subject4<small>源时间 121.56–123.56 秒</small></button>
+<button data-player="overview" data-start="38.0">20 jumps1_subject1<small>源时间 121.22–123.22 秒</small></button>
+<button data-player="overview" data-start="40.0">21 jumps1_subject2<small>源时间 121.22–123.22 秒</small></button>
+<button data-player="overview" data-start="42.0">22 jumps1_subject5<small>源时间 121.22–123.22 秒</small></button>
+<button data-player="overview" data-start="44.0">23 run1_subject2<small>源时间 117.90–119.90 秒</small></button>
+<button data-player="overview" data-start="46.0">24 run1_subject5<small>源时间 117.90–119.90 秒</small></button>
+<button data-player="overview" data-start="48.0">25 run2_subject1<small>源时间 121.40–123.40 秒</small></button>
+<button data-player="overview" data-start="50.0">26 run2_subject4<small>源时间 121.40–123.40 秒</small></button>
+<button data-player="overview" data-start="52.0">27 sprint1_subject2<small>源时间 135.56–137.56 秒</small></button>
+<button data-player="overview" data-start="54.0">28 sprint1_subject4<small>源时间 135.56–137.56 秒</small></button>
+<button data-player="overview" data-start="56.0">29 walk1_subject1<small>源时间 129.66–131.66 秒</small></button>
+<button data-player="overview" data-start="58.0">30 walk1_subject2<small>源时间 129.66–131.66 秒</small></button>
+<button data-player="overview" data-start="60.0">31 walk1_subject5<small>源时间 129.66–131.66 秒</small></button>
+<button data-player="overview" data-start="62.0">32 walk2_subject1<small>源时间 118.08–120.08 秒</small></button>
+<button data-player="overview" data-start="64.0">33 walk2_subject3<small>源时间 118.08–120.08 秒</small></button>
+<button data-player="overview" data-start="66.0">34 walk2_subject4<small>源时间 118.08–120.08 秒</small></button>
+<button data-player="overview" data-start="68.0">35 walk3_subject1<small>源时间 122.30–124.30 秒</small></button>
+<button data-player="overview" data-start="70.0">36 walk3_subject2<small>源时间 122.30–124.30 秒</small></button>
+<button data-player="overview" data-start="72.0">37 walk3_subject3<small>源时间 122.30–124.30 秒</small></button>
+<button data-player="overview" data-start="74.0">38 walk3_subject4<small>源时间 122.30–124.30 秒</small></button>
+<button data-player="overview" data-start="76.0">39 walk3_subject5<small>源时间 122.30–124.30 秒</small></button>
+<button data-player="overview" data-start="78.0">40 walk4_subject1<small>源时间 80.96–82.96 秒</small></button></div></div>
+<div class="card"><h2>重点区间 · 37.52 秒</h2><p>沿用之前讨论的行走/蹲伏、格斗、起身源时间，便于直接比较。本次不改变模型世界高度，底部标注真实参考足底高度。</p>
+<video id="examples" controls preload="metadata" src="source_vs_irmv_examples.mp4"></video>
+<label>播放速度 <select data-player="examples"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+<div class="chapters"><button data-player="examples" data-start="0.0">01 walk3_subject3<small>源时间 173.20–193.20 秒</small></button>
+<button data-player="examples" data-start="20.0">02 walk2_subject3<small>源时间 180.90–186.90 秒</small></button>
+<button data-player="examples" data-start="26.0">03 fight1_subject3<small>源时间 200.80–206.80 秒</small></button>
+<button data-player="examples" data-start="32.0">04 fallAndGetUp2_subject3<small>源时间 158.40–163.92 秒</small></button></div></div>
+<div class="card"><h2>数据、限位与接触诊断</h2><p>全部帧通过顺序、有限值、四元数、帧数和限位检查，最大限位浮点偏差为 2.21e-09 rad。
+每 5 帧（10 Hz）采样检查手、足底和自穿透；自穿透超过 3 cm 的采样比例为 4.59%。历史 2026-12-02 参考为 4.42%，两版有多项模型及限位变化，此比较不是单变量实验。</p>
+<p>仍有局部自穿透，以下按新版出现比例列出前六条，供你结合视频判读。脚离地也可能来自跳跃或爬行，不能单凭足底高度判断动作失败。</p>
+<table><tr><th>动作</th><th>自穿透 &gt;3 cm 比例</th><th>最大深度</th><th>腰部距限位 ≤0.5°</th></tr><tr><td>sprint1_subject4</td><td>28.4%</td><td>9.0 cm</td><td>0.3%</td></tr>
+<tr><td>walk4_subject1</td><td>20.3%</td><td>7.7 cm</td><td>0.0%</td></tr>
+<tr><td>fallAndGetUp1_subject4</td><td>15.7%</td><td>13.8 cm</td><td>7.7%</td></tr>
+<tr><td>run2_subject4</td><td>11.6%</td><td>12.5 cm</td><td>0.2%</td></tr>
+<tr><td>walk3_subject3</td><td>11.0%</td><td>7.2 cm</td><td>0.3%</td></tr>
+<tr><td>walk2_subject4</td><td>7.7%</td><td>9.4 cm</td><td>0.5%</td></tr></table>
+<p><a href="per_motion_diagnostics.csv">全部逐动作诊断</a> · <a href="contact_comparison.csv">历史参考对比</a> · <a href="retarget_validation.json">完整验证</a> · <a href="review_validation.json">视频验证</a></p>
+<img src="limit_proximity.png" alt="40 条动作接近腰部与前臂限位的帧比例" style="max-width:900px">
+<details><summary>下载 40 条完整动作</summary><ul><li>dance1_subject1：<a href="motions/dance1_subject1.npz">完整 NPZ</a> · <a href="motions/dance1_subject1.csv">完整 CSV</a></li>
+<li>dance1_subject2：<a href="motions/dance1_subject2.npz">完整 NPZ</a> · <a href="motions/dance1_subject2.csv">完整 CSV</a></li>
+<li>dance1_subject3：<a href="motions/dance1_subject3.npz">完整 NPZ</a> · <a href="motions/dance1_subject3.csv">完整 CSV</a></li>
+<li>dance2_subject1：<a href="motions/dance2_subject1.npz">完整 NPZ</a> · <a href="motions/dance2_subject1.csv">完整 CSV</a></li>
+<li>dance2_subject2：<a href="motions/dance2_subject2.npz">完整 NPZ</a> · <a href="motions/dance2_subject2.csv">完整 CSV</a></li>
+<li>dance2_subject3：<a href="motions/dance2_subject3.npz">完整 NPZ</a> · <a href="motions/dance2_subject3.csv">完整 CSV</a></li>
+<li>dance2_subject4：<a href="motions/dance2_subject4.npz">完整 NPZ</a> · <a href="motions/dance2_subject4.csv">完整 CSV</a></li>
+<li>dance2_subject5：<a href="motions/dance2_subject5.npz">完整 NPZ</a> · <a href="motions/dance2_subject5.csv">完整 CSV</a></li>
+<li>fallAndGetUp1_subject1：<a href="motions/fallAndGetUp1_subject1.npz">完整 NPZ</a> · <a href="motions/fallAndGetUp1_subject1.csv">完整 CSV</a></li>
+<li>fallAndGetUp1_subject4：<a href="motions/fallAndGetUp1_subject4.npz">完整 NPZ</a> · <a href="motions/fallAndGetUp1_subject4.csv">完整 CSV</a></li>
+<li>fallAndGetUp1_subject5：<a href="motions/fallAndGetUp1_subject5.npz">完整 NPZ</a> · <a href="motions/fallAndGetUp1_subject5.csv">完整 CSV</a></li>
+<li>fallAndGetUp2_subject2：<a href="motions/fallAndGetUp2_subject2.npz">完整 NPZ</a> · <a href="motions/fallAndGetUp2_subject2.csv">完整 CSV</a></li>
+<li>fallAndGetUp2_subject3：<a href="motions/fallAndGetUp2_subject3.npz">完整 NPZ</a> · <a href="motions/fallAndGetUp2_subject3.csv">完整 CSV</a></li>
+<li>fallAndGetUp3_subject1：<a href="motions/fallAndGetUp3_subject1.npz">完整 NPZ</a> · <a href="motions/fallAndGetUp3_subject1.csv">完整 CSV</a></li>
+<li>fight1_subject2：<a href="motions/fight1_subject2.npz">完整 NPZ</a> · <a href="motions/fight1_subject2.csv">完整 CSV</a></li>
+<li>fight1_subject3：<a href="motions/fight1_subject3.npz">完整 NPZ</a> · <a href="motions/fight1_subject3.csv">完整 CSV</a></li>
+<li>fight1_subject5：<a href="motions/fight1_subject5.npz">完整 NPZ</a> · <a href="motions/fight1_subject5.csv">完整 CSV</a></li>
+<li>fightAndSports1_subject1：<a href="motions/fightAndSports1_subject1.npz">完整 NPZ</a> · <a href="motions/fightAndSports1_subject1.csv">完整 CSV</a></li>
+<li>fightAndSports1_subject4：<a href="motions/fightAndSports1_subject4.npz">完整 NPZ</a> · <a href="motions/fightAndSports1_subject4.csv">完整 CSV</a></li>
+<li>jumps1_subject1：<a href="motions/jumps1_subject1.npz">完整 NPZ</a> · <a href="motions/jumps1_subject1.csv">完整 CSV</a></li>
+<li>jumps1_subject2：<a href="motions/jumps1_subject2.npz">完整 NPZ</a> · <a href="motions/jumps1_subject2.csv">完整 CSV</a></li>
+<li>jumps1_subject5：<a href="motions/jumps1_subject5.npz">完整 NPZ</a> · <a href="motions/jumps1_subject5.csv">完整 CSV</a></li>
+<li>run1_subject2：<a href="motions/run1_subject2.npz">完整 NPZ</a> · <a href="motions/run1_subject2.csv">完整 CSV</a></li>
+<li>run1_subject5：<a href="motions/run1_subject5.npz">完整 NPZ</a> · <a href="motions/run1_subject5.csv">完整 CSV</a></li>
+<li>run2_subject1：<a href="motions/run2_subject1.npz">完整 NPZ</a> · <a href="motions/run2_subject1.csv">完整 CSV</a></li>
+<li>run2_subject4：<a href="motions/run2_subject4.npz">完整 NPZ</a> · <a href="motions/run2_subject4.csv">完整 CSV</a></li>
+<li>sprint1_subject2：<a href="motions/sprint1_subject2.npz">完整 NPZ</a> · <a href="motions/sprint1_subject2.csv">完整 CSV</a></li>
+<li>sprint1_subject4：<a href="motions/sprint1_subject4.npz">完整 NPZ</a> · <a href="motions/sprint1_subject4.csv">完整 CSV</a></li>
+<li>walk1_subject1：<a href="motions/walk1_subject1.npz">完整 NPZ</a> · <a href="motions/walk1_subject1.csv">完整 CSV</a></li>
+<li>walk1_subject2：<a href="motions/walk1_subject2.npz">完整 NPZ</a> · <a href="motions/walk1_subject2.csv">完整 CSV</a></li>
+<li>walk1_subject5：<a href="motions/walk1_subject5.npz">完整 NPZ</a> · <a href="motions/walk1_subject5.csv">完整 CSV</a></li>
+<li>walk2_subject1：<a href="motions/walk2_subject1.npz">完整 NPZ</a> · <a href="motions/walk2_subject1.csv">完整 CSV</a></li>
+<li>walk2_subject3：<a href="motions/walk2_subject3.npz">完整 NPZ</a> · <a href="motions/walk2_subject3.csv">完整 CSV</a></li>
+<li>walk2_subject4：<a href="motions/walk2_subject4.npz">完整 NPZ</a> · <a href="motions/walk2_subject4.csv">完整 CSV</a></li>
+<li>walk3_subject1：<a href="motions/walk3_subject1.npz">完整 NPZ</a> · <a href="motions/walk3_subject1.csv">完整 CSV</a></li>
+<li>walk3_subject2：<a href="motions/walk3_subject2.npz">完整 NPZ</a> · <a href="motions/walk3_subject2.csv">完整 CSV</a></li>
+<li>walk3_subject3：<a href="motions/walk3_subject3.npz">完整 NPZ</a> · <a href="motions/walk3_subject3.csv">完整 CSV</a></li>
+<li>walk3_subject4：<a href="motions/walk3_subject4.npz">完整 NPZ</a> · <a href="motions/walk3_subject4.csv">完整 CSV</a></li>
+<li>walk3_subject5：<a href="motions/walk3_subject5.npz">完整 NPZ</a> · <a href="motions/walk3_subject5.csv">完整 CSV</a></li>
+<li>walk4_subject1：<a href="motions/walk4_subject1.npz">完整 NPZ</a> · <a href="motions/walk4_subject1.csv">完整 CSV</a></li></ul></details></div>
+<p><a href="all_40_motions_2s_each.csv">总览时间索引</a> · <a href="source_vs_irmv_examples.csv">重点区间时间索引</a> · <a href="README.zh-CN.md">说明</a></p>
+<script>document.querySelectorAll('button[data-start]').forEach(b=>b.onclick=()=>{const v=document.getElementById(b.dataset.player);v.currentTime=Number(b.dataset.start);v.play();v.scrollIntoView({behavior:'smooth',block:'center'});});document.querySelectorAll('select').forEach(s=>s.onchange=()=>{document.getElementById(s.dataset.player).playbackRate=Number(s.value);});</script></html>

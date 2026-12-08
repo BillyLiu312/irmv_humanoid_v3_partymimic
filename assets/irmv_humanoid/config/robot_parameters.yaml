@@ -15,8 +15,8 @@ defaults:
   default_pos: null
 joints:
   torso_yaw:
-    lower: -1.5707963267948966
-    upper: 1.5707963267948966
+    lower: -0.3490658503988659
+    upper: 0.3490658503988659
     effort: 50.0
     velocity: 30.0
     stiffness: 70.0
@@ -92,8 +92,8 @@ joints:
     passive_damping: 0.0
     frictionloss: 0.0
   left_forearm_yaw:
-    lower: -2.892010571
-    upper: 2.892010571
+    lower: -2.368411794956305
+    upper: 2.368411794956305
     effort: 50.0
     velocity: 30.0
     stiffness: 25.0
@@ -102,9 +102,9 @@ joints:
     default_pos: 0.0
     passive_damping: 0.0
     frictionloss: 0.0
-  left_forearm_roll:
-    lower: -1.146681319
-    upper: 1.146681319
+  left_forearm_pitch:
+    lower: -1.1466813185602747
+    upper: 1.1466813185602747
     effort: 50.0
     velocity: 30.0
     stiffness: 25.0
@@ -158,8 +158,8 @@ joints:
     passive_damping: 0.0
     frictionloss: 0.0
   right_forearm_yaw:
-    lower: -2.892010571
-    upper: 2.892010571
+    lower: -2.368411794956305
+    upper: 2.368411794956305
     effort: 50.0
     velocity: 30.0
     stiffness: 25.0
@@ -168,9 +168,9 @@ joints:
     default_pos: 0.0
     passive_damping: 0.0
     frictionloss: 0.0
-  right_forearm_roll:
-    lower: -1.146681319
-    upper: 1.146681319
+  right_forearm_pitch:
+    lower: -1.1466813185602747
+    upper: 1.1466813185602747
     effort: 50.0
     velocity: 30.0
     stiffness: 25.0

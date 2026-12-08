@@ -9,13 +9,13 @@
     "left_shoulder_yaw",
     "left_elbow",
     "left_forearm_yaw",
-    "left_forearm_roll",
+    "left_forearm_pitch",
     "right_shoulder_pitch",
     "right_shoulder_roll",
     "right_shoulder_yaw",
     "right_elbow",
     "right_forearm_yaw",
-    "right_forearm_roll"
+    "right_forearm_pitch"
   ],
   "armature_constant": "ARMATURE_6020",
   "parameters": {
@@ -30,10 +30,34 @@
       "armature_constant": "ARMATURE_8520",
       "joint_type": "revolute",
       "parameters": {
-        "lower": -1.5707963267948966,
-        "upper": 1.5707963267948966,
+        "lower": -0.3490658503988659,
+        "upper": 0.3490658503988659,
         "stiffness": 70.0,
         "damping": 2.0
+      }
+    },
+    "left_forearm_yaw": {
+      "parameters": {
+        "lower": -2.368411794956305,
+        "upper": 2.368411794956305
+      }
+    },
+    "left_forearm_pitch": {
+      "parameters": {
+        "lower": -1.1466813185602747,
+        "upper": 1.1466813185602747
+      }
+    },
+    "right_forearm_yaw": {
+      "parameters": {
+        "lower": -2.368411794956305,
+        "upper": 2.368411794956305
+      }
+    },
+    "right_forearm_pitch": {
+      "parameters": {
+        "lower": -1.1466813185602747,
+        "upper": 1.1466813185602747
       }
     }
   }

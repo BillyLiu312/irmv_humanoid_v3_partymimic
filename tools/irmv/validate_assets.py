@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import argparse
 import hashlib
 from pathlib import Path
 import struct
@@ -22,6 +23,12 @@ ASSET = BUNDLE / "assets/irmv_humanoid"
 
 
 def main():
+    global ASSET
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--asset-dir", type=Path, default=ASSET)
+    parser.add_argument("--out", type=Path, default=BUNDLE / "reports/validation.json")
+    args = parser.parse_args()
+    ASSET = args.asset_dir.resolve()
     meta = json.loads((ASSET / "config/robot_metadata.json").read_text())
     names = meta["joint_names"]
     original = ET.parse(ASSET / "provenance/original.urdf").getroot()
@@ -272,6 +279,8 @@ def main():
             tracked_bodies=resolved["tracked_bodies"],
         )
     _, _, errors = resolve_parameters(ASSET)
+    revision_path = ASSET / "config/source_revision.json"
+    revision = json.loads(revision_path.read_text()) if revision_path.is_file() else None
     report = dict(
         asset_validation="PASS",
         authoritative_urdf=meta["authoritative_urdf"],
@@ -281,12 +290,14 @@ def main():
         total_mass_kg=total_mass,
         collision_triangles=collision_triangles,
         models=results,
-        training_parameters="PENDING" if errors else "COMPLETE",
+        training_parameters="PENDING" if errors or (revision and revision.get("limits_status") != "confirmed") else "COMPLETE",
         parameter_issues=len(errors),
-        mjlab_training="NOT RUN; mjlab is not installed in the current environment",
-        motion_retargeting="PENDING; no IRMV motion clips supplied",
+        mjlab_training="NOT RUN by this CPU asset validator",
+        motion_retargeting="NOT RUN by this asset validator",
+        source_revision=revision,
     )
-    (BUNDLE / "reports/validation.json").write_text(json.dumps(report, indent=2) + "\n")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
 
 

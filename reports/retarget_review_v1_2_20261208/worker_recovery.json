@@ -1,0 +1,18 @@
+{
+  "stage": "RECOVERED",
+  "failed_worker": 4,
+  "error": "Warp CUDA error 700 in pipeline IK result readback",
+  "model_and_solver_parameters_changed": false,
+  "orchestrator_pid": 3992569,
+  "orchestrator_temporarily_stopped_to_avoid_duplicate_shard_retries": true,
+  "completed_motion_outputs_preserved": true,
+  "training_started": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0,
+      "log": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/logs/irmv_retarget/lafan_v1_2_rubber_hands_20261208/recover_worker_4_attempt_1.log"
+    }
+  ],
+  "orchestrator_resumed": true
+}

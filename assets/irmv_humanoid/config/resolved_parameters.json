@@ -6,13 +6,13 @@
     "left_shoulder_yaw",
     "left_elbow",
     "left_forearm_yaw",
-    "left_forearm_roll",
+    "left_forearm_pitch",
     "right_shoulder_pitch",
     "right_shoulder_roll",
     "right_shoulder_yaw",
     "right_elbow",
     "right_forearm_yaw",
-    "right_forearm_roll",
+    "right_forearm_pitch",
     "left_hip_pitch",
     "left_hip_roll",
     "left_hip_yaw",
@@ -28,8 +28,8 @@
   ],
   "parameters": {
     "torso_yaw": {
-      "lower": -1.5707963267948966,
-      "upper": 1.5707963267948966,
+      "lower": -0.3490658503988659,
+      "upper": 0.3490658503988659,
       "effort": 50.0,
       "velocity": 30.0,
       "stiffness": 70.0,
@@ -88,8 +88,8 @@
       "default_pos": 0.0
     },
     "left_forearm_yaw": {
-      "lower": -2.892010571,
-      "upper": 2.892010571,
+      "lower": -2.368411794956305,
+      "upper": 2.368411794956305,
       "effort": 50.0,
       "velocity": 30.0,
       "stiffness": 25.0,
@@ -99,9 +99,9 @@
       "frictionloss": 0.0,
       "default_pos": 0.0
     },
-    "left_forearm_roll": {
-      "lower": -1.146681319,
-      "upper": 1.146681319,
+    "left_forearm_pitch": {
+      "lower": -1.1466813185602747,
+      "upper": 1.1466813185602747,
       "effort": 50.0,
       "velocity": 30.0,
       "stiffness": 25.0,
@@ -160,8 +160,8 @@
       "default_pos": 0.0
     },
     "right_forearm_yaw": {
-      "lower": -2.892010571,
-      "upper": 2.892010571,
+      "lower": -2.368411794956305,
+      "upper": 2.368411794956305,
       "effort": 50.0,
       "velocity": 30.0,
       "stiffness": 25.0,
@@ -171,9 +171,9 @@
       "frictionloss": 0.0,
       "default_pos": 0.0
     },
-    "right_forearm_roll": {
-      "lower": -1.146681319,
-      "upper": 1.146681319,
+    "right_forearm_pitch": {
+      "lower": -1.1466813185602747,
+      "upper": 1.1466813185602747,
       "effort": 50.0,
       "velocity": 30.0,
       "stiffness": 25.0,
@@ -332,13 +332,13 @@
     "neck_yaw": 0.0,
     "neck_pitch": 0.0
   },
-  "parameter_sha256": "ae2d958962175c61391f9ab0f168941969cc42135318e638c6f4222d97cf5bcd",
-  "source_sha256": "f41185509e249e766957d86a32fed29e3e193e9bacacf3e3da47369ac309d1fd",
+  "parameter_sha256": "25e9708acf0cf9a756d80385a40f21f236a4dabcbccb77a0022922b41479586b",
+  "source_sha256": "78ab17e059df9ae8229d27c4a027c774dcdc433ccdf80cd0b1bb215cd00d8a4a",
   "training_source_sha256": "15e654bb0a451789edf6cb620de480e573b7d21abeac598843a35693b01a5136",
-  "upper_body_source_sha256": "5d332b0a827f1f07e84ebb5532e019dc3fc61651594e330fad69d02adf8c1ba4",
+  "upper_body_source_sha256": "ea295395f3a5439c87c13101bad582461ee0dc9e1dedead1ffaacf74384f87de",
   "initial_root_height_m": 0.75,
   "collision_model": "convex",
-  "hand_replacement_sha256": "6397892177dec43907993ee70759a5ccaaebf5ed2beb5337b95ffb4a69f83416",
+  "hand_replacement_sha256": "2af065eb8bd405e992dd4090b56f3d1c44187de6858134ac2f9bdfd8ed53c0ce",
   "tracked_bodies": [
     "base_link",
     "left_hip_roll_link",
@@ -364,13 +364,13 @@
     "left_shoulder_yaw",
     "left_elbow",
     "left_forearm_yaw",
-    "left_forearm_roll",
+    "left_forearm_pitch",
     "right_shoulder_pitch",
     "right_shoulder_roll",
     "right_shoulder_yaw",
     "right_elbow",
     "right_forearm_yaw",
-    "right_forearm_roll",
+    "right_forearm_pitch",
     "left_hip_pitch",
     "left_hip_roll",
     "left_hip_yaw",

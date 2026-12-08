@@ -1,10 +1,14 @@
 # IRMV / PartyMimic 通用全身动作跟踪训练
 
+> 2026-12-08 最新已完成训练：`v1_2_rubber_hands_s0_20261208` 使用用户批准的 v1.2 IRMV 连接件与对应 G1 橡胶手、40 条新重定向完整动作；模型和源码冻结在该运行 `inputs/`，通过 `IRMV_ASSET_DIR` 使用，当前仓库资产已同步为该训练冻结版本。4096 环境从头训练 12000 次，正式库内评估完成 114/120（95.0%）；固定七条可视化回放完成 7/7，ONNX 一致性通过。[物理仿真视频](logs/irmv_general_wbc/v1_2_rubber_hands_s0_20261208/visualizations/index.html) · [结果报告](logs/irmv_general_wbc/v1_2_rubber_hands_s0_20261208/RESULTS.zh-CN.md)。
+
 本仓库保存为 [`irmv_humanoid_v3_partymimic`](https://github.com/BillyLiu312/irmv_humanoid_v3_partymimic)。当前冻结控制器的配置、SDK 清单和评估结果见 [`deploy/irmv_humanoid_v3/`](deploy/irmv_humanoid_v3/README.zh-CN.md)。目标机器只需 [`irmv_humanoid_v3_pico_bridge`](https://github.com/BillyLiu312/irmv_humanoid_v3_pico_bridge) 及其配套 Release；IRMV 真机 SDK 后端尚未实现。
 
-> 2026-12-02 当前本体：左右腕部末端已替换为 G1 固定橡胶手组合件，并修正安装面与原 IRMV 末端输出接口贴合；质量惯量全部使用 G1 手和支架来源。保留 IRMV 的 25 个主动关节和全部关节坐标；左右踝 pitch/roll 的 Kd 均为 1。当前运行是 `logs/irmv_general_wbc/raw_v2_g1hands_mounted_ankle_kd1_s0_20261202/`。依据见 [安装面修正记录](reports/irmv/g1_hands_mountfix_20261202/README.zh-CN.md)。下方历史实验的原手模型和 Kd=2 不再是当前本体配置。
+> 2026-12-08 当前本体：`assets/irmv_humanoid/urdf/irmv_humanoid_train.urdf` 已同步为训练通过的 v1.2 模型，保留 IRMV 连接件并安装对应 G1 橡胶手，不含 G1 腕支架。25 主动关节、颈部零位固定；腰 ±20°，双侧 forearm_yaw ±135.7°、forearm_pitch ±65.7°。最新部署信息见 [v1.2 部署目录](deploy/irmv_humanoid_v1_2/README.zh-CN.md)。
 
-> 当前训练入口：用户已确认 raw_v2 全部 40 条完整动作可用，爬行区间正确。训练脚本默认读取 `data/r2r_output/lafan_raw_v2/`，不筛除或切片。启动命令、输出和评估见 [新数据训练指南](TRAIN.raw_v2.zh-CN.md)。下方旧数据筛查、切片和旧训练指标仅为历史记录。
+> 2026-12-02 历史已训练本体：G1 固定橡胶手、供体惯量、踝 pitch/roll Kd=1；运行是 `logs/irmv_general_wbc/raw_v2_g1hands_mounted_ankle_kd1_s0_20261202/`，其冻结输入与 Pico Release 保留。依据见 [安装面记录](reports/irmv/g1_hands_mountfix_20261202/README.zh-CN.md)。下方既有训练命令和结果属于历史版本，需在当前模型的 retargeting 审批通过后再准备新训练。
+
+> 当前训练入口：`scripts/train_irmv_v1_2.sh` 使用本次批准的 `data/r2r_output/lafan_v1_2_rubber_hands_20261208/`，40 条完整动作，按审核记录锁定模型和数据。该脚本要求本地训练数据及 `training_approval.json`，拒绝覆盖已有运行。旧 `TRAIN.raw_v2.zh-CN.md` 与 12 月 1 日脚本是历史入口。
 
 > 2026-12-01 用户复核批次：双肘标定已改为 0°。`tools/irmv/retarget_library.py` 现在生成 `data/r2r_output/lafan_raw_v2/`：直接导出 IK 结果，不做额外根部高度平移、足底贴地或动作筛除。完整动作保留供用户判断。下文的 12000 次训练和 98.6%/74.0% 结果属于旧 `irmv_lafan` 数据，不能视为该新批次的训练结果。新批次视频和索引见 `reports/retarget_review_20261201/`。
 

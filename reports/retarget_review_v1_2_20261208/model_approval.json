@@ -1,0 +1,17 @@
+{
+  "model_review": "APPROVED_BY_USER",
+  "user_statement": "这个urdf我审查是正确的，请你重跑一遍retargeting，导出视频后给我审查",
+  "approved_urdf": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/incoming/irmv_v1_2_20261208/rubber_hands_review/candidate_asset/urdf/irmv_humanoid_train.urdf",
+  "approved_urdf_sha256": "fafc8166ab6e242ece55e4e75d9cadeeff64592a15a2775dfdc32baf9a929981",
+  "asset_manifest_sha256": "407f8ad90caf1e8e95964534cbc040c95b7d3a48db27bf4bd3e06419ff7cced4",
+  "authorized_work": [
+    "rerun all 40 complete retargets",
+    "export source-aligned review videos and diagnostics"
+  ],
+  "training_authorized": false,
+  "retargeting_acceptance": "PENDING_USER_VIDEO_REVIEW",
+  "asset_dir": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/incoming/irmv_v1_2_20261208/rubber_hands_review/candidate_asset",
+  "motion_dir": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/data/r2r_output/lafan_v1_2_rubber_hands_20261208",
+  "presets_root": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/data/hhtools_robots_v1_2_20261208",
+  "previous_active_asset_sha256": "c9234320dc3dd6619cbff2dd43e4cf364299b744f4fb05669897a1a0995d6b1b"
+}

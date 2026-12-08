@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "iteration": 12000,
+  "num_envs": 4096,
+  "motion_count": 40,
+  "transitions": 123142144,
+  "training_wall_minutes": 27.282065618038178,
+  "finite_modules": [
+    "pi",
+    "wm",
+    "critic"
+  ],
+  "fresh_initialization": true,
+  "checkpoint_sha256": "fed380dd63775ccb7a72bd885172c1d97a9dc8ab6565a1eea1b5b3f1c0b14bc9",
+  "logged_metric_points": 240
+}

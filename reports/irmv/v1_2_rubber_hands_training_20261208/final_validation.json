@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "training_iterations": 12000,
+  "approved_full_motions": 40,
+  "evaluation_rollouts": 120,
+  "completed_rollouts": 114,
+  "failed_rollouts": 6,
+  "completion_rate": 0.95,
+  "mean_normalized_return": 0.7918012142181396,
+  "heldout_evaluation": false,
+  "visualization_rollouts_completed": 7,
+  "visualization_rollouts_total": 7,
+  "visualization_videos": 8,
+  "onnx_parity": {
+    "status": "PASS",
+    "cases": 20,
+    "max_absolute_action_error": 2.5033950805664062e-06,
+    "robot": "irmv",
+    "action_dimension": 25,
+    "sha256": "14102cc1185b765fe3df2c7a9a75c9dc5f7b3a6ca1917c402e471c57e5b4ca42"
+  },
+  "approved_urdf_sha256": "fafc8166ab6e242ece55e4e75d9cadeeff64592a15a2775dfdc32baf9a929981",
+  "artifacts": {
+    "last.pt": {
+      "bytes": 127014017,
+      "sha256": "fed380dd63775ccb7a72bd885172c1d97a9dc8ab6565a1eea1b5b3f1c0b14bc9"
+    },
+    "ckpt_012000.pt": {
+      "bytes": 78957149,
+      "sha256": "fff87f61ecf1a3b69d9aea0680f690d2eb44cffbd6d3b9ea0df959dc49512b94"
+    },
+    "deploy/irmv_wbc.onnx": {
+      "bytes": 34878590,
+      "sha256": "14102cc1185b765fe3df2c7a9a75c9dc5f7b3a6ca1917c402e471c57e5b4ca42"
+    },
+    "deploy/irmv_wbc.yaml": {
+      "bytes": 4269,
+      "sha256": "0387f749bf236d1bc44ea65c5e38ba3a64e4c7143eb42db3264c99acc659068d"
+    },
+    "deploy/irmv_wbc.parity.json": {
+      "bytes": 217,
+      "sha256": "fafd9458e5e1f492a4f17e5eb48c6fed77dd707215e90be7bec39c983652e900"
+    },
+    "eval_train.json": {
+      "bytes": 2848,
+      "sha256": "83633b6f3cb88bd259a4f73d982cd6fe2d501fa522c9b95370ab896fad09e5ac"
+    },
+    "training_validation.json": {
+      "bytes": 376,
+      "sha256": "c83703cea9b79706f5520724daf175654b2b8553a6d2817e40835a6d6240fe7b"
+    },
+    "training_curves.png": {
+      "bytes": 154485,
+      "sha256": "0a64c472fe2d16acba88001d2dc174445700e6365e9c8c47d66ac72fec0471a5"
+    },
+    "visualizations/final_policy_montage.mp4": {
+      "bytes": 14021863,
+      "sha256": "1180c43fe41313790899ebde852a3b55b8f362621ccfb76e891579d2b92a005c"
+    },
+    "visualizations/index.html": {
+      "bytes": 2816,
+      "sha256": "ca767e1525d59244ee0a1d1617dd692066e3f06907594a3208e91372c2fbcdb8"
+    },
+    "visualizations/visualization_validation.json": {
+      "bytes": 2360,
+      "sha256": "0f4ed911d1f7374918c428413e3d6dc8617f330cdffb5bea0cda5727ec354ae6"
+    },
+    "baseline_comparison.json": {
+      "bytes": 682,
+      "sha256": "4c2f874c2ed5755719c2775f7177a6c211c6037e01d59e1f851669f8854c999a"
+    },
+    "per_motion_results.csv": {
+      "bytes": 1655,
+      "sha256": "34a06a67e93de461e2337eff3ad6d0dcfdc2f4f64f89bef44a930928830305fc"
+    },
+    "visualizations/final_policy_contact_sheet.png": {
+      "bytes": 1192546,
+      "sha256": "e7fa0d681e73bd1b5852a89cb5c79d316d3ec5190ba4785e308f85b783b3c003"
+    }
+  },
+  "final_inspection": {
+    "visual_frames": 7,
+    "local_page_links": "PASS",
+    "all_logged_nonfinite_and_skip_counters_zero": true,
+    "frozen_source_snapshot_unchanged": true
+  }
+}

@@ -32,3 +32,8 @@ reports/**/*.jsonl
 .env.*
 *.pem
 *.key
+
+# Local superseded review packages and absolute motion-directory links
+reports/retarget_review_20261208/
+reports/irmv/revision_20261208/
+reports/retarget_review_v1_2_20261208/motions

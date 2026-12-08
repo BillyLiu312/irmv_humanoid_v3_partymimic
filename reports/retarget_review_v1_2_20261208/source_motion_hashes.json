@@ -1,0 +1,162 @@
+[
+  {
+    "name": "dance1_subject1.csv",
+    "sha256": "b2e60b75274642097691a4a302023bf25bafea81970742f0332fcb9c44fb897c"
+  },
+  {
+    "name": "dance1_subject2.csv",
+    "sha256": "32ec3b3246c05118e4600e9cf48a186c3a963a2d9b7fd700588d3b61c7f4b8ea"
+  },
+  {
+    "name": "dance1_subject3.csv",
+    "sha256": "6e4f15da544565b782074e754ad968fec12472be0ff26c40a54b03180fc3521c"
+  },
+  {
+    "name": "dance2_subject1.csv",
+    "sha256": "4737b067dc07ee113673dd1706bac052e12c24635c384cba13f2b5e2a1266380"
+  },
+  {
+    "name": "dance2_subject2.csv",
+    "sha256": "c1716c14c6f32e832a927b4d225ec045ec5f978a0364bb35146d8b4b6c45d0fd"
+  },
+  {
+    "name": "dance2_subject3.csv",
+    "sha256": "8f5d1e03f8bcc7b78bac879476e4a4d6369c3fbcede6bc1e8061b8f20655fe66"
+  },
+  {
+    "name": "dance2_subject4.csv",
+    "sha256": "c3059a37007b8e63dbb29b8cd03294d657f828a6c6c49597673c819537f71c2f"
+  },
+  {
+    "name": "dance2_subject5.csv",
+    "sha256": "e6be2ebbd781938a007527818bac430f3116780cc2aaee6d0cb91267ab016927"
+  },
+  {
+    "name": "fallAndGetUp1_subject1.csv",
+    "sha256": "55ef563d511f5a823f0b90b90a3b920508273a7248847798abfa037bc366644e"
+  },
+  {
+    "name": "fallAndGetUp1_subject4.csv",
+    "sha256": "b4534398199644569676f735c896a80b6cc177ad5376a6a75045697c686702fc"
+  },
+  {
+    "name": "fallAndGetUp1_subject5.csv",
+    "sha256": "52e58a230ca9aac932486073032e5426c27999cd37102a54dc770c9541738318"
+  },
+  {
+    "name": "fallAndGetUp2_subject2.csv",
+    "sha256": "accbb04da7a95e099e243086de82fe6eead478fa2be342a3badac24752ed75f7"
+  },
+  {
+    "name": "fallAndGetUp2_subject3.csv",
+    "sha256": "c65357056bedab493247be1b81c3d6105481c8212c9d6242d7b75c64da0c9705"
+  },
+  {
+    "name": "fallAndGetUp3_subject1.csv",
+    "sha256": "4c4b039cf9a2d69c2b5b8297170bf1b7cf5a5cacbc794faa0c73ffdf9cd0a629"
+  },
+  {
+    "name": "fight1_subject2.csv",
+    "sha256": "0dc5dfdc06bdec80ceae56bf2a66ad9756aa7786c32dfcdf93f1cbd9c1eff9b9"
+  },
+  {
+    "name": "fight1_subject3.csv",
+    "sha256": "dab0c28e51d27dff3ad0ed1875f8e46cc68956edf50abb81cbd779e0fc1bd2fa"
+  },
+  {
+    "name": "fight1_subject5.csv",
+    "sha256": "2cfcf4e53777798196a80d17acefd9e41a0dedda5a744771ea5625d660314b26"
+  },
+  {
+    "name": "fightAndSports1_subject1.csv",
+    "sha256": "cec938b243ea03eef4b5194eff45be6a073ae125d549f82d953ed962c9da85c5"
+  },
+  {
+    "name": "fightAndSports1_subject4.csv",
+    "sha256": "d8e14db444d21fc66f77368fbf5cd9ab49dafc7ee4fbfb3a836de70905bf2ffe"
+  },
+  {
+    "name": "jumps1_subject1.csv",
+    "sha256": "4f430f1af9f484460074d9fca43515eb0823b16eb62e1243dd9711627ff2e166"
+  },
+  {
+    "name": "jumps1_subject2.csv",
+    "sha256": "1990baa24cb9a7522e268996464a0b1e92005b5314014b5bbea2334d9704730c"
+  },
+  {
+    "name": "jumps1_subject5.csv",
+    "sha256": "6a91c801c2fbc23cbb88c435423941c6febd02adfe82f32da1ab185454b9c7d1"
+  },
+  {
+    "name": "run1_subject2.csv",
+    "sha256": "4107605ad66a65bc56e98a056461cf2d49d48171a4e357a6e9305ff352223bcb"
+  },
+  {
+    "name": "run1_subject5.csv",
+    "sha256": "e07b068e0a65ee2093ecd39678b76795038573cc6f4f3e518ae7577aacdb79c3"
+  },
+  {
+    "name": "run2_subject1.csv",
+    "sha256": "dd37ec2d98f186433652ef631438b7a73ebef63d77c9dd3869e39a96293ece4f"
+  },
+  {
+    "name": "run2_subject4.csv",
+    "sha256": "8b95f3d1a90dac2982e31689f8e3e4e0a0a34806faaa58390c75974d8cc07fb7"
+  },
+  {
+    "name": "sprint1_subject2.csv",
+    "sha256": "73f73a90df8207ea6b1d96797eeb825f89b1a5f610038629dfafe6826427364b"
+  },
+  {
+    "name": "sprint1_subject4.csv",
+    "sha256": "31b521cf8271e4974079dd78ce094587097740edf97eb22922bf5f98c051ad7b"
+  },
+  {
+    "name": "walk1_subject1.csv",
+    "sha256": "83e6a18f14bf9a64674c36758e2f9a074739ca616ec780ded62f39c19f3d71e4"
+  },
+  {
+    "name": "walk1_subject2.csv",
+    "sha256": "20b00ffe7d23d2893ae0fda6c03644892542fc7e5677730290fcbbae37c3cbb5"
+  },
+  {
+    "name": "walk1_subject5.csv",
+    "sha256": "cdcdeb48a8e4cf84e4828acab320fda10c88c920690839ebbad54d2b487b074e"
+  },
+  {
+    "name": "walk2_subject1.csv",
+    "sha256": "c9dd8678ba67379c8f99d0f6330ad43d10290e6014e828f0562b77d53ccde131"
+  },
+  {
+    "name": "walk2_subject3.csv",
+    "sha256": "119a5c4d2e309344fb68448ee9a3aaba8776395ae18590d75d938bdb98984f17"
+  },
+  {
+    "name": "walk2_subject4.csv",
+    "sha256": "74c8df4ee256c3b70a336eba665001c2eec1cfce1f95edfc0acb655e3c7857d7"
+  },
+  {
+    "name": "walk3_subject1.csv",
+    "sha256": "cfa967701ab2310af41a9bcf24ccb8349f22ac38689215919fe44d4a90b38a46"
+  },
+  {
+    "name": "walk3_subject2.csv",
+    "sha256": "fef0112dd18c8322404c315aa6f061a78b9466958d889b4a5112f14325f89386"
+  },
+  {
+    "name": "walk3_subject3.csv",
+    "sha256": "ce658fe593047fe9a5ac6a8a8d83cc124a268b6a385d5780ae6bb29dc817f41c"
+  },
+  {
+    "name": "walk3_subject4.csv",
+    "sha256": "85605c6ff3859d6cd8fe4dbdb1d1743e805a36de8ab01017c52ee04e2ce57ecb"
+  },
+  {
+    "name": "walk3_subject5.csv",
+    "sha256": "768fde31b4944ce45766d7450047fd4b3b4fd638acb1dcc2acbc74f7453b1927"
+  },
+  {
+    "name": "walk4_subject1.csv",
+    "sha256": "b4b011e9124eded5f26c41fa9c39b9056d67301b5b08a53a57bafe12cd62f971"
+  }
+]

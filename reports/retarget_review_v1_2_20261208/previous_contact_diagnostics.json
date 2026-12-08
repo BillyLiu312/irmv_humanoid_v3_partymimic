@@ -1,0 +1,287 @@
+{
+  "status": "COMPLETE",
+  "scope": "Previous frozen G1-mounted reference, 10 Hz kinematic collision audit; no policy replay",
+  "motion_count": 40,
+  "per_motion": [
+    {
+      "motion": "dance1_subject1",
+      "samples": 1315,
+      "maximum_self_penetration_m": 0.06535701498954674,
+      "self_penetration_over_3cm_fraction": 0.01977186311787072,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "dance1_subject2",
+      "samples": 1315,
+      "maximum_self_penetration_m": 0.07173916860887972,
+      "self_penetration_over_3cm_fraction": 0.04106463878326996,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "dance1_subject3",
+      "samples": 1315,
+      "maximum_self_penetration_m": 0.07191191509250477,
+      "self_penetration_over_3cm_fraction": 0.025095057034220533,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "dance2_subject1",
+      "samples": 2257,
+      "maximum_self_penetration_m": 0.07920468312334462,
+      "self_penetration_over_3cm_fraction": 0.0358883473637572,
+      "sole_below_minus_3cm_fraction": 0.0008861320336730173
+    },
+    {
+      "motion": "dance2_subject2",
+      "samples": 2257,
+      "maximum_self_penetration_m": 0.11274618144801517,
+      "self_penetration_over_3cm_fraction": 0.01860877270713336,
+      "sole_below_minus_3cm_fraction": 0.002215330084182543
+    },
+    {
+      "motion": "dance2_subject3",
+      "samples": 2257,
+      "maximum_self_penetration_m": 0.10469181111398622,
+      "self_penetration_over_3cm_fraction": 0.0358883473637572,
+      "sole_below_minus_3cm_fraction": 0.0008861320336730173
+    },
+    {
+      "motion": "dance2_subject4",
+      "samples": 2257,
+      "maximum_self_penetration_m": 0.08045870068650492,
+      "self_penetration_over_3cm_fraction": 0.046964997784669914,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "dance2_subject5",
+      "samples": 2257,
+      "maximum_self_penetration_m": 0.04464698880375508,
+      "self_penetration_over_3cm_fraction": 0.001329198050509526,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "fallAndGetUp1_subject1",
+      "samples": 1683,
+      "maximum_self_penetration_m": 0.08483514629914583,
+      "self_penetration_over_3cm_fraction": 0.023172905525846704,
+      "sole_below_minus_3cm_fraction": 0.0005941770647653001
+    },
+    {
+      "motion": "fallAndGetUp1_subject4",
+      "samples": 1683,
+      "maximum_self_penetration_m": 0.13581745330593362,
+      "self_penetration_over_3cm_fraction": 0.16161616161616163,
+      "sole_below_minus_3cm_fraction": 0.0035650623885918
+    },
+    {
+      "motion": "fallAndGetUp1_subject5",
+      "samples": 1683,
+      "maximum_self_penetration_m": 0.07273939830007399,
+      "self_penetration_over_3cm_fraction": 0.0285204991087344,
+      "sole_below_minus_3cm_fraction": 0.0005941770647653001
+    },
+    {
+      "motion": "fallAndGetUp2_subject2",
+      "samples": 1640,
+      "maximum_self_penetration_m": 0.0802311278002474,
+      "self_penetration_over_3cm_fraction": 0.08109756097560976,
+      "sole_below_minus_3cm_fraction": 0.0006097560975609756
+    },
+    {
+      "motion": "fallAndGetUp2_subject3",
+      "samples": 1640,
+      "maximum_self_penetration_m": 0.08605317377976279,
+      "self_penetration_over_3cm_fraction": 0.10853658536585366,
+      "sole_below_minus_3cm_fraction": 0.00853658536585366
+    },
+    {
+      "motion": "fallAndGetUp3_subject1",
+      "samples": 1022,
+      "maximum_self_penetration_m": 0.05171141195855908,
+      "self_penetration_over_3cm_fraction": 0.003913894324853229,
+      "sole_below_minus_3cm_fraction": 0.0029354207436399216
+    },
+    {
+      "motion": "fight1_subject2",
+      "samples": 2449,
+      "maximum_self_penetration_m": 0.08383439595105634,
+      "self_penetration_over_3cm_fraction": 0.05716619028174765,
+      "sole_below_minus_3cm_fraction": 0.0004083299305839118
+    },
+    {
+      "motion": "fight1_subject3",
+      "samples": 2449,
+      "maximum_self_penetration_m": 0.07769299607595664,
+      "self_penetration_over_3cm_fraction": 0.06655777868517762,
+      "sole_below_minus_3cm_fraction": 0.004083299305839118
+    },
+    {
+      "motion": "fight1_subject5",
+      "samples": 2449,
+      "maximum_self_penetration_m": 0.06883043595772653,
+      "self_penetration_over_3cm_fraction": 0.037566353613719884,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "fightAndSports1_subject1",
+      "samples": 2452,
+      "maximum_self_penetration_m": 0.09038594836175645,
+      "self_penetration_over_3cm_fraction": 0.02732463295269168,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "fightAndSports1_subject4",
+      "samples": 2452,
+      "maximum_self_penetration_m": 0.08703697288022706,
+      "self_penetration_over_3cm_fraction": 0.0534257748776509,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "jumps1_subject1",
+      "samples": 2445,
+      "maximum_self_penetration_m": 0.04093425724010096,
+      "self_penetration_over_3cm_fraction": 0.0008179959100204499,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "jumps1_subject2",
+      "samples": 2445,
+      "maximum_self_penetration_m": 0.08162122805541701,
+      "self_penetration_over_3cm_fraction": 0.013087934560327199,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "jumps1_subject5",
+      "samples": 2445,
+      "maximum_self_penetration_m": 0.04779592513345834,
+      "self_penetration_over_3cm_fraction": 0.002044989775051125,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "run1_subject2",
+      "samples": 2379,
+      "maximum_self_penetration_m": 0.05257111416970884,
+      "self_penetration_over_3cm_fraction": 0.003362757461118117,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "run1_subject5",
+      "samples": 2379,
+      "maximum_self_penetration_m": 0.03617324222140522,
+      "self_penetration_over_3cm_fraction": 0.0008406893652795292,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "run2_subject1",
+      "samples": 2449,
+      "maximum_self_penetration_m": 0.07901625830106446,
+      "self_penetration_over_3cm_fraction": 0.006941608819926501,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "run2_subject4",
+      "samples": 2449,
+      "maximum_self_penetration_m": 0.11246085281138048,
+      "self_penetration_over_3cm_fraction": 0.1106574111882401,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "sprint1_subject2",
+      "samples": 2732,
+      "maximum_self_penetration_m": 0.056358421402828096,
+      "self_penetration_over_3cm_fraction": 0.048316251830161056,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "sprint1_subject4",
+      "samples": 2732,
+      "maximum_self_penetration_m": 0.08595044497460064,
+      "self_penetration_over_3cm_fraction": 0.2866032210834553,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "walk1_subject1",
+      "samples": 2614,
+      "maximum_self_penetration_m": 0.055074162863893515,
+      "self_penetration_over_3cm_fraction": 0.0019127773527161439,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "walk1_subject2",
+      "samples": 2614,
+      "maximum_self_penetration_m": 0.046882414054545705,
+      "self_penetration_over_3cm_fraction": 0.0019127773527161439,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "walk1_subject5",
+      "samples": 2614,
+      "maximum_self_penetration_m": 0.03160285743566182,
+      "self_penetration_over_3cm_fraction": 0.0007651109410864575,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "walk2_subject1",
+      "samples": 2382,
+      "maximum_self_penetration_m": 0.08044566155573149,
+      "self_penetration_over_3cm_fraction": 0.049958018471872374,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "walk2_subject3",
+      "samples": 2382,
+      "maximum_self_penetration_m": 0.07389189361387515,
+      "self_penetration_over_3cm_fraction": 0.02938706968933669,
+      "sole_below_minus_3cm_fraction": 0.0033585222502099076
+    },
+    {
+      "motion": "walk2_subject4",
+      "samples": 2382,
+      "maximum_self_penetration_m": 0.07141904200736844,
+      "self_penetration_over_3cm_fraction": 0.037783375314861464,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "walk3_subject1",
+      "samples": 2467,
+      "maximum_self_penetration_m": 0.0656384082945867,
+      "self_penetration_over_3cm_fraction": 0.015403323875152006,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "walk3_subject2",
+      "samples": 2467,
+      "maximum_self_penetration_m": 0.0371140720975931,
+      "self_penetration_over_3cm_fraction": 0.004864207539521687,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "walk3_subject3",
+      "samples": 2467,
+      "maximum_self_penetration_m": 0.08908335498270548,
+      "self_penetration_over_3cm_fraction": 0.09728415079043372,
+      "sole_below_minus_3cm_fraction": 0.0
+    },
+    {
+      "motion": "walk3_subject4",
+      "samples": 2467,
+      "maximum_self_penetration_m": 0.1309474338451385,
+      "self_penetration_over_3cm_fraction": 0.07701661937576003,
+      "sole_below_minus_3cm_fraction": 0.008512363194162952
+    },
+    {
+      "motion": "walk3_subject5",
+      "samples": 2467,
+      "maximum_self_penetration_m": 0.04861602007594801,
+      "self_penetration_over_3cm_fraction": 0.015403323875152006,
+      "sole_below_minus_3cm_fraction": 0.0008107012565869477
+    },
+    {
+      "motion": "walk4_subject1",
+      "samples": 1640,
+      "maximum_self_penetration_m": 0.06540502257135522,
+      "self_penetration_over_3cm_fraction": 0.08841463414634146,
+      "sole_below_minus_3cm_fraction": 0.0
+    }
+  ]
+}

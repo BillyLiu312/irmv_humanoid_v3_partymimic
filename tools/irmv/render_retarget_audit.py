@@ -19,14 +19,15 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "reports/retarget_audit_20261201"
 
 
-def model(kind):
+def model(kind, asset_dir=None):
     if kind == "g1":
         spec = mujoco.MjSpec.from_file(str(ROOT / "data/hhtools_robots/g1/g1_custom_collision_29dof.urdf"))
         spec.compiler.discardvisual = False
         spec.compiler.fusestatic = False
         spec.body("pelvis").add_freejoint(name="source_root")
     else:
-        spec = mujoco.MjSpec.from_file(str(ROOT / "assets/irmv_humanoid/mjcf/irmv_humanoid_train.xml"))
+        asset = Path(asset_dir) if asset_dir is not None else ROOT / "assets/irmv_humanoid"
+        spec = mujoco.MjSpec.from_file(str(asset / "mjcf/irmv_humanoid_train.xml"))
     spec.worldbody.add_geom(name="audit_floor", type=mujoco.mjtGeom.mjGEOM_PLANE,
                             size=[0, 0, .1], rgba=[.88, .89, .90, 1], contype=0, conaffinity=0)
     spec.worldbody.add_light(pos=[1, -1, 3], dir=[-1, 1, -3], diffuse=[.8, .8, .8])

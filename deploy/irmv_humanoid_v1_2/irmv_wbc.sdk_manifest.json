@@ -1,0 +1,1333 @@
+{
+  "schema_version": 1,
+  "run_id": "v1_2_rubber_hands_s0_20261208",
+  "robot": "irmv",
+  "checkpoint": "last.pt",
+  "checkpoint_iteration": 12000,
+  "checkpoint_policy_key": "pi",
+  "policy_ema_coefficient_during_training": 0.995,
+  "model": {
+    "path": "irmv_wbc.onnx",
+    "sha256": "14102cc1185b765fe3df2c7a9a75c9dc5f7b3a6ca1917c402e471c57e5b4ca42",
+    "opset": 17
+  },
+  "source_files": {
+    "last.pt": "fed380dd63775ccb7a72bd885172c1d97a9dc8ab6565a1eea1b5b3f1c0b14bc9",
+    "args.json": "38b0cad969d08099f54d65b3dd8956a592c3fe4698f488b277831332a6e274b8",
+    "deploy/irmv_wbc.yaml": "0387f749bf236d1bc44ea65c5e38ba3a64e4c7143eb42db3264c99acc659068d",
+    "inputs/resolved_parameters.json": "99735afb30d1568d5c21c0cfc658ed9d2a6c5184b610b59770cb8520174c6b70",
+    "inputs/asset_snapshot/urdf/irmv_humanoid_train.urdf": "fafc8166ab6e242ece55e4e75d9cadeeff64592a15a2775dfdc32baf9a929981",
+    "inputs/asset_snapshot/mjcf/irmv_humanoid_train.xml": "778da34a1881fe35a28d9697668e4d16c8d8956c8562a1081840c38647e190f1",
+    "inputs/asset_snapshot/config/hand_replacement.json": "2af065eb8bd405e992dd4090b56f3d1c44187de6858134ac2f9bdfd8ed53c0ce"
+  },
+  "runtime": {
+    "policy_rate_hz": 50,
+    "policy_dt_s": 0.02,
+    "history_steps": 10,
+    "history_order": "oldest_to_newest",
+    "oldest_history_age_s": 0.18,
+    "goal_frames": 10,
+    "reference_window_frames": 12,
+    "reference_window_offsets_from_current_f": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "reference_goal_offsets_from_current_f": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "reference_lookahead_required_s": 0.22,
+    "training_physics_dt_s": 0.005,
+    "training_physics_decimation": 4,
+    "training_command_lag_substeps": [
+      1,
+      4
+    ],
+    "training_command_lag_s": [
+      0.005,
+      0.02
+    ],
+    "sdk_low_level_control_rate_hz": null,
+    "batch_axis": false,
+    "flatten_order": "C_order_time_major",
+    "policy_recurrent_hidden_state": false,
+    "normalization": "Embedded RunningNorm from checkpoint; feed raw physical quantities"
+  },
+  "inputs": [
+    {
+      "name": "proprio",
+      "dtype": "float32",
+      "shape": [
+        810
+      ]
+    },
+    {
+      "name": "root_quat_hist",
+      "dtype": "float32",
+      "shape": [
+        80
+      ]
+    },
+    {
+      "name": "ref_joint_pos",
+      "dtype": "float32",
+      "shape": [
+        300
+      ]
+    },
+    {
+      "name": "ref_root",
+      "dtype": "float32",
+      "shape": [
+        84
+      ]
+    }
+  ],
+  "input_layout": {
+    "proprio": {
+      "reshape": [
+        10,
+        81
+      ],
+      "frame_timestamps": "t-9*dt, ..., t",
+      "fields": [
+        {
+          "slice": [
+            0,
+            25
+          ],
+          "name": "joint_pos_minus_default",
+          "units": "rad",
+          "formula": "q_policy-q0"
+        },
+        {
+          "slice": [
+            25,
+            50
+          ],
+          "name": "joint_velocity",
+          "units": "rad/s"
+        },
+        {
+          "slice": [
+            50,
+            53
+          ],
+          "name": "root_angular_velocity",
+          "units": "rad/s",
+          "frame": "base_link"
+        },
+        {
+          "slice": [
+            53,
+            56
+          ],
+          "name": "projected_gravity",
+          "units": "unitless",
+          "formula": "R_world_from_base.T @ [0,0,-1]",
+          "upright_value": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "slice": [
+            56,
+            81
+          ],
+          "name": "previous_full_action",
+          "units": "action_units",
+          "formula": "a_at_previous_policy_step; use full ONNX action, including reference skip"
+        }
+      ]
+    },
+    "root_quat_hist": {
+      "reshape": [
+        10,
+        8
+      ],
+      "timestamps": "same as proprio",
+      "fields": [
+        {
+          "slice": [
+            0,
+            4
+          ],
+          "name": "robot_base_quat_in_motion_frame",
+          "order": "wxyz"
+        },
+        {
+          "slice": [
+            4,
+            8
+          ],
+          "name": "reference_base_quat_at_that_historical_step",
+          "order": "wxyz"
+        }
+      ]
+    },
+    "ref_joint_pos": {
+      "reshape": [
+        12,
+        25
+      ],
+      "frame_indices": "f..f+11",
+      "units": "rad",
+      "values": "absolute policy joint angles, without subtracting q0"
+    },
+    "ref_root": {
+      "reshape": [
+        12,
+        7
+      ],
+      "frame_indices": "f..f+11",
+      "fields": [
+        {
+          "slice": [
+            0,
+            3
+          ],
+          "name": "reference_base_position",
+          "units": "m"
+        },
+        {
+          "slice": [
+            3,
+            7
+          ],
+          "name": "reference_base_orientation",
+          "order": "wxyz"
+        }
+      ],
+      "frame": "motion_world"
+    }
+  },
+  "internal_actor_interface": {
+    "obs_history_shape": [
+      1,
+      10,
+      87
+    ],
+    "goal_shape": [
+      1,
+      650
+    ],
+    "obs": "proprio plus rot6d(R_robot.T @ R_reference) at each historical timestamp",
+    "goal_per_frame": [
+      "heading-frame root displacement (3)",
+      "heading-frame root orientation 6D (6)",
+      "future root linear velocity in its own base frame (3)",
+      "future root angular velocity in its own base frame (3)",
+      "reference joint pos (25)",
+      "0.1 * reference joint velocity (25)"
+    ],
+    "rot6d_order": [
+      "R00",
+      "R01",
+      "R10",
+      "R11",
+      "R20",
+      "R21"
+    ],
+    "reference_derivative": "Central differences at dt=0.02 from 12 raw frames; computed in graph"
+  },
+  "output": {
+    "name": "action",
+    "dtype": "float32",
+    "shape": [
+      25
+    ],
+    "units": "action_units",
+    "joint_target_formula": "q_target=q0+action_scale*action",
+    "pi_ref_skip": true,
+    "full_action_formula": "action=(q_ref[f+1]-q0)/action_scale+decoder_correction",
+    "equivalent_target_formula": "q_target=q_ref[f+1]+action_scale*decoder_correction",
+    "postprocess_reference_addition": false,
+    "graph_action_tanh_or_clamp": false,
+    "previous_action_feedback": "full unscaled ONNX action; no subtraction of reference branch",
+    "nominal_low_level": {
+      "mode": "joint_position_PD",
+      "joint_velocity_target_rad_s": 0,
+      "feedforward_torque_Nm": 0,
+      "training_torque_formula": "clip(Kp*(q_target-q)-Kd*qdot, -effort_limit, effort_limit)"
+    }
+  },
+  "coordinates": {
+    "root_body": "base_link",
+    "quaternion_order": "wxyz",
+    "rotation_matrix_definition": "R_world_from_base maps base vectors into world",
+    "world_up": "+z",
+    "world_gravity_direction": [
+      0,
+      0,
+      -1
+    ],
+    "sdk_root_position_required": false,
+    "sdk_root_linear_velocity_required": false,
+    "reference_root_trajectory_required": true,
+    "motion_alignment": "At reset, freeze A=Rz(yaw(R_ref_start)-yaw(R_robot_start)); robot_R_motion=A@robot_R_sdk",
+    "alignment_lifetime": "constant until reset; do not remove heading error at every step",
+    "imu_mount_note": "Transform IMU attitude and angular velocity to base_link; a torso IMU also needs moving-waist compensation",
+    "sdk_imu_mount_transform": null
+  },
+  "reset": {
+    "previous_action": "zeros(25)",
+    "proprio_history": "repeat current measured frame 10 times with zero previous action",
+    "root_quat_history": "repeat current aligned robot/reference quaternion pair 10 times",
+    "after_each_tick": "cache full action; advance reference by 1; append synchronized measured/reference history once"
+  },
+  "reference_conventions": {
+    "rate_hz": 50,
+    "yaml_motion_future_steps": [
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "yaml_offset_note": "sim2real motion step 0 is next target f+1; YAML step -1 is current f; -1..10 means f..f+11",
+    "resample": "joint/root position linear interpolation; quaternion SLERP",
+    "clip_end": "existing exporter repeats last reference frame for window indices beyond clip end",
+    "clip_end_parity_limit": "MotionLib uses one-sided endpoint derivatives; graph uses central differences on repeated samples; full endpoint equality is not established",
+    "motion_source_dir": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/data/r2r_output/lafan_v1_2_rubber_hands_20261208"
+  },
+  "joints": [
+    {
+      "index": 0,
+      "name": "torso_yaw",
+      "default_pos_rad": 0.0,
+      "action_scale_rad": 0.17857142857142858,
+      "kp_Nm_per_rad": 70.0,
+      "kd_Nm_s_per_rad": 2.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -0.3490658503988659,
+        0.3490658503988659
+      ],
+      "urdf_parent_link": "base_link",
+      "urdf_child_link": "torso_link",
+      "urdf_axis_in_joint_frame": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.0,
+        0.0,
+        0.0834999999999999
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 1,
+      "name": "left_shoulder_pitch",
+      "default_pos_rad": 0.0,
+      "action_scale_rad": 0.5,
+      "kp_Nm_per_rad": 25.0,
+      "kd_Nm_s_per_rad": 1.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -2.892010571,
+        2.892010571
+      ],
+      "urdf_parent_link": "torso_link",
+      "urdf_child_link": "left_shoulder_pitch_link",
+      "urdf_axis_in_joint_frame": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.0,
+        0.109000000000003,
+        0.304199999999989
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 2,
+      "name": "left_shoulder_roll",
+      "default_pos_rad": 0.0,
+      "action_scale_rad": 0.5,
+      "kp_Nm_per_rad": 25.0,
+      "kd_Nm_s_per_rad": 1.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -0.488692191,
+        2.617993878
+      ],
+      "urdf_parent_link": "left_shoulder_pitch_link",
+      "urdf_child_link": "left_shoulder_roll_link",
+      "urdf_axis_in_joint_frame": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.0,
+        0.0539999999999997,
+        0.0
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 3,
+      "name": "left_shoulder_yaw",
+      "default_pos_rad": 0.0,
+      "action_scale_rad": 0.5,
+      "kp_Nm_per_rad": 25.0,
+      "kd_Nm_s_per_rad": 1.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -2.892010571,
+        2.892010571
+      ],
+      "urdf_parent_link": "left_shoulder_roll_link",
+      "urdf_child_link": "left_shoulder_yaw_link",
+      "urdf_axis_in_joint_frame": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.0,
+        0.0,
+        -0.150999999999991
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 4,
+      "name": "left_elbow",
+      "default_pos_rad": 0.0,
+      "action_scale_rad": 0.5,
+      "kp_Nm_per_rad": 25.0,
+      "kd_Nm_s_per_rad": 1.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -0.436332313,
+        2.530727415
+      ],
+      "urdf_parent_link": "left_shoulder_yaw_link",
+      "urdf_child_link": "left_elbow_link",
+      "urdf_axis_in_joint_frame": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.0,
+        0.0,
+        -0.054
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 5,
+      "name": "left_forearm_yaw",
+      "default_pos_rad": 0.0,
+      "action_scale_rad": 0.5,
+      "kp_Nm_per_rad": 25.0,
+      "kd_Nm_s_per_rad": 1.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -2.368411794956305,
+        2.368411794956305
+      ],
+      "urdf_parent_link": "left_elbow_link",
+      "urdf_child_link": "left_forearm_yaw_link",
+      "urdf_axis_in_joint_frame": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.131000000000009,
+        0.0,
+        0.0
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 6,
+      "name": "left_forearm_pitch",
+      "default_pos_rad": 0.0,
+      "action_scale_rad": 0.5,
+      "kp_Nm_per_rad": 25.0,
+      "kd_Nm_s_per_rad": 1.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -1.1466813185602747,
+        1.1466813185602747
+      ],
+      "urdf_parent_link": "left_forearm_yaw_link",
+      "urdf_child_link": "left_wrist_end_link",
+      "urdf_axis_in_joint_frame": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.0539999999999962,
+        -0.0179999999999933,
+        0.0
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 7,
+      "name": "right_shoulder_pitch",
+      "default_pos_rad": 0.0,
+      "action_scale_rad": 0.5,
+      "kp_Nm_per_rad": 25.0,
+      "kd_Nm_s_per_rad": 1.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -2.892010571,
+        2.892010571
+      ],
+      "urdf_parent_link": "torso_link",
+      "urdf_child_link": "right_shoulder_pitch_link",
+      "urdf_axis_in_joint_frame": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.0,
+        -0.109000000000005,
+        0.304199999999987
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 8,
+      "name": "right_shoulder_roll",
+      "default_pos_rad": 0.0,
+      "action_scale_rad": 0.5,
+      "kp_Nm_per_rad": 25.0,
+      "kd_Nm_s_per_rad": 1.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -2.617993878,
+        0.488692191
+      ],
+      "urdf_parent_link": "right_shoulder_pitch_link",
+      "urdf_child_link": "right_shoulder_roll_link",
+      "urdf_axis_in_joint_frame": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.0,
+        -0.0540000000000002,
+        0.0
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 9,
+      "name": "right_shoulder_yaw",
+      "default_pos_rad": 0.0,
+      "action_scale_rad": 0.5,
+      "kp_Nm_per_rad": 25.0,
+      "kd_Nm_s_per_rad": 1.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -2.892010571,
+        2.892010571
+      ],
+      "urdf_parent_link": "right_shoulder_roll_link",
+      "urdf_child_link": "right_shoulder_yaw_link",
+      "urdf_axis_in_joint_frame": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.0,
+        0.0,
+        -0.151000000000009
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 10,
+      "name": "right_elbow",
+      "default_pos_rad": 0.0,
+      "action_scale_rad": 0.5,
+      "kp_Nm_per_rad": 25.0,
+      "kd_Nm_s_per_rad": 1.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -0.436332313,
+        2.530727415
+      ],
+      "urdf_parent_link": "right_shoulder_yaw_link",
+      "urdf_child_link": "right_elbow_link",
+      "urdf_axis_in_joint_frame": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.0,
+        0.0,
+        -0.0539999999999998
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 11,
+      "name": "right_forearm_yaw",
+      "default_pos_rad": 0.0,
+      "action_scale_rad": 0.5,
+      "kp_Nm_per_rad": 25.0,
+      "kd_Nm_s_per_rad": 1.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -2.368411794956305,
+        2.368411794956305
+      ],
+      "urdf_parent_link": "right_elbow_link",
+      "urdf_child_link": "right_forearm_yaw_link",
+      "urdf_axis_in_joint_frame": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.131000000000009,
+        0.0,
+        0.0
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 12,
+      "name": "right_forearm_pitch",
+      "default_pos_rad": 0.0,
+      "action_scale_rad": 0.5,
+      "kp_Nm_per_rad": 25.0,
+      "kd_Nm_s_per_rad": 1.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -1.1466813185602747,
+        1.1466813185602747
+      ],
+      "urdf_parent_link": "right_forearm_yaw_link",
+      "urdf_child_link": "right_wrist_end_link",
+      "urdf_axis_in_joint_frame": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.0539999999999967,
+        0.0180000000000089,
+        0.0
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 13,
+      "name": "left_hip_pitch",
+      "default_pos_rad": -0.3,
+      "action_scale_rad": 0.15625,
+      "kp_Nm_per_rad": 80.0,
+      "kd_Nm_s_per_rad": 3.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -3.14,
+        3.14
+      ],
+      "urdf_parent_link": "base_link",
+      "urdf_child_link": "left_hip_pitch_link",
+      "urdf_axis_in_joint_frame": [
+        0.0,
+        0.866025403784433,
+        -0.500000000000009
+      ],
+      "urdf_origin_xyz_m": [
+        0.0,
+        0.0850392304845508,
+        -0.0490974226119357
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 14,
+      "name": "left_hip_roll",
+      "default_pos_rad": 0.0,
+      "action_scale_rad": 0.15625,
+      "kp_Nm_per_rad": 80.0,
+      "kd_Nm_s_per_rad": 3.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -1.0,
+        3.14
+      ],
+      "urdf_parent_link": "left_hip_pitch_link",
+      "urdf_child_link": "left_hip_roll_link",
+      "urdf_axis_in_joint_frame": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.000200000000012513,
+        0.0201339745962154,
+        -0.0710025773880711
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 15,
+      "name": "left_hip_yaw",
+      "default_pos_rad": 0.0,
+      "action_scale_rad": 0.17857142857142858,
+      "kp_Nm_per_rad": 70.0,
+      "kd_Nm_s_per_rad": 2.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -1.15,
+        1.15
+      ],
+      "urdf_parent_link": "left_hip_roll_link",
+      "urdf_child_link": "left_hip_yaw_link",
+      "urdf_axis_in_joint_frame": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.0,
+        0.0,
+        -0.0796217782649111
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 16,
+      "name": "left_knee",
+      "default_pos_rad": 0.6,
+      "action_scale_rad": 0.17857142857142858,
+      "kp_Nm_per_rad": 70.0,
+      "kd_Nm_s_per_rad": 0.5,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -1.0,
+        3.14
+      ],
+      "urdf_parent_link": "left_hip_yaw_link",
+      "urdf_child_link": "left_knee_link",
+      "urdf_axis_in_joint_frame": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.0,
+        -0.000299999999989822,
+        -0.211200000000012
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 17,
+      "name": "left_ankle_pitch",
+      "default_pos_rad": -0.3,
+      "action_scale_rad": 0.3125,
+      "kp_Nm_per_rad": 40.0,
+      "kd_Nm_s_per_rad": 1.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -0.77,
+        0.77
+      ],
+      "urdf_parent_link": "left_knee_link",
+      "urdf_child_link": "left_ankle_pitch_link",
+      "urdf_axis_in_joint_frame": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.0,
+        0.0,
+        -0.32
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 18,
+      "name": "left_ankle_roll",
+      "default_pos_rad": 0.0,
+      "action_scale_rad": 0.3125,
+      "kp_Nm_per_rad": 40.0,
+      "kd_Nm_s_per_rad": 1.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -0.22,
+        0.22
+      ],
+      "urdf_parent_link": "left_ankle_pitch_link",
+      "urdf_child_link": "left_ankle_roll_link",
+      "urdf_axis_in_joint_frame": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.0,
+        0.0,
+        -0.0119999999999992
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 19,
+      "name": "right_hip_pitch",
+      "default_pos_rad": -0.3,
+      "action_scale_rad": 0.15625,
+      "kp_Nm_per_rad": 80.0,
+      "kd_Nm_s_per_rad": 3.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -3.14,
+        3.14
+      ],
+      "urdf_parent_link": "base_link",
+      "urdf_child_link": "right_hip_pitch_link",
+      "urdf_axis_in_joint_frame": [
+        0.0,
+        0.866025403784443,
+        0.499999999999992
+      ],
+      "urdf_origin_xyz_m": [
+        0.0,
+        -0.0850392304845517,
+        -0.0490974226119341
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 20,
+      "name": "right_hip_roll",
+      "default_pos_rad": 0.0,
+      "action_scale_rad": 0.15625,
+      "kp_Nm_per_rad": 80.0,
+      "kd_Nm_s_per_rad": 3.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -3.14,
+        1.0
+      ],
+      "urdf_parent_link": "right_hip_pitch_link",
+      "urdf_child_link": "right_hip_roll_link",
+      "urdf_axis_in_joint_frame": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.000200000000011549,
+        -0.0201339745962161,
+        -0.0710025773880711
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 21,
+      "name": "right_hip_yaw",
+      "default_pos_rad": 0.0,
+      "action_scale_rad": 0.17857142857142858,
+      "kp_Nm_per_rad": 70.0,
+      "kd_Nm_s_per_rad": 2.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -1.15,
+        1.15
+      ],
+      "urdf_parent_link": "right_hip_roll_link",
+      "urdf_child_link": "right_hip_yaw_link",
+      "urdf_axis_in_joint_frame": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.0,
+        0.0,
+        -0.0796217782649111
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 22,
+      "name": "right_knee",
+      "default_pos_rad": 0.6,
+      "action_scale_rad": 0.17857142857142858,
+      "kp_Nm_per_rad": 70.0,
+      "kd_Nm_s_per_rad": 0.5,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -1.0,
+        3.14
+      ],
+      "urdf_parent_link": "right_hip_yaw_link",
+      "urdf_child_link": "right_knee_link",
+      "urdf_axis_in_joint_frame": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.0,
+        0.000299999999984091,
+        -0.211200000000012
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 23,
+      "name": "right_ankle_pitch",
+      "default_pos_rad": -0.3,
+      "action_scale_rad": 0.3125,
+      "kp_Nm_per_rad": 40.0,
+      "kd_Nm_s_per_rad": 1.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -0.77,
+        0.77
+      ],
+      "urdf_parent_link": "right_knee_link",
+      "urdf_child_link": "right_ankle_pitch_link",
+      "urdf_axis_in_joint_frame": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.0,
+        0.0,
+        -0.320000000000002
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    },
+    {
+      "index": 24,
+      "name": "right_ankle_roll",
+      "default_pos_rad": 0.0,
+      "action_scale_rad": 0.3125,
+      "kp_Nm_per_rad": 40.0,
+      "kd_Nm_s_per_rad": 1.0,
+      "training_effort_limit_Nm": 50.0,
+      "configured_velocity_limit_rad_s": 30.0,
+      "training_joint_limits_rad": [
+        -0.22,
+        0.22
+      ],
+      "urdf_parent_link": "right_ankle_pitch_link",
+      "urdf_child_link": "right_ankle_roll_link",
+      "urdf_axis_in_joint_frame": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "urdf_origin_xyz_m": [
+        0.0,
+        0.0,
+        -0.0120000000000007
+      ],
+      "urdf_origin_rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sdk_mapping": {
+        "motor_id": null,
+        "policy_sign_from_sdk": null,
+        "sdk_zero_rad": null,
+        "sdk_units": null,
+        "gear_ratio_if_motor_side": null
+      }
+    }
+  ],
+  "fixed_joints": {
+    "neck_yaw": 0.0,
+    "neck_pitch": 0.0
+  },
+  "hands": {
+    "kind": "IRMV v1.2 connectors plus matching left/right G1 rubber palms only",
+    "g1_wrist_support_included": false,
+    "active_hand_or_finger_channels": 0,
+    "palm_rpy_rad": [
+      0,
+      0,
+      0
+    ],
+    "connector_mass_kg_each": 0.075654,
+    "rubber_palm_mass_kg_each": 0.17,
+    "terminal_mass_kg_each": 0.245654
+  },
+  "hardware_values_pending": [
+    "SDK motor IDs/order",
+    "joint direction signs and zero calibration",
+    "SDK joint-side or motor-side units and gear ratios",
+    "IMU mounting and root-state conversion",
+    "SDK gain/torque conventions and low-level command interface",
+    "measured latency and control rate"
+  ],
+  "validation": {
+    "status": "PASS",
+    "run_id": "v1_2_rubber_hands_s0_20261208",
+    "checkpoint_args_equal_args_json": true,
+    "checkpoint_iteration": 12000,
+    "onnx_checker": "PASS",
+    "onnx_shapes": {
+      "proprio": [
+        810
+      ],
+      "root_quat_hist": [
+        80
+      ],
+      "ref_joint_pos": [
+        300
+      ],
+      "ref_root": [
+        84
+      ]
+    },
+    "onnx_sha256": "14102cc1185b765fe3df2c7a9a75c9dc5f7b3a6ca1917c402e471c57e5b4ca42",
+    "checkpoint_sha256": "fed380dd63775ccb7a72bd885172c1d97a9dc8ab6565a1eea1b5b3f1c0b14bc9",
+    "onnxruntime_version": "1.32.0",
+    "provider": "CPUExecutionProvider",
+    "parity_cases": 20,
+    "max_absolute_action_error": 2.5033950805664062e-06,
+    "golden_sample_max_absolute_action_error": 1.4901161193847656e-06,
+    "joint_names_parameters_and_axes": "PASS",
+    "hardware_mapping_values_invented": false,
+    "scope": "Frozen checkpoint, ONNX numerical interface and robot source metadata; no hardware interface established"
+  },
+  "scope_limits": [
+    "Real robot SDK mapping and live Pico input have not been verified",
+    "Training-library nominal evaluation completed 114/120; all motions were used in training",
+    "Reference endpoint-window behavior retains existing exporter limitations"
+  ]
+}

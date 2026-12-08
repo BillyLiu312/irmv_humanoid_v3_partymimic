@@ -27,9 +27,11 @@ def main():
     ap.add_argument("--out", type=Path, default=ROOT / "reports/retarget_review_20261201")
     ap.add_argument("--examples", action="store_true")
     ap.add_argument("--wait-for-raw", action="store_true")
+    ap.add_argument("--asset-dir", type=Path, default=ROOT / "assets/irmv_humanoid")
+    ap.add_argument("--label", default="IRMV raw retarget")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    names = json.loads((ROOT / "assets/irmv_humanoid/config/resolved_parameters.json").read_text())["joint_names"]
+    names = json.loads((args.asset_dir / "config/resolved_parameters.json").read_text())["joint_names"]
     inputs = sorted(args.src.glob("*.csv"))
     if args.wait_for_raw:
         inputs = [args.src / p.name for p in sorted((ROOT / "data/r2r_input/lafan").glob("*.csv"))]
@@ -64,9 +66,11 @@ def main():
             sections.append(dict(source=p.stem, start_frame=start, frames=100,
                                  selection="Middle 2 seconds of the complete motion; no quality selection"))
         filename = "all_40_motions_2s_each.mp4"
-    models = [model("g1"), model("irmv")]
+    models = [model("g1"), model("irmv", args.asset_dir)]
     datas = [mujoco.MjData(m) for m in models]
     renderers = [mujoco.Renderer(m, height=480, width=640) for m in models]
+    scene_option = mujoco.MjvOption()
+    scene_option.geomgroup[3] = False
     feet = [feet_vertices(m) for m in models]
     cameras = []
     for _ in models:
@@ -78,7 +82,7 @@ def main():
     dest = args.out / filename
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                            "-s", "1280x570", "-r", "25", "-i", "-", "-c:v", "libx264", "-preset", "fast",
-                           "-crf", "20", "-pix_fmt", "yuv420p", str(dest)], stdin=subprocess.PIPE)
+                           "-crf", "20", "-threads", "2", "-pix_fmt", "yuv420p", str(dest)], stdin=subprocess.PIPE)
     video_frames = 0
     for index, section in enumerate(sections, 1):
         p = args.src / (section["source"] + ".csv")
@@ -99,9 +103,10 @@ def main():
                 d.qpos[:] = q
                 mujoco.mj_kinematics(m, d)
                 cameras[i].lookat[:] = [q[0], q[1], .65]
-                renderers[i].update_scene(d, camera=cameras[i])
+                renderers[i].update_scene(d, camera=cameras[i], scene_option=scene_option)
                 canvas.paste(Image.fromarray(renderers[i].render()), (i*640, 65))
-                draw.text((i*640+12, 70), "G1 source" if i == 0 else "IRMV raw retarget", fill="black", font=small)
+                draw.rectangle((i*640+7, 67, i*640+500, 92), fill="white")
+                draw.text((i*640+12, 70), "G1 source" if i == 0 else args.label, fill="black", font=small)
                 z = sole_z(d, feet[i])
                 draw.text((i*640+12, 546), f"Sole height L/R {z[0]*100:+.1f}/{z[1]*100:+.1f} cm | root z {q[2]:.3f}m", fill="black", font=small)
             ff.stdin.write(np.asarray(canvas).tobytes())
@@ -113,6 +118,9 @@ def main():
     for renderer in renderers:
         renderer.close()
     report = dict(video=filename, fps=25, duration_s=video_frames/25, clips=len(sections),
+                  target_label=args.label, asset_dir=str(args.asset_dir.resolve()),
+                  train_urdf_sha256=hashlib.sha256((args.asset_dir / "urdf/irmv_humanoid_train.urdf").read_bytes()).hexdigest(),
+                  train_mjcf_sha256=hashlib.sha256((args.asset_dir / "mjcf/irmv_humanoid_train.xml").read_bytes()).hexdigest(),
                   calibration="both elbows 0 rad, user accepted", selection="all complete clips; user decides acceptance",
                   root_postprocessing=False, physics=False, sections=sections)
     dest.with_suffix(".json").write_text(json.dumps(report, indent=2))

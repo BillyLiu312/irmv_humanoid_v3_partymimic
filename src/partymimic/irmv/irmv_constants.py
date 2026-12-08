@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import hashlib
+import os
 from pathlib import Path
 
 import mujoco
@@ -21,7 +22,7 @@ from partymimic.motion import load_npz
 from partymimic.robot import RobotSpec
 
 REPO = Path(__file__).resolve().parents[3]
-ASSET = REPO / "assets/irmv_humanoid"
+ASSET = Path(os.environ.get("IRMV_ASSET_DIR", str(REPO / "assets/irmv_humanoid"))).resolve()
 MJCF_PATH = ASSET / "mjcf/irmv_humanoid_train.xml"
 RESOLVED = ASSET / "config/resolved_parameters.json"
 if not MJCF_PATH.is_file() or not RESOLVED.is_file():

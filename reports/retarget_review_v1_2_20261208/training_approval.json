@@ -1,0 +1,30 @@
+{
+  "status": "APPROVED_FOR_FRESH_TRAINING_AND_SIMULATION_VISUALIZATION",
+  "training_authorized": true,
+  "user_statement": "审核通过，使用这些重定向数据集开始训练，训练结束后同样导出仿真可视化",
+  "approved_review_request_sha256": "bc83db575b4700561ddee1ab436f4b3f6b6ff5420d4695418560335a382fa459",
+  "approved_urdf_sha256": "fafc8166ab6e242ece55e4e75d9cadeeff64592a15a2775dfdc32baf9a929981",
+  "approved_motion_manifest_sha256": "96faaebdb19bdac04b38ea3533276a737295456854dfe53d1e1e6f96b6a249ee",
+  "review_dir": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/reports/retarget_review_v1_2_20261208",
+  "run_id": "v1_2_rubber_hands_s0_20261208",
+  "training_configuration": {
+    "seed": 0,
+    "num_envs": 4096,
+    "iterations": 12000,
+    "horizon": 32,
+    "utd": 0.4,
+    "wm_batch": 2048,
+    "pi_batch": 2048,
+    "buffer_steps": 1000,
+    "ckpt_every": 2000,
+    "smoke_envs": 64,
+    "smoke_iterations": 10
+  },
+  "post_training": [
+    "40 motions x 3 repeats physical evaluation",
+    "ONNX export and parity",
+    "seven fixed-window physics/reference videos and 86 second montage"
+  ],
+  "initialization": "fresh",
+  "old_runs_preserved": true
+}

@@ -1,0 +1,64 @@
+{
+  "video": "source_vs_irmv_examples.mp4",
+  "fps": 25,
+  "duration_s": 37.52,
+  "clips": 4,
+  "target_label": "IRMV v1.2 | G1 rubber palms",
+  "asset_dir": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/incoming/irmv_v1_2_20261208/rubber_hands_review/candidate_asset",
+  "train_urdf_sha256": "fafc8166ab6e242ece55e4e75d9cadeeff64592a15a2775dfdc32baf9a929981",
+  "train_mjcf_sha256": "778da34a1881fe35a28d9697668e4d16c8d8956c8562a1081840c38647e190f1",
+  "calibration": "both elbows 0 rad, user accepted",
+  "selection": "all complete clips; user decides acceptance",
+  "root_postprocessing": false,
+  "physics": false,
+  "sections": [
+    {
+      "source": "walk3_subject3",
+      "start_frame": 8660,
+      "frames": 1000,
+      "selection": "User-requested examples; same source intervals as prior audit",
+      "index": 1,
+      "video_start_s": 0.0,
+      "source_start_s": 173.2,
+      "source_end_s": 193.2,
+      "duration_s": 20.0,
+      "csv_sha256": "54429b075c10181f978a8056040bd8743278ecf04a2db7ec8e49cc52133be7fe"
+    },
+    {
+      "source": "walk2_subject3",
+      "start_frame": 9045,
+      "frames": 300,
+      "selection": "User-requested examples; same source intervals as prior audit",
+      "index": 2,
+      "video_start_s": 20.0,
+      "source_start_s": 180.9,
+      "source_end_s": 186.9,
+      "duration_s": 6.0,
+      "csv_sha256": "2b3fe2754cede05db417e4f18d43771602614abec4234bf2e71197236f13c236"
+    },
+    {
+      "source": "fight1_subject3",
+      "start_frame": 10040,
+      "frames": 300,
+      "selection": "User-requested examples; same source intervals as prior audit",
+      "index": 3,
+      "video_start_s": 26.0,
+      "source_start_s": 200.8,
+      "source_end_s": 206.8,
+      "duration_s": 6.0,
+      "csv_sha256": "cd96c9df6d8966bc204d511400f10a73a98e009eb7ca51ae5cc83d31dcb5871d"
+    },
+    {
+      "source": "fallAndGetUp2_subject3",
+      "start_frame": 7920,
+      "frames": 275,
+      "selection": "User-requested examples; same source intervals as prior audit",
+      "index": 4,
+      "video_start_s": 32.0,
+      "source_start_s": 158.4,
+      "source_end_s": 163.92,
+      "duration_s": 5.52,
+      "csv_sha256": "22b35ab5af4a9101c9572d3dfe20b78597054b926ff1839304814434dbe12be5"
+    }
+  ]
+}

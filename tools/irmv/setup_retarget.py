@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import os
@@ -20,8 +21,11 @@ ASSET = ROOT / "assets/irmv_humanoid"
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--g1-meshes", type=Path)
+    ap.add_argument("--asset-dir", type=Path, default=ASSET)
+    ap.add_argument("--presets-root", type=Path, default=ROOT / "data/hhtools_robots")
     args = ap.parse_args()
-    presets = ROOT / "data/hhtools_robots"
+    asset = args.asset_dir.resolve()
+    presets = args.presets_root.resolve()
     g1 = presets / "g1"
     g1.mkdir(parents=True, exist_ok=True)
     for p in (ROOT / "assets/hhtools_robots/g1").iterdir():
@@ -42,23 +46,29 @@ def main():
             print("Download G1 mesh", name, flush=True)
             with urllib.request.urlopen(base + name, timeout=90) as response:
                 out.write_bytes(response.read())
-    meta = json.loads((ASSET / "config/resolved_parameters.json").read_text())
+    meta = json.loads((asset / "config/resolved_parameters.json").read_text())
     irmv = presets / "irmv"
     irmv.mkdir(exist_ok=True)
-    urdf = ET.parse(ASSET / "urdf/irmv_humanoid_train.urdf")
+    urdf = ET.parse(asset / "urdf/irmv_humanoid_train.urdf")
     # For IK and sole support queries, the convex hull has the same extrema
     # as the visual mesh. Keep the detailed training/preview asset untouched.
     for link in urdf.findall("link"):
-        collision = link.find("collision/geometry/mesh")
-        if collision is not None:
-            for visual in link.findall("visual/geometry/mesh"):
-                visual.set("filename", collision.get("filename"))
+        collision = link.find("collision")
+        if collision is not None and collision.find("geometry/mesh") is not None:
+            # A connector-plus-palm link has two visuals with different origins.
+            # Replace the whole visual set with one hull in the collision frame;
+            # copying its filename into both visuals would offset a duplicate hull.
+            for visual in list(link.findall("visual")):
+                link.remove(visual)
+            visual = copy.deepcopy(collision)
+            visual.tag = "visual"
+            link.append(visual)
     for mesh in urdf.findall(".//mesh"):
-        mesh.set("filename", os.path.relpath((ASSET / "urdf" / mesh.get("filename")).resolve(), irmv))
+        mesh.set("filename", os.path.relpath((asset / "urdf" / mesh.get("filename")).resolve(), irmv))
     urdf.write(irmv / "irmv.urdf", encoding="utf-8", xml_declaration=True)
     cfg = yaml.safe_load((ROOT / "assets/hhtools_robots/rp1/robot.yaml").read_text())
     cfg.update(name="irmv", display_name="IRMV v3 25 DOF", urdf="irmv.urdf",
-               mesh_search_paths=[str(ASSET / "meshes")], dof_order=meta["joint_names"])
+               mesh_search_paths=[str(asset / "meshes")], dof_order=meta["joint_names"])
     cfg["ik_map"].update(chest="torso_link", left_wrist="left_wrist_end_link",
                          right_wrist="right_wrist_end_link")
     # The user reviews the raw IK output. No grounding/stabilizer pass may

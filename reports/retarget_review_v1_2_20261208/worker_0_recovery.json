@@ -1,0 +1,10 @@
+{
+  "stage": "RECOVERED",
+  "failed_worker": 0,
+  "retry_pid": 166106,
+  "original_orchestrator_retry": true,
+  "model_or_solver_changed": false,
+  "parent_held_for_worker_4_recovery": false,
+  "final_orchestrator_exit_code": 0,
+  "final_shard_outputs_hash_verified": true
+}

@@ -1,0 +1,45 @@
+{
+  "status": "READY_FOR_USER_REVIEW",
+  "data_contract": "PASS",
+  "approved_model_identity": "PASS",
+  "complete_source_set_and_hashes": "PASS",
+  "videos": [
+    {
+      "file": "all_40_motions_2s_each.mp4",
+      "seconds": 80.0,
+      "frames": 2000,
+      "bytes": 6089760,
+      "sha256": "8e4d1509cdd5ac4eec2c52e5c729123085d50d2dc2e6e5c4bb143428b3ad9d3d",
+      "full_decode": "PASS",
+      "approved_model_identity": "PASS",
+      "source_time_identity": "PASS"
+    },
+    {
+      "file": "source_vs_irmv_examples.mp4",
+      "seconds": 37.52,
+      "frames": 938,
+      "bytes": 2319451,
+      "sha256": "e1c4c379a4fb5608287102a4a3283a88f29ab895a28da1098bc3c6970a395a5d",
+      "full_decode": "PASS",
+      "approved_model_identity": "PASS",
+      "source_time_identity": "PASS"
+    }
+  ],
+  "motion_acceptance": "PENDING_USER_MOTION_REVIEW",
+  "training_started": false,
+  "visual_inspection": {
+    "status": "PASS_MODEL_DISPLAY_AND_SOURCE_TIME",
+    "frames_inspected": 8,
+    "contact_sheet": "review_contact_sheet.png",
+    "contact_sheet_sha256": "b945304329179962a251e54858a36e08ab2ce9d646ccd31de93d21fc98ed6bcd"
+  },
+  "worker_recovery": {
+    "shards": [
+      0,
+      4
+    ],
+    "status": "RECOVERED_WITH_ORIGINAL_MODEL_AND_SOLVER_SETTINGS",
+    "completed_outputs_preserved": true,
+    "all_outputs_validated": true
+  }
+}
