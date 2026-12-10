@@ -1,21 +1,21 @@
 {
   "source": "Explicit user instructions: neck/arms use 6020, waist uses 8520 and bounded +/-90 degrees; all upper-body default positions zero; Kp=25, Kd=1, effort=50 Nm, velocity=30 rad/s; latest user correction: waist Kp70/Kd2",
   "joint_names": [
-    "torso_yaw",
-    "neck_yaw",
-    "neck_pitch",
-    "left_shoulder_pitch",
-    "left_shoulder_roll",
-    "left_shoulder_yaw",
-    "left_elbow",
-    "left_forearm_yaw",
-    "left_forearm_pitch",
-    "right_shoulder_pitch",
-    "right_shoulder_roll",
-    "right_shoulder_yaw",
-    "right_elbow",
-    "right_forearm_yaw",
-    "right_forearm_pitch"
+    "waist_yaw_joint",
+    "neck_yaw_joint",
+    "neck_pitch_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint"
   ],
   "armature_constant": "ARMATURE_6020",
   "parameters": {
@@ -26,7 +26,7 @@
     "default_pos": 0.0
   },
   "joint_overrides": {
-    "torso_yaw": {
+    "waist_yaw_joint": {
       "armature_constant": "ARMATURE_8520",
       "joint_type": "revolute",
       "parameters": {
@@ -36,25 +36,25 @@
         "damping": 2.0
       }
     },
-    "left_forearm_yaw": {
+    "left_wrist_roll_joint": {
       "parameters": {
         "lower": -2.368411794956305,
         "upper": 2.368411794956305
       }
     },
-    "left_forearm_pitch": {
+    "left_wrist_pitch_joint": {
       "parameters": {
         "lower": -1.1466813185602747,
         "upper": 1.1466813185602747
       }
     },
-    "right_forearm_yaw": {
+    "right_wrist_roll_joint": {
       "parameters": {
         "lower": -2.368411794956305,
         "upper": 2.368411794956305
       }
     },
-    "right_forearm_pitch": {
+    "right_wrist_pitch_joint": {
       "parameters": {
         "lower": -1.1466813185602747,
         "upper": 1.1466813185602747

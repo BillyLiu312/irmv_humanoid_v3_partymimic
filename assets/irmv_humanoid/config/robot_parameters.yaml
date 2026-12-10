@@ -14,7 +14,7 @@ defaults:
   frictionloss: 0.0
   default_pos: null
 joints:
-  torso_yaw:
+  waist_yaw_joint:
     lower: -0.3490658503988659
     upper: 0.3490658503988659
     effort: 50.0
@@ -25,7 +25,7 @@ joints:
     default_pos: 0.0
     passive_damping: 0.0
     frictionloss: 0.0
-  neck_yaw:
+  neck_yaw_joint:
     lower: -0.872664626
     upper: 0.872664626
     effort: 50.0
@@ -36,7 +36,7 @@ joints:
     default_pos: 0.0
     passive_damping: 0.0
     frictionloss: 0.0
-  neck_pitch:
+  neck_pitch_joint:
     lower: 0.0
     upper: 1.047197551
     effort: 50.0
@@ -47,7 +47,7 @@ joints:
     default_pos: 0.0
     passive_damping: 0.0
     frictionloss: 0.0
-  left_shoulder_pitch:
+  left_shoulder_pitch_joint:
     lower: -2.892010571
     upper: 2.892010571
     effort: 50.0
@@ -58,7 +58,7 @@ joints:
     default_pos: 0.0
     passive_damping: 0.0
     frictionloss: 0.0
-  left_shoulder_roll:
+  left_shoulder_roll_joint:
     lower: -0.488692191
     upper: 2.617993878
     effort: 50.0
@@ -69,7 +69,7 @@ joints:
     default_pos: 0.0
     passive_damping: 0.0
     frictionloss: 0.0
-  left_shoulder_yaw:
+  left_shoulder_yaw_joint:
     lower: -2.892010571
     upper: 2.892010571
     effort: 50.0
@@ -80,7 +80,7 @@ joints:
     default_pos: 0.0
     passive_damping: 0.0
     frictionloss: 0.0
-  left_elbow:
+  left_elbow_joint:
     lower: -0.436332313
     upper: 2.530727415
     effort: 50.0
@@ -91,7 +91,7 @@ joints:
     default_pos: 0.0
     passive_damping: 0.0
     frictionloss: 0.0
-  left_forearm_yaw:
+  left_wrist_roll_joint:
     lower: -2.368411794956305
     upper: 2.368411794956305
     effort: 50.0
@@ -102,7 +102,7 @@ joints:
     default_pos: 0.0
     passive_damping: 0.0
     frictionloss: 0.0
-  left_forearm_pitch:
+  left_wrist_pitch_joint:
     lower: -1.1466813185602747
     upper: 1.1466813185602747
     effort: 50.0
@@ -113,7 +113,7 @@ joints:
     default_pos: 0.0
     passive_damping: 0.0
     frictionloss: 0.0
-  right_shoulder_pitch:
+  right_shoulder_pitch_joint:
     lower: -2.892010571
     upper: 2.892010571
     effort: 50.0
@@ -124,7 +124,7 @@ joints:
     default_pos: 0.0
     passive_damping: 0.0
     frictionloss: 0.0
-  right_shoulder_roll:
+  right_shoulder_roll_joint:
     lower: -2.617993878
     upper: 0.488692191
     effort: 50.0
@@ -135,7 +135,7 @@ joints:
     default_pos: 0.0
     passive_damping: 0.0
     frictionloss: 0.0
-  right_shoulder_yaw:
+  right_shoulder_yaw_joint:
     lower: -2.892010571
     upper: 2.892010571
     effort: 50.0
@@ -146,7 +146,7 @@ joints:
     default_pos: 0.0
     passive_damping: 0.0
     frictionloss: 0.0
-  right_elbow:
+  right_elbow_joint:
     lower: -0.436332313
     upper: 2.530727415
     effort: 50.0
@@ -157,7 +157,7 @@ joints:
     default_pos: 0.0
     passive_damping: 0.0
     frictionloss: 0.0
-  right_forearm_yaw:
+  right_wrist_roll_joint:
     lower: -2.368411794956305
     upper: 2.368411794956305
     effort: 50.0
@@ -168,7 +168,7 @@ joints:
     default_pos: 0.0
     passive_damping: 0.0
     frictionloss: 0.0
-  right_forearm_pitch:
+  right_wrist_pitch_joint:
     lower: -1.1466813185602747
     upper: 1.1466813185602747
     effort: 50.0
@@ -179,7 +179,7 @@ joints:
     default_pos: 0.0
     passive_damping: 0.0
     frictionloss: 0.0
-  left_hip_pitch:
+  left_hip_pitch_joint:
     lower: -3.14
     upper: 3.14
     effort: 50.0
@@ -190,7 +190,7 @@ joints:
     default_pos: -0.3
     passive_damping: 0.0
     frictionloss: 0.0
-  left_hip_roll:
+  left_hip_roll_joint:
     lower: -1.0
     upper: 3.14
     effort: 50.0
@@ -201,7 +201,7 @@ joints:
     passive_damping: 0.0
     frictionloss: 0.0
     default_pos: 0.0
-  left_hip_yaw:
+  left_hip_yaw_joint:
     lower: -1.15
     upper: 1.15
     effort: 50.0
@@ -212,7 +212,7 @@ joints:
     passive_damping: 0.0
     frictionloss: 0.0
     default_pos: 0.0
-  left_knee:
+  left_knee_joint:
     lower: -1.0
     upper: 3.14
     effort: 50.0
@@ -223,7 +223,7 @@ joints:
     default_pos: 0.6
     passive_damping: 0.0
     frictionloss: 0.0
-  left_ankle_pitch:
+  left_ankle_pitch_joint:
     lower: -0.77
     upper: 0.77
     effort: 50.0
@@ -234,7 +234,7 @@ joints:
     default_pos: -0.3
     passive_damping: 0.0
     frictionloss: 0.0
-  left_ankle_roll:
+  left_ankle_roll_joint:
     lower: -0.22
     upper: 0.22
     effort: 50.0
@@ -245,7 +245,7 @@ joints:
     passive_damping: 0.0
     frictionloss: 0.0
     default_pos: 0.0
-  right_hip_pitch:
+  right_hip_pitch_joint:
     lower: -3.14
     upper: 3.14
     effort: 50.0
@@ -256,7 +256,7 @@ joints:
     default_pos: -0.3
     passive_damping: 0.0
     frictionloss: 0.0
-  right_hip_roll:
+  right_hip_roll_joint:
     lower: -3.14
     upper: 1.0
     effort: 50.0
@@ -267,7 +267,7 @@ joints:
     passive_damping: 0.0
     frictionloss: 0.0
     default_pos: 0.0
-  right_hip_yaw:
+  right_hip_yaw_joint:
     lower: -1.15
     upper: 1.15
     effort: 50.0
@@ -278,7 +278,7 @@ joints:
     passive_damping: 0.0
     frictionloss: 0.0
     default_pos: 0.0
-  right_knee:
+  right_knee_joint:
     lower: -1.0
     upper: 3.14
     effort: 50.0
@@ -289,7 +289,7 @@ joints:
     default_pos: 0.6
     passive_damping: 0.0
     frictionloss: 0.0
-  right_ankle_pitch:
+  right_ankle_pitch_joint:
     lower: -0.77
     upper: 0.77
     effort: 50.0
@@ -300,7 +300,7 @@ joints:
     default_pos: -0.3
     passive_damping: 0.0
     frictionloss: 0.0
-  right_ankle_roll:
+  right_ankle_roll_joint:
     lower: -0.22
     upper: 0.22
     effort: 50.0
@@ -312,5 +312,5 @@ joints:
     frictionloss: 0.0
     default_pos: 0.0
 fixed_joints:
-  neck_yaw: 0.0
-  neck_pitch: 0.0
+  neck_yaw_joint: 0.0
+  neck_pitch_joint: 0.0

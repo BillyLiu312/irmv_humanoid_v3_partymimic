@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "run_id": "description_aligned_rubber_hands_s0_20261210",
+  "checkpoint_args_equal_args_json": true,
+  "checkpoint_iteration": 12000,
+  "onnx_checker": "PASS",
+  "onnx_shapes": {
+    "proprio": [
+      810
+    ],
+    "root_quat_hist": [
+      80
+    ],
+    "ref_joint_pos": [
+      300
+    ],
+    "ref_root": [
+      84
+    ]
+  },
+  "onnx_sha256": "4a7e36b746a43d75784427e10a41ebd31e462c7f196f95b2f0d0bd98019ccece",
+  "checkpoint_sha256": "f707cddfb8df3421fe247002496ad3800c07235902da3e5536703dd94fd8d8ac",
+  "onnxruntime_version": "1.32.0",
+  "provider": "CPUExecutionProvider",
+  "parity_cases": 20,
+  "max_absolute_action_error": 2.86102294921875e-06,
+  "golden_sample_max_absolute_action_error": 1.9073486328125e-06,
+  "joint_names_parameters_and_axes": "PASS",
+  "hardware_mapping_values_invented": false,
+  "scope": "Frozen checkpoint, ONNX numerical interface and robot source metadata; no hardware interface established"
+}

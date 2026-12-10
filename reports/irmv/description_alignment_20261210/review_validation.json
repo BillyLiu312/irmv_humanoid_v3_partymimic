@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "motion_count": 40,
+  "total_frames": 441140,
+  "all_frames_fk_checked": true,
+  "max_body_position_error_m": 0.0,
+  "max_rotation_element_error": 0.0,
+  "contact_samples": 902,
+  "contact_distances_unchanged": true,
+  "body_inertia_and_geoms_unchanged": true,
+  "method": "exact_joint_coordinate_conversion_of_approved_IRMV_IK",
+  "root_and_timing_unchanged": true,
+  "ik_resolved_again": false,
+  "user_authorized_training_and_publication": true,
+  "new_manual_video_review_claimed": false,
+  "unchanged_mesh_bytes": true,
+  "baseline_run": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/logs/irmv_general_wbc/v1_2_rubber_hands_s0_20261208"
+}

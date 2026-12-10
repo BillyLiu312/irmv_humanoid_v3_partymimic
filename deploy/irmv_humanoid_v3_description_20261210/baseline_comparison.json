@@ -1,0 +1,11 @@
+{
+  "baseline_run": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/logs/irmv_general_wbc/v1_2_rubber_hands_s0_20261208",
+  "new_run": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/logs/irmv_general_wbc/description_aligned_rubber_hands_s0_20261210",
+  "baseline_completion": 0.9499999955296516,
+  "new_completion": 0.9583333333333334,
+  "baseline_return": 0.7918012142181396,
+  "new_return": 0.7938920855522156,
+  "heldout_evaluation": false,
+  "single_seed_training": true,
+  "scope": "Historical baseline versus approved v1.2, changed embodiment and retargets; not an isolated causal comparison"
+}

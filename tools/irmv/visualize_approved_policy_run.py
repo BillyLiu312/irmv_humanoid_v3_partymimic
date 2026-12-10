@@ -132,13 +132,13 @@ def main():
     assert parity["status"] == "PASS"
     table = "\n".join(f"| {r['title_zh']} | [{r['seconds']:g} 秒]({r['video']}) | {r['start_s']:g}–{r['start_s']+r['seconds']:g} 秒 |" for r in manifest["clips"])
     (out / "README.zh-CN.md").write_text(
-        f"# IRMV v1.2 最终策略仿真\n\n[视频页面](index.html) · [86 秒合集](final_policy_montage.mp4)\n\n"
+        f"# IRMV {run.name} 最终策略仿真\n\n[视频页面](index.html) · [86 秒合集](final_policy_montage.mp4)\n\n"
         f"使用新训练 `{run.name}` 的 `last.pt`，{run_args['iterations']:,} 次迭代。左灰色为物理仿真，右蓝色为本次批准的重定向参考，25 FPS 原速。\n\n"
         f"全库 40 条动作各三次：完成 {completed}/{total}（{completed/total:.1%}）；七条固定 seed=0、每条一次的完整可视化回放完成 {visual_completed}/7。\n\n"
         "沿用历史基线的动作名和源时间窗口，无重试选优；终止后灰色策略冻结并显示红色标记，参考继续。相机只跟随 XY，保留原始根部高度及朝向。\n\n"
         "| 动作 | 视频 | 原动作时间 |\n|---|---|---|\n"+table+"\n\n全部动作参与训练，不是未见动作或硬件评估。视频通过完整解码及来源核验。\n")
     (run / "RESULTS.zh-CN.md").write_text(
-        f"# IRMV v1.2 全身跟踪训练结果\n\n使用用户批准的 40 条完整 v1.2 重定向动作（441,140 帧，50 Hz），"
+        f"# IRMV {run.name} 全身跟踪训练结果\n\n使用用户授权的 40 条完整 IRMV 参考动作（441,140 帧，50 Hz），"
         f"从头训练 {run_args['iterations']:,} 次、{run_args['num_envs']} 环境、seed={run_args['seed']}。"
         "本体保留 IRMV 连接件并只添加对应 G1 橡胶手，零位掌心相对，25 主动关节、固定颈部；腰 ±20°，双侧前臂 yaw ±135.7°、pitch ±65.7°。\n\n"
         f"40 条动作各 3 次名义物理评估完成 **{completed}/{total}（{completed/total:.1%}）**，平均归一化回报 **{evaluation['norm_return']:.6f}**。"

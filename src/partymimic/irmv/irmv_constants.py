@@ -65,6 +65,9 @@ if (
         "IRMV parameters changed; rerun python tools/irmv/prepare_training.py"
     )
 PARAMS = CONFIG["parameters"]
+ALIGNMENT = ASSET / "config/description_alignment.json"
+if ALIGNMENT.is_file() and CONFIG.get("description_alignment_sha256") != hashlib.sha256(ALIGNMENT.read_bytes()).hexdigest():
+    raise RuntimeError("IRMV description alignment changed; rerun tools/irmv/prepare_training.py")
 HAND_REPLACEMENT = ASSET / "config/hand_replacement.json"
 if HAND_REPLACEMENT.is_file():
     if CONFIG.get("hand_replacement_sha256") != hashlib.sha256(HAND_REPLACEMENT.read_bytes()).hexdigest():

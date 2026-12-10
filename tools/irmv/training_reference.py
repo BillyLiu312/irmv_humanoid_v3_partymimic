@@ -93,7 +93,7 @@ def load_reference(asset: Path):
         matched = []
         for name in names:
             # Only the suffix differs between the old locomotion config and this URDF.
-            isaac_name = name + "_joint"
+            isaac_name = name if name.endswith("_joint") else name + "_joint"
             if not any(
                 re.fullmatch(pat, isaac_name) for pat in values["joint_names_expr"]
             ):

@@ -1,0 +1,27 @@
+{
+  "release": "irmv_humanoid_v3_description_20261210",
+  "run_id": "description_aligned_rubber_hands_s0_20261210",
+  "description_commit": "42c884ad1f09a1784c6a774aa6c6131aa504891d",
+  "policy_sha256": "4a7e36b746a43d75784427e10a41ebd31e462c7f196f95b2f0d0bd98019ccece",
+  "checkpoint_sha256": "f707cddfb8df3421fe247002496ad3800c07235902da3e5536703dd94fd8d8ac",
+  "robot_urdf_sha256": "3936be285093f9910c323ab7d32c0f85f7e90ad7ad62d74c7f8a125888bef39f",
+  "robot_mjcf_sha256": "a41c25188c02cd30652e8f6d397114e9703812dcac99c24d8368055b7c3e2efd",
+  "resolved_parameters_sha256": "2e81218e877ece2e7f82092da0a66606571653c050d2147b0d3124d2195232a7",
+  "bundle_sha256": "169aaa526500e90e6ba5beb69bd16ba8d68d60344a09e4cd2bc87c65bbc764a8",
+  "bundle_archive": "irmv_humanoid_v3_description_20261210_deploy.tar.gz",
+  "evaluation": {
+    "completed_rollouts": 115,
+    "evaluation_rollouts": 120,
+    "completion_rate": 0.9583333333333334,
+    "mean_normalized_return": 0.7938920855522156
+  },
+  "bridge_validation": "PASS",
+  "live_pico_validated": false,
+  "real_robot_sdk_used": false,
+  "scope": "Fresh training, exact coordinate conversion of the same approved motion library, numerical parity and offline/replay/synthetic TCP bridge verification",
+  "baseline_evaluation": {
+    "run_id": "v1_2_rubber_hands_s0_20261208",
+    "completion_rate": 0.9499999955296516,
+    "mean_normalized_return": 0.7918012142181396
+  }
+}

@@ -10,7 +10,7 @@
   "source_files": [
     {
       "path": "provenance/original.urdf",
-      "sha256": "78ab17e059df9ae8229d27c4a027c774dcdc433ccdf80cd0b1bb215cd00d8a4a"
+      "sha256": "28a5118417f0671d7c8f8f2d04b931407f52ffce4bd2b954ddde37bfdd6d8151"
     },
     {
       "path": "provenance/g1_rubber_palms/g1_custom_collision_29dof.urdf",
@@ -34,7 +34,7 @@
     }
   ],
   "bodies": {
-    "left_wrist_end_link": {
+    "left_wrist_pitch_link": {
       "mass": 0.245654,
       "com": "0.091106779159305373 0.025548917021501791 0.0014907237606552304",
       "fullinertia": "0.00015037628238940149 0.00079916465965871653 0.00075664919573181972 -1.0498701478794824e-05 -1.1182097110398194e-05 1.6569057068326085e-06",
@@ -81,7 +81,7 @@
         }
       ],
       "retained_connector": {
-        "source_link": "Humanoid_left_forearm_pitch",
+        "source_link": "left_wrist_pitch_link",
         "mass_kg": 0.075654,
         "com_m": [
           0.027051,
@@ -148,7 +148,7 @@
       },
       "g1_wrist_yaw_shell_included": false
     },
-    "right_wrist_end_link": {
+    "right_wrist_pitch_link": {
       "mass": 0.245654,
       "com": "0.091106779159305373 -0.025548917021501791 0.0014907237606552304",
       "fullinertia": "0.00015037628238940149 0.00079916465965871653 0.00075664919573181972 1.0498701478794824e-05 -1.1182097110398194e-05 -1.6569057068326085e-06",
@@ -195,7 +195,7 @@
         }
       ],
       "retained_connector": {
-        "source_link": "Humanoid_right_forearm_pitch",
+        "source_link": "right_wrist_pitch_link",
         "mass_kg": 0.075654,
         "com_m": [
           0.027051,

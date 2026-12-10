@@ -1,9 +1,11 @@
 {
-  "status": "PENDING_USER_MODEL_REVIEW",
+  "status": "USER_AUTHORIZED_DESCRIPTION_ALIGNMENT",
   "limits_status": "confirmed",
   "hand_configuration": "irmv_connector_g1_rubber_hand",
   "raw_urdf_sha256": "e6f59089690a68d32c2d10f8d371199d39fd166c75857fae562f3780cb0287cf",
   "baseline_run": "raw_v2_g1hands_mounted_ankle_kd1_s0_20261202",
-  "training_authorized": false,
-  "retargeting_approval": "Not run for this model; user requests URDF review before next step"
+  "training_authorized": true,
+  "retargeting_approval": "User authorized exact coordinate conversion, retraining and publication on 2026-12-10",
+  "source_commit": "42c884ad1f09a1784c6a774aa6c6131aa504891d",
+  "user_statement": "依据最新的urdf改动训练urdf的三个关节方向，并统一link和joint名称和云端最新的urdf一致（最终的yaml json文件中的名称也一致），保持其他不变，重新做retargeting（如果需要）、训练和pico bridge修改并发布；手部以当前训练urdf为准。"
 }

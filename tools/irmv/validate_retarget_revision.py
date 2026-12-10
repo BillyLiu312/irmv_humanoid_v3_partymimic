@@ -58,6 +58,9 @@ def main():
         ap.error("--stride must be positive")
     args.out.mkdir(parents=True, exist_ok=True)
     cfg = json.loads((args.asset_dir / "config/resolved_parameters.json").read_text())
+    alignment_path = args.asset_dir / "config/description_alignment.json"
+    alignment = json.loads(alignment_path.read_text()) if alignment_path.is_file() else {}
+    joint_map, body_map = alignment.get("joint_name_map", {}), alignment.get("body_name_map", {})
     names = cfg["joint_names"]
     limits = np.array([[cfg["parameters"][n]["lower"], cfg["parameters"][n]["upper"]] for n in names])
     speeds = np.array([cfg["parameters"][n]["velocity"] for n in names])
@@ -70,7 +73,7 @@ def main():
     assert [m.joint(i).name for i in range(1, m.njnt)] == names
     d = mujoco.MjData(m)
     feet = feet_vertices(m)
-    hands = [mesh_vertices(m, s + "_wrist_end_link") for s in ("left", "right")]
+    hands = [mesh_vertices(m, body_map.get(side + "_wrist_end_link", side + "_wrist_end_link")) for side in ("left", "right")]
     rows, near_limit, q_ranges = [], [], []
     for path in files:
         if args.wait_for_raw and not path.with_suffix(".json").is_file():
@@ -132,7 +135,7 @@ def main():
             "hand_below_minus_3cm_fraction": float((hand_z.min(axis=1) < -.03).mean()),
             "maximum_self_penetration_m": float(self_depth.max()),
             "self_penetration_over_3cm_fraction": float((self_depth > .03).mean()),
-            "waist_within_half_degree_of_limit_fraction": near_limit[-1][names.index("torso_yaw")]}
+            "waist_within_half_degree_of_limit_fraction": near_limit[-1][names.index(joint_map.get("torso_yaw", "torso_yaw"))]}
         rows.append(row)
         print(json.dumps(row), flush=True)
     manifest_path = args.motion_dir / "manifest.json"
@@ -154,7 +157,7 @@ def main():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    chosen = [names.index(n) for n in ("torso_yaw", "left_forearm_yaw", "left_forearm_pitch", "right_forearm_yaw", "right_forearm_pitch")]
+    chosen = [names.index(joint_map.get(name, name)) for name in ("torso_yaw", "left_forearm_yaw", "left_forearm_pitch", "right_forearm_yaw", "right_forearm_pitch")]
     fig, ax = plt.subplots(figsize=(9, 13))
     values = np.array(near_limit)[:, chosen]*100
     im = ax.imshow(values, aspect="auto", cmap="YlOrRd", vmin=0, vmax=max(10, float(values.max())))

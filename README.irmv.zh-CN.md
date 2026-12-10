@@ -1,5 +1,7 @@
 # IRMV / PartyMimic 通用全身动作跟踪训练
 
+> 2026-12-10 最新已完成：`description_aligned_rubber_hands_s0_20261210` 按云端 description `42c884a` 统一 link/joint 名称，并翻转左/右 wrist roll 与右 wrist pitch 三个关节正方向。保留当前 G1 橡胶手、全部碰撞体、质量惯量、限位、PD 与髋部参考系；根连杆为 `pelvis`。同一批 40 条动作、441140 帧精确转换，逐帧身体 FK 误差为零，902 处接触采样一致；从头训练 12000 次、4096 环境。正式评估完成 115/120（95.8%），固定七条回放完成 6/7，ONNX 20 样例最大动作误差 2.86e-6；Pico bridge 12 项测试、回放/缓冲/合成 TCP 和独立安装通过。入口为 `scripts/train_irmv_description_aligned.sh`；[迁移记录](reports/irmv/description_alignment_20261210/README.zh-CN.md) · [当前部署与结果](deploy/irmv_humanoid_v3_description_20261210/README.zh-CN.md)。旧训练和旧部署保持冻结，真实 Pico 与电机 SDK 未验证。
+
 > 2026-12-08 最新已完成训练：`v1_2_rubber_hands_s0_20261208` 使用用户批准的 v1.2 IRMV 连接件与对应 G1 橡胶手、40 条新重定向完整动作；模型和源码冻结在该运行 `inputs/`，通过 `IRMV_ASSET_DIR` 使用，当前仓库资产已同步为该训练冻结版本。4096 环境从头训练 12000 次，正式库内评估完成 114/120（95.0%）；固定七条可视化回放完成 7/7，ONNX 一致性通过。[物理仿真视频](logs/irmv_general_wbc/v1_2_rubber_hands_s0_20261208/visualizations/index.html) · [结果报告](logs/irmv_general_wbc/v1_2_rubber_hands_s0_20261208/RESULTS.zh-CN.md)。
 
 本仓库保存为 [`irmv_humanoid_v3_partymimic`](https://github.com/BillyLiu312/irmv_humanoid_v3_partymimic)。当前冻结控制器的配置、SDK 清单和评估结果见 [`deploy/irmv_humanoid_v1_2/`](deploy/irmv_humanoid_v1_2/README.zh-CN.md)。目标机器只需 [`irmv_humanoid_v3_pico_bridge`](https://github.com/BillyLiu312/irmv_humanoid_v3_pico_bridge) 及其配套 Release；IRMV 真机 SDK 后端尚未实现。

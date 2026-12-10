@@ -1,0 +1,316 @@
+description: Fill with measured/manufacturer IRMV parameters. null means unknown,
+  never a default.
+collision_model: convex
+initial_root_height_m: 0.75
+defaults:
+  lower: null
+  upper: null
+  effort: null
+  velocity: null
+  stiffness: null
+  damping: null
+  armature: null
+  passive_damping: 0.0
+  frictionloss: 0.0
+  default_pos: null
+joints:
+  waist_yaw_joint:
+    lower: -0.3490658503988659
+    upper: 0.3490658503988659
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 70.0
+    damping: 2.0
+    armature: 0.125579552
+    default_pos: 0.0
+    passive_damping: 0.0
+    frictionloss: 0.0
+  neck_yaw_joint:
+    lower: -0.872664626
+    upper: 0.872664626
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 25.0
+    damping: 1.0
+    armature: 0.0358060596
+    default_pos: 0.0
+    passive_damping: 0.0
+    frictionloss: 0.0
+  neck_pitch_joint:
+    lower: 0.0
+    upper: 1.047197551
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 25.0
+    damping: 1.0
+    armature: 0.0358060596
+    default_pos: 0.0
+    passive_damping: 0.0
+    frictionloss: 0.0
+  left_shoulder_pitch_joint:
+    lower: -2.892010571
+    upper: 2.892010571
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 25.0
+    damping: 1.0
+    armature: 0.0358060596
+    default_pos: 0.0
+    passive_damping: 0.0
+    frictionloss: 0.0
+  left_shoulder_roll_joint:
+    lower: -0.488692191
+    upper: 2.617993878
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 25.0
+    damping: 1.0
+    armature: 0.0358060596
+    default_pos: 0.0
+    passive_damping: 0.0
+    frictionloss: 0.0
+  left_shoulder_yaw_joint:
+    lower: -2.892010571
+    upper: 2.892010571
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 25.0
+    damping: 1.0
+    armature: 0.0358060596
+    default_pos: 0.0
+    passive_damping: 0.0
+    frictionloss: 0.0
+  left_elbow_joint:
+    lower: -0.436332313
+    upper: 2.530727415
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 25.0
+    damping: 1.0
+    armature: 0.0358060596
+    default_pos: 0.0
+    passive_damping: 0.0
+    frictionloss: 0.0
+  left_wrist_roll_joint:
+    lower: -2.368411794956305
+    upper: 2.368411794956305
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 25.0
+    damping: 1.0
+    armature: 0.0358060596
+    default_pos: 0.0
+    passive_damping: 0.0
+    frictionloss: 0.0
+  left_wrist_pitch_joint:
+    lower: -1.1466813185602747
+    upper: 1.1466813185602747
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 25.0
+    damping: 1.0
+    armature: 0.0358060596
+    default_pos: 0.0
+    passive_damping: 0.0
+    frictionloss: 0.0
+  right_shoulder_pitch_joint:
+    lower: -2.892010571
+    upper: 2.892010571
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 25.0
+    damping: 1.0
+    armature: 0.0358060596
+    default_pos: 0.0
+    passive_damping: 0.0
+    frictionloss: 0.0
+  right_shoulder_roll_joint:
+    lower: -2.617993878
+    upper: 0.488692191
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 25.0
+    damping: 1.0
+    armature: 0.0358060596
+    default_pos: 0.0
+    passive_damping: 0.0
+    frictionloss: 0.0
+  right_shoulder_yaw_joint:
+    lower: -2.892010571
+    upper: 2.892010571
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 25.0
+    damping: 1.0
+    armature: 0.0358060596
+    default_pos: 0.0
+    passive_damping: 0.0
+    frictionloss: 0.0
+  right_elbow_joint:
+    lower: -0.436332313
+    upper: 2.530727415
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 25.0
+    damping: 1.0
+    armature: 0.0358060596
+    default_pos: 0.0
+    passive_damping: 0.0
+    frictionloss: 0.0
+  right_wrist_roll_joint:
+    lower: -2.368411794956305
+    upper: 2.368411794956305
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 25.0
+    damping: 1.0
+    armature: 0.0358060596
+    default_pos: 0.0
+    passive_damping: 0.0
+    frictionloss: 0.0
+  right_wrist_pitch_joint:
+    lower: -1.1466813185602747
+    upper: 1.1466813185602747
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 25.0
+    damping: 1.0
+    armature: 0.0358060596
+    default_pos: 0.0
+    passive_damping: 0.0
+    frictionloss: 0.0
+  left_hip_pitch_joint:
+    lower: -3.14
+    upper: 3.14
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 80.0
+    damping: 3.0
+    armature: 0.125579552
+    default_pos: -0.3
+    passive_damping: 0.0
+    frictionloss: 0.0
+  left_hip_roll_joint:
+    lower: -1.0
+    upper: 3.14
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 80.0
+    damping: 3.0
+    armature: 0.125579552
+    passive_damping: 0.0
+    frictionloss: 0.0
+    default_pos: 0.0
+  left_hip_yaw_joint:
+    lower: -1.15
+    upper: 1.15
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 70.0
+    damping: 2.0
+    armature: 0.125579552
+    passive_damping: 0.0
+    frictionloss: 0.0
+    default_pos: 0.0
+  left_knee_joint:
+    lower: -1.0
+    upper: 3.14
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 70.0
+    damping: 0.5
+    armature: 0.125579552
+    default_pos: 0.6
+    passive_damping: 0.0
+    frictionloss: 0.0
+  left_ankle_pitch_joint:
+    lower: -0.77
+    upper: 0.77
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 40.0
+    damping: 1.0
+    armature: 0.0716121192
+    default_pos: -0.3
+    passive_damping: 0.0
+    frictionloss: 0.0
+  left_ankle_roll_joint:
+    lower: -0.22
+    upper: 0.22
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 40.0
+    damping: 1.0
+    armature: 0.0716121192
+    passive_damping: 0.0
+    frictionloss: 0.0
+    default_pos: 0.0
+  right_hip_pitch_joint:
+    lower: -3.14
+    upper: 3.14
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 80.0
+    damping: 3.0
+    armature: 0.125579552
+    default_pos: -0.3
+    passive_damping: 0.0
+    frictionloss: 0.0
+  right_hip_roll_joint:
+    lower: -3.14
+    upper: 1.0
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 80.0
+    damping: 3.0
+    armature: 0.125579552
+    passive_damping: 0.0
+    frictionloss: 0.0
+    default_pos: 0.0
+  right_hip_yaw_joint:
+    lower: -1.15
+    upper: 1.15
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 70.0
+    damping: 2.0
+    armature: 0.125579552
+    passive_damping: 0.0
+    frictionloss: 0.0
+    default_pos: 0.0
+  right_knee_joint:
+    lower: -1.0
+    upper: 3.14
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 70.0
+    damping: 0.5
+    armature: 0.125579552
+    default_pos: 0.6
+    passive_damping: 0.0
+    frictionloss: 0.0
+  right_ankle_pitch_joint:
+    lower: -0.77
+    upper: 0.77
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 40.0
+    damping: 1.0
+    armature: 0.0716121192
+    default_pos: -0.3
+    passive_damping: 0.0
+    frictionloss: 0.0
+  right_ankle_roll_joint:
+    lower: -0.22
+    upper: 0.22
+    effort: 50.0
+    velocity: 30.0
+    stiffness: 40.0
+    damping: 1.0
+    armature: 0.0716121192
+    passive_damping: 0.0
+    frictionloss: 0.0
+    default_pos: 0.0
+fixed_joints:
+  neck_yaw_joint: 0.0
+  neck_pitch_joint: 0.0

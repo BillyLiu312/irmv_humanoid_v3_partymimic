@@ -56,10 +56,10 @@ def resolve_parameters(asset=ASSET):
     if set(config.get("defaults", {})) - set(FIELDS):
         errors.append("unknown default parameter fields")
     fixed = config.get("fixed_joints", {})
-    if set(fixed) - {"neck_yaw", "neck_pitch"} or any(
+    if set(fixed) - {"neck_yaw", "neck_pitch", "neck_yaw_joint", "neck_pitch_joint"} or any(
         value != 0 for value in fixed.values()
     ):
-        errors.append("Only neck_yaw/neck_pitch fixed at zero are currently supported")
+        errors.append("Only neck yaw/pitch joints fixed at zero are currently supported")
     for name in names:
         entry = config.get("joints", {}).get(name, {})
         if not isinstance(entry, dict):
@@ -250,6 +250,10 @@ def main():
         if check_model.body_jntnum[check_model.body(name).id] > 0
     ]
     values["source_joint_names"] = metadata["joint_names"]
+    values["root_body"] = metadata["root_body"]
+    alignment = asset / "config/description_alignment.json"
+    if alignment.is_file():
+        values["description_alignment_sha256"] = hashlib.sha256(alignment.read_bytes()).hexdigest()
     assert tuple(
         check_model.joint(i).name for i in range(1, check_model.njnt)
     ) == tuple(params)

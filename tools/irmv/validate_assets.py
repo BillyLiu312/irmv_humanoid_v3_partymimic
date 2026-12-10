@@ -30,6 +30,7 @@ def main():
     args = parser.parse_args()
     ASSET = args.asset_dir.resolve()
     meta = json.loads((ASSET / "config/robot_metadata.json").read_text())
+    root_body = meta["root_body"]
     names = meta["joint_names"]
     original = ET.parse(ASSET / "provenance/original.urdf").getroot()
     assert (
@@ -118,15 +119,19 @@ def main():
         assert mass > 0
         total_mass += mass
     collision_triangles = 0
-    for path in (ASSET / "meshes/collision").glob("*.stl"):
+    collision_paths = {
+        (ASSET / "urdf" / mesh.get("filename")).resolve()
+        for mesh in main_urdf.findall("link/collision/geometry/mesh")
+    }
+    for path in sorted(collision_paths):
         raw = path.read_bytes()
         triangles = struct.unpack_from("<I", raw, 80)[0]
         assert len(raw) == 84 + triangles * 50
         collision_triangles += triangles
 
     def reference_fk(q, p, quat):
-        positions = {"base_link": p}
-        rotations = {"base_link": Rotation.from_quat(quat[[1, 2, 3, 0]]).as_matrix()}
+        positions = {root_body: p}
+        rotations = {root_body: Rotation.from_quat(quat[[1, 2, 3, 0]]).as_matrix()}
         for joint, angle in zip(joints, q):
             parent, child = [joint.find(k).get("link") for k in ("parent", "child")]
             origin = joint.find("origin")

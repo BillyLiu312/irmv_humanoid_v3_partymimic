@@ -1,11 +1,11 @@
 {
   "stage": "complete",
-  "run_dir": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/logs/irmv_general_wbc/v1_2_rubber_hands_s0_20261208",
-  "smoke_dir": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/logs/irmv_general_wbc/v1_2_rubber_hands_s0_20261208_smoke",
-  "frozen_asset": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/logs/irmv_general_wbc/v1_2_rubber_hands_s0_20261208/inputs/asset_snapshot",
-  "motion_dir": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/data/r2r_output/lafan_v1_2_rubber_hands_20261208",
+  "run_dir": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/logs/irmv_general_wbc/description_aligned_rubber_hands_s0_20261210",
+  "smoke_dir": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/logs/irmv_general_wbc/description_aligned_rubber_hands_s0_20261210_smoke",
+  "frozen_asset": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/logs/irmv_general_wbc/description_aligned_rubber_hands_s0_20261210/inputs/asset_snapshot",
+  "motion_dir": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/data/r2r_output/lafan_description_aligned_20261210",
   "motion_count": 40,
-  "updated_at": "2026-12-08 19:26:30",
+  "updated_at": "2026-12-10 18:01:48",
   "target_iterations": 12000,
   "num_envs": 4096,
   "smoke_validation": {
@@ -14,14 +14,14 @@
     "num_envs": 64,
     "motion_count": 40,
     "transitions": 5696,
-    "training_wall_minutes": 0.9955323974291483,
+    "training_wall_minutes": 1.4567359566688538,
     "finite_modules": [
       "pi",
       "wm",
       "critic"
     ],
     "fresh_initialization": true,
-    "checkpoint_sha256": "67dd033f0771ef67b3256a711ebfb7fceff2e05ce0afcbcbd703ecc5e8511c65",
+    "checkpoint_sha256": "2a1e7eb6bc0941b66899252f036fddc4fb75c9192f80d3d012efc1b6aeb24387",
     "logged_metric_points": 10
   },
   "training_validation": {
@@ -30,20 +30,20 @@
     "num_envs": 4096,
     "motion_count": 40,
     "transitions": 123142144,
-    "training_wall_minutes": 27.282065618038178,
+    "training_wall_minutes": 27.297476800282798,
     "finite_modules": [
       "pi",
       "wm",
       "critic"
     ],
     "fresh_initialization": true,
-    "checkpoint_sha256": "fed380dd63775ccb7a72bd885172c1d97a9dc8ab6565a1eea1b5b3f1c0b14bc9",
+    "checkpoint_sha256": "f707cddfb8df3421fe247002496ad3800c07235902da3e5536703dd94fd8d8ac",
     "logged_metric_points": 240
   },
-  "completion_rate": 0.95,
-  "completed_rollouts": 114,
+  "completion_rate": 0.9583333333333334,
+  "completed_rollouts": 115,
   "evaluation_rollouts": 120,
-  "visualization_dir": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/logs/irmv_general_wbc/v1_2_rubber_hands_s0_20261208/visualizations",
+  "visualization_dir": "/inspire/hdd/global_user/liumengfan-253108110079/lmf-workspace/irmv-humanoid-mimic/PartyMimic/logs/irmv_general_wbc/description_aligned_rubber_hands_s0_20261210/visualizations",
   "validation": "PASS",
-  "pipeline_wall_minutes": 41.35988331635793
+  "pipeline_wall_minutes": 43.217992997169496
 }

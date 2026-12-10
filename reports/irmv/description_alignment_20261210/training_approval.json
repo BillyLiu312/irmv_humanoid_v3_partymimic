@@ -1,0 +1,6 @@
+{
+  "training_authorized": true,
+  "user_statement": "依据最新的urdf改动训练urdf的三个关节方向，并统一link和joint名称和云端最新的urdf一致（最终的yaml json文件中的名称也一致），保持其他不变，重新做retargeting（如果需要）、训练和pico bridge修改并发布；手部以当前训练urdf为准。",
+  "approved_review_request_sha256": "c05e67f72e48ba5dbbe8a4cd391e532e3bbd555af66d1468d9231abdde3a0046",
+  "basis": "Current explicit authorization; exact body poses, contact geometry and dynamics preserved"
+}

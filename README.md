@@ -1,9 +1,9 @@
 # IRMV humanoid v3 controller package
 
-> IRMV v1.2 controller: [training/deployment details](deploy/irmv_humanoid_v1_2/README.md), [Release weights and policy metadata](https://github.com/BillyLiu312/irmv_humanoid_v3_partymimic/releases/tag/irmv_humanoid_v1_2_20261208). 25 joints, IRMV connectors plus matching G1 rubber palms, 114/120 nominal training-library replays completed.
+> Current description-aligned controller: [training/deployment details](deploy/irmv_humanoid_v3_description_20261210/README.md), [Release weights and metadata](https://github.com/BillyLiu312/irmv_humanoid_v3_partymimic/releases/tag/irmv_humanoid_v3_description_20261210). Cloud link/joint names and three wrist signs, existing palms/collisions/inertia/hip frames, 25 actions; fresh training completes 115/120 nominal training-library rollouts. Historical [v1.2 controller](deploy/irmv_humanoid_v1_2/README.md) is preserved.
 
 
-This private IRMV adaptation preserves PartyMimic training, retargeting, export tools and the 25-joint robot assets. See [the IRMV runbook](README.irmv.zh-CN.md) and [deployment metadata](deploy/irmv_humanoid_v3/README.md).
+This IRMV adaptation preserves PartyMimic training, retargeting, export tools and the 25-joint robot assets. See [the IRMV runbook](README.irmv.zh-CN.md) and [current deployment metadata](deploy/irmv_humanoid_v3_description_20261210/README.md).
 Runtime machines can use [`irmv_humanoid_v3_pico_bridge`](https://github.com/BillyLiu312/irmv_humanoid_v3_pico_bridge) and its frozen Release bundle independently. An IRMV hardware SDK backend is still required for real motor control.
 
 The original upstream README follows.

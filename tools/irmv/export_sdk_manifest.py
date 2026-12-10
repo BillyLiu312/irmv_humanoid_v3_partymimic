@@ -6,6 +6,7 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+import re
 import xml.etree.ElementTree as ET
 
 import numpy as np
@@ -21,6 +22,17 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def rename_conventions(value, mapping):
+    if isinstance(value, dict):
+        return {mapping.get(key, key): rename_conventions(item, mapping) for key, item in value.items()}
+    if isinstance(value, list):
+        return [rename_conventions(item, mapping) for item in value]
+    if isinstance(value, str):
+        for old, new in sorted(mapping.items(), key=lambda item: -len(item[0])):
+            value = re.sub(r"(?<![A-Za-z0-9_])" + re.escape(old) + r"(?![A-Za-z0-9_])", new, value)
+    return value
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("run", type=Path)
@@ -29,6 +41,10 @@ def main():
     deploy = run / "deploy"
     asset = run / "inputs/asset_snapshot"
     template = json.loads((ROOT / "deploy/irmv_humanoid_v3/irmv_wbc.sdk_manifest.json").read_text())
+    alignment_path = asset / "config/description_alignment.json"
+    alignment = json.loads(alignment_path.read_text()) if alignment_path.is_file() else None
+    if alignment is not None:
+        template = rename_conventions(template, {**alignment["joint_name_map"], **alignment["body_name_map"]})
     config = json.loads((asset / "config/resolved_parameters.json").read_text())
     cfg = json.loads((run / "args.json").read_text())
     ck = torch.load(run / "last.pt", map_location="cpu", weights_only=False)
@@ -55,6 +71,11 @@ def main():
         "inputs/asset_snapshot/mjcf/irmv_humanoid_train.xml", "inputs/asset_snapshot/config/hand_replacement.json")}
     manifest["reference_conventions"]["motion_source_dir"] = cfg["motion_dir"]
     manifest["fixed_joints"] = config["fixed_joints"]
+    if alignment is not None:
+        manifest["description_alignment"] = {
+            "source_commit": alignment["source_commit"], "reversed_joints": alignment["reversed_joints"],
+            "left_hip_frame": alignment["left_hip_frame"], "configuration_sha256": sha(alignment_path),
+        }
     manifest["hands"] = {"kind": "IRMV v1.2 connectors plus matching left/right G1 rubber palms only",
         "g1_wrist_support_included": False, "active_hand_or_finger_channels": 0, "palm_rpy_rad": [0, 0, 0],
         "connector_mass_kg_each": .075654, "rubber_palm_mass_kg_each": .17, "terminal_mass_kg_each": .245654}

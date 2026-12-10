@@ -1,0 +1,65 @@
+{
+  "scope": "IRMV LAFAN baseline; generality limited to the tested references and simulation",
+  "training": {
+    "last_logged_iteration": 12000,
+    "final_training_episode_return": 0.354444
+  },
+  "splits": {
+    "train": {
+      "clips": 40,
+      "mean_return": 0.7938920855522156,
+      "completion": 0.9583333320915699,
+      "categories": {
+        "dance": {
+          "clips": 8,
+          "mean_return": 0.8151124999999999,
+          "completion": 1.0
+        },
+        "fallAndGetUp": {
+          "clips": 6,
+          "mean_return": 0.76805,
+          "completion": 1.0
+        },
+        "fight": {
+          "clips": 3,
+          "mean_return": 0.8025000000000001,
+          "completion": 1.0
+        },
+        "fightAndSports": {
+          "clips": 2,
+          "mean_return": 0.8166,
+          "completion": 1.0
+        },
+        "jumps": {
+          "clips": 3,
+          "mean_return": 0.5720333333333333,
+          "completion": 0.5553333333333333
+        },
+        "run": {
+          "clips": 4,
+          "mean_return": 0.770925,
+          "completion": 1.0
+        },
+        "sprint": {
+          "clips": 2,
+          "mean_return": 0.7948999999999999,
+          "completion": 1.0
+        },
+        "walk": {
+          "clips": 12,
+          "mean_return": 0.84965,
+          "completion": 0.97225
+        }
+      }
+    }
+  },
+  "onnx_parity": {
+    "status": "PASS",
+    "cases": 20,
+    "max_absolute_action_error": 2.86102294921875e-06,
+    "robot": "irmv",
+    "action_dimension": 25,
+    "sha256": "4a7e36b746a43d75784427e10a41ebd31e462c7f196f95b2f0d0bd98019ccece"
+  },
+  "heldout_evaluation": "Not run; all approved motions are used for training"
+}

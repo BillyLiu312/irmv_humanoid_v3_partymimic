@@ -69,8 +69,12 @@ def main():
     cfg = yaml.safe_load((ROOT / "assets/hhtools_robots/rp1/robot.yaml").read_text())
     cfg.update(name="irmv", display_name="IRMV v3 25 DOF", urdf="irmv.urdf",
                mesh_search_paths=[str(asset / "meshes")], dof_order=meta["joint_names"])
-    cfg["ik_map"].update(chest="torso_link", left_wrist="left_wrist_end_link",
-                         right_wrist="right_wrist_end_link")
+    metadata = json.loads((asset / "config/robot_metadata.json").read_text())
+    cfg["ik_map"].update(hips=metadata["root_body"], chest="torso_link")
+    for side in ("left", "right"):
+        cfg["ik_map"][side + "_wrist"] = next(
+            body for body in meta["tracked_bodies"] if body.startswith(side + "_") and "wrist" in body
+        )
     # The user reviews the raw IK output. No grounding/stabilizer pass may
     # change the input targets or translate the solved root afterward.
     cfg["retarget"].update(

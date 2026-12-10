@@ -3,7 +3,7 @@
   <mujoco>
     <compiler meshdir="../meshes/" balanceinertia="true" discardvisual="true" />
   </mujoco>
-  <link name="Humanoid_crotch">
+  <link name="pelvis">
     <inertial>
       <origin xyz="0.000075 0.000004 -0.025323" rpy="0 0 0" />
       <mass value="4.151194" />
@@ -25,7 +25,7 @@
       </geometry>
     </collision>
   </link>
-  <link name="Humanoid_torso_yaw">
+  <link name="torso_link">
     <inertial>
       <origin xyz="-0.005282 -0.000196 0.176660" rpy="0 0 0" />
       <mass value="10.486306" />
@@ -47,14 +47,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="torso_yaw" type="revolute">
+  <joint name="waist_yaw_joint" type="revolute">
     <origin xyz="0 0 0.0834999999999999" rpy="0 0 0" />
-    <parent link="Humanoid_crotch" />
-    <child link="Humanoid_torso_yaw" />
+    <parent link="pelvis" />
+    <child link="torso_link" />
     <axis xyz="0 0 1" />
     <limit lower="-0.3490658503988659" upper="0.3490658503988659" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_neck_yaw">
+  <link name="neck_yaw_link">
     <inertial>
       <origin xyz="0.000120 -0.001534 0.036888" rpy="0 0 0" />
       <mass value="0.252165" />
@@ -76,14 +76,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="neck_yaw" type="revolute">
+  <joint name="neck_yaw_joint" type="revolute">
     <origin xyz="0 0 0.338199999999988" rpy="0 0 0" />
-    <parent link="Humanoid_torso_yaw" />
-    <child link="Humanoid_neck_yaw" />
+    <parent link="torso_link" />
+    <child link="neck_yaw_link" />
     <axis xyz="0 0 1" />
     <limit lower="-0.872664626" upper="0.872664626" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_neck_pitch">
+  <link name="neck_pitch_link">
     <inertial>
       <origin xyz="0.006762 0.000336 0.071706" rpy="0 0 0" />
       <mass value="0.346656" />
@@ -105,14 +105,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="neck_pitch" type="revolute">
+  <joint name="neck_pitch_joint" type="revolute">
     <origin xyz="0 0 0.0399999999999997" rpy="0 0 0" />
-    <parent link="Humanoid_neck_yaw" />
-    <child link="Humanoid_neck_pitch" />
+    <parent link="neck_yaw_link" />
+    <child link="neck_pitch_link" />
     <axis xyz="0 1 0" />
     <limit lower="0.0" upper="1.047197551" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_left_shoulder_pitch">
+  <link name="left_shoulder_pitch_link">
     <inertial>
       <origin xyz="-0.017021 0.051645 0.000295" rpy="0 0 0" />
       <mass value="0.895734" />
@@ -134,14 +134,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="left_shoulder_pitch" type="revolute">
+  <joint name="left_shoulder_pitch_joint" type="revolute">
     <origin xyz="0 0.109000000000003 0.304199999999989" rpy="0 0 0" />
-    <parent link="Humanoid_torso_yaw" />
-    <child link="Humanoid_left_shoulder_pitch" />
+    <parent link="torso_link" />
+    <child link="left_shoulder_pitch_link" />
     <axis xyz="0 1 0" />
     <limit lower="-2.892010571" upper="2.892010571" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_left_shoulder_roll">
+  <link name="left_shoulder_roll_link">
     <inertial>
       <origin xyz="0.002162 -0.000033 -0.113823" rpy="0 0 0" />
       <mass value="0.956384" />
@@ -163,14 +163,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="left_shoulder_roll" type="revolute">
+  <joint name="left_shoulder_roll_joint" type="revolute">
     <origin xyz="0 0.0539999999999997 0" rpy="0 0 0" />
-    <parent link="Humanoid_left_shoulder_pitch" />
-    <child link="Humanoid_left_shoulder_roll" />
+    <parent link="left_shoulder_pitch_link" />
+    <child link="left_shoulder_roll_link" />
     <axis xyz="1 0 0" />
     <limit lower="-0.488692191" upper="2.617993878" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_left_shoulder_yaw">
+  <link name="left_shoulder_yaw_link">
     <inertial>
       <origin xyz="-0.000017 0.017038 -0.051740" rpy="0 0 0" />
       <mass value="0.895422" />
@@ -192,14 +192,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="left_shoulder_yaw" type="revolute">
+  <joint name="left_shoulder_yaw_joint" type="revolute">
     <origin xyz="0 0 -0.150999999999991" rpy="0 0 0" />
-    <parent link="Humanoid_left_shoulder_roll" />
-    <child link="Humanoid_left_shoulder_yaw" />
+    <parent link="left_shoulder_roll_link" />
+    <child link="left_shoulder_yaw_link" />
     <axis xyz="0 0 1" />
     <limit lower="-2.892010571" upper="2.892010571" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_left_elbow">
+  <link name="left_elbow_link">
     <inertial>
       <origin xyz="0.096644 -0.001564 -0.000225" rpy="0 0 0" />
       <mass value="0.930531" />
@@ -221,14 +221,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="left_elbow" type="revolute">
+  <joint name="left_elbow_joint" type="revolute">
     <origin xyz="0 0 -0.054" rpy="0 0 0" />
-    <parent link="Humanoid_left_shoulder_yaw" />
-    <child link="Humanoid_left_elbow" />
+    <parent link="left_shoulder_yaw_link" />
+    <child link="left_elbow_link" />
     <axis xyz="0 1 0" />
     <limit lower="-0.436332313" upper="2.530727415" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_left_forearm_yaw">
+  <link name="left_wrist_roll_link">
     <inertial>
       <origin xyz="0.051847 0.017205 -0.000044" rpy="0 0 0" />
       <mass value="0.890758" />
@@ -250,14 +250,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="left_forearm_yaw" type="revolute">
+  <joint name="left_wrist_roll_joint" type="revolute">
     <origin xyz="0.131000000000009 0 0" rpy="0 0 0" />
-    <parent link="Humanoid_left_elbow" />
-    <child link="Humanoid_left_forearm_yaw" />
-    <axis xyz="-1 0 0" />
+    <parent link="left_elbow_link" />
+    <child link="left_wrist_roll_link" />
+    <axis xyz="1 0 0" />
     <limit lower="-2.368411794956305" upper="2.368411794956305" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_left_forearm_pitch">
+  <link name="left_wrist_pitch_link">
     <inertial>
       <origin xyz="0.027051 0.015455 0.000000" rpy="0 0 0" />
       <mass value="0.075654" />
@@ -279,14 +279,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="left_forearm_pitch" type="revolute">
+  <joint name="left_wrist_pitch_joint" type="revolute">
     <origin xyz="0.0539999999999962 -0.0179999999999933 0" rpy="0 0 0" />
-    <parent link="Humanoid_left_forearm_yaw" />
-    <child link="Humanoid_left_forearm_pitch" />
+    <parent link="left_wrist_roll_link" />
+    <child link="left_wrist_pitch_link" />
     <axis xyz="0 1 0" />
     <limit lower="-1.1466813185602747" upper="1.1466813185602747" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_right_shoulder_pitch">
+  <link name="right_shoulder_pitch_link">
     <inertial>
       <origin xyz="-0.017021 -0.051706 0.000260" rpy="0 0 0" />
       <mass value="0.895734" />
@@ -308,14 +308,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="right_shoulder_pitch" type="revolute">
+  <joint name="right_shoulder_pitch_joint" type="revolute">
     <origin xyz="0 -0.109000000000005 0.304199999999987" rpy="0 0 0" />
-    <parent link="Humanoid_torso_yaw" />
-    <child link="Humanoid_right_shoulder_pitch" />
+    <parent link="torso_link" />
+    <child link="right_shoulder_pitch_link" />
     <axis xyz="0 1 0" />
     <limit lower="-2.892010571" upper="2.892010571" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_right_shoulder_roll">
+  <link name="right_shoulder_roll_link">
     <inertial>
       <origin xyz="0.002162 -0.000033 -0.113823" rpy="0 0 0" />
       <mass value="0.956384" />
@@ -337,14 +337,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="right_shoulder_roll" type="revolute">
+  <joint name="right_shoulder_roll_joint" type="revolute">
     <origin xyz="0 -0.0540000000000002 0" rpy="0 0 0" />
-    <parent link="Humanoid_right_shoulder_pitch" />
-    <child link="Humanoid_right_shoulder_roll" />
+    <parent link="right_shoulder_pitch_link" />
+    <child link="right_shoulder_roll_link" />
     <axis xyz="1 0 0" />
     <limit lower="-2.617993878" upper="0.488692191" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_right_shoulder_yaw">
+  <link name="right_shoulder_yaw_link">
     <inertial>
       <origin xyz="-0.000086 -0.017038 -0.051740" rpy="0 0 0" />
       <mass value="0.895422" />
@@ -366,14 +366,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="right_shoulder_yaw" type="revolute">
+  <joint name="right_shoulder_yaw_joint" type="revolute">
     <origin xyz="0 0 -0.151000000000009" rpy="0 0 0" />
-    <parent link="Humanoid_right_shoulder_roll" />
-    <child link="Humanoid_right_shoulder_yaw" />
+    <parent link="right_shoulder_roll_link" />
+    <child link="right_shoulder_yaw_link" />
     <axis xyz="0 0 1" />
     <limit lower="-2.892010571" upper="2.892010571" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_right_elbow">
+  <link name="right_elbow_link">
     <inertial>
       <origin xyz="0.096644 0.001564 -0.000158" rpy="0 0 0" />
       <mass value="0.930531" />
@@ -395,14 +395,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="right_elbow" type="revolute">
+  <joint name="right_elbow_joint" type="revolute">
     <origin xyz="0 0 -0.0539999999999998" rpy="0 0 0" />
-    <parent link="Humanoid_right_shoulder_yaw" />
-    <child link="Humanoid_right_elbow" />
+    <parent link="right_shoulder_yaw_link" />
+    <child link="right_elbow_link" />
     <axis xyz="0 1 0" />
     <limit lower="-0.436332313" upper="2.530727415" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_right_forearm_yaw">
+  <link name="right_wrist_roll_link">
     <inertial>
       <origin xyz="0.051786 -0.017205 -0.000079" rpy="0 0 0" />
       <mass value="0.890758" />
@@ -424,14 +424,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="right_forearm_yaw" type="revolute">
+  <joint name="right_wrist_roll_joint" type="revolute">
     <origin xyz="0.131000000000009 0 0" rpy="0 0 0" />
-    <parent link="Humanoid_right_elbow" />
-    <child link="Humanoid_right_forearm_yaw" />
-    <axis xyz="-1 0 0" />
+    <parent link="right_elbow_link" />
+    <child link="right_wrist_roll_link" />
+    <axis xyz="1 0 0" />
     <limit lower="-2.368411794956305" upper="2.368411794956305" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_right_forearm_pitch">
+  <link name="right_wrist_pitch_link">
     <inertial>
       <origin xyz="0.027051 -0.015455 0.000000" rpy="0 0 0" />
       <mass value="0.075654" />
@@ -453,14 +453,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="right_forearm_pitch" type="revolute">
+  <joint name="right_wrist_pitch_joint" type="revolute">
     <origin xyz="0.0539999999999967 0.0180000000000089 0" rpy="0 0 0" />
-    <parent link="Humanoid_right_forearm_yaw" />
-    <child link="Humanoid_right_forearm_pitch" />
-    <axis xyz="0 -1 0" />
+    <parent link="right_wrist_roll_link" />
+    <child link="right_wrist_pitch_link" />
+    <axis xyz="0 1 0" />
     <limit lower="-1.1466813185602747" upper="1.1466813185602747" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_left_hip_pitch">
+  <link name="left_hip_pitch_link">
     <inertial>
       <origin xyz="0.010666 0.019938 -0.069455" rpy="0 0 0" />
       <mass value="2.004630" />
@@ -482,14 +482,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="left_hip_pitch" type="revolute">
+  <joint name="left_hip_pitch_joint" type="revolute">
     <origin xyz="0 0.0850392304845508 -0.0490974226119357" rpy="0 0 0" />
-    <parent link="Humanoid_crotch" />
-    <child link="Humanoid_left_hip_pitch" />
+    <parent link="pelvis" />
+    <child link="left_hip_pitch_link" />
     <axis xyz="0 0.866025403784433 -0.500000000000009" />
     <limit lower="-3.14" upper="3.14" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_left_hip_roll">
+  <link name="left_hip_roll_link">
     <inertial>
       <origin xyz="0.002726 0.000003 -0.045335" rpy="0 0 0" />
       <mass value="0.347652" />
@@ -511,14 +511,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="left_hip_roll" type="revolute">
+  <joint name="left_hip_roll_joint" type="revolute">
     <origin xyz="0.000200000000012513 0.0201339745962154 -0.0710025773880711" rpy="0 0 0" />
-    <parent link="Humanoid_left_hip_pitch" />
-    <child link="Humanoid_left_hip_roll" />
+    <parent link="left_hip_pitch_link" />
+    <child link="left_hip_roll_link" />
     <axis xyz="1 0 0" />
     <limit lower="-1.0" upper="3.14" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_left_hip_yaw">
+  <link name="left_hip_yaw_link">
     <inertial>
       <origin xyz="0.000388 -0.006144 -0.116720" rpy="0 0 0" />
       <mass value="3.992332" />
@@ -540,14 +540,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="left_hip_yaw" type="revolute">
+  <joint name="left_hip_yaw_joint" type="revolute">
     <origin xyz="0 0 -0.0796217782649111" rpy="0 0 0" />
-    <parent link="Humanoid_left_hip_roll" />
-    <child link="Humanoid_left_hip_yaw" />
+    <parent link="left_hip_roll_link" />
+    <child link="left_hip_yaw_link" />
     <axis xyz="0 0 1" />
     <limit lower="-1.15" upper="1.15" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_left_knee">
+  <link name="left_knee_link">
     <inertial>
       <origin xyz="-0.011525 0.002021 -0.138767" rpy="0 0 0" />
       <mass value="2.428926" />
@@ -569,14 +569,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="left_knee" type="revolute">
+  <joint name="left_knee_joint" type="revolute">
     <origin xyz="0 -0.000299999999989822 -0.211200000000012" rpy="0 0 0" />
-    <parent link="Humanoid_left_hip_yaw" />
-    <child link="Humanoid_left_knee" />
+    <parent link="left_hip_yaw_link" />
+    <child link="left_knee_link" />
     <axis xyz="0 1 0" />
     <limit lower="-1.0" upper="3.14" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_left_ankle_pitch">
+  <link name="left_ankle_pitch_link">
     <inertial>
       <origin xyz="0.000000 0.000000 -0.006861" rpy="0 0 0" />
       <mass value="0.099589" />
@@ -598,14 +598,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="left_ankle_pitch" type="revolute">
+  <joint name="left_ankle_pitch_joint" type="revolute">
     <origin xyz="0 0 -0.32" rpy="0 0 0" />
-    <parent link="Humanoid_left_knee" />
-    <child link="Humanoid_left_ankle_pitch" />
+    <parent link="left_knee_link" />
+    <child link="left_ankle_pitch_link" />
     <axis xyz="0 1 0" />
     <limit lower="-0.77" upper="0.77" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_left_ankle_roll">
+  <link name="left_ankle_roll_link">
     <inertial>
       <origin xyz="0.033874 0.000000 -0.014371" rpy="0 0 0" />
       <mass value="0.479081" />
@@ -627,14 +627,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="left_ankle_roll" type="revolute">
+  <joint name="left_ankle_roll_joint" type="revolute">
     <origin xyz="0 0 -0.0119999999999992" rpy="0 0 0" />
-    <parent link="Humanoid_left_ankle_pitch" />
-    <child link="Humanoid_left_ankle_roll" />
+    <parent link="left_ankle_pitch_link" />
+    <child link="left_ankle_roll_link" />
     <axis xyz="1 0 0" />
     <limit lower="-0.22" upper="0.22" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_right_hip_pitch">
+  <link name="right_hip_pitch_link">
     <inertial>
       <origin xyz="0.010666 -0.019964 -0.069701" rpy="0 0 0" />
       <mass value="2.004632" />
@@ -656,14 +656,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="right_hip_pitch" type="revolute">
+  <joint name="right_hip_pitch_joint" type="revolute">
     <origin xyz="0 -0.0850392304845517 -0.0490974226119341" rpy="0 0 0" />
-    <parent link="Humanoid_crotch" />
-    <child link="Humanoid_right_hip_pitch" />
+    <parent link="pelvis" />
+    <child link="right_hip_pitch_link" />
     <axis xyz="0 0.866025403784443 0.499999999999992" />
     <limit lower="-3.14" upper="3.14" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_right_hip_roll">
+  <link name="right_hip_roll_link">
     <inertial>
       <origin xyz="0.002726 0.000003 -0.045335" rpy="0 0 0" />
       <mass value="0.347652" />
@@ -685,14 +685,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="right_hip_roll" type="revolute">
+  <joint name="right_hip_roll_joint" type="revolute">
     <origin xyz="0.000200000000011549 -0.0201339745962161 -0.0710025773880711" rpy="0 0 0" />
-    <parent link="Humanoid_right_hip_pitch" />
-    <child link="Humanoid_right_hip_roll" />
+    <parent link="right_hip_pitch_link" />
+    <child link="right_hip_roll_link" />
     <axis xyz="1 0 0" />
     <limit lower="-3.14" upper="1.0" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_right_hip_yaw">
+  <link name="right_hip_yaw_link">
     <inertial>
       <origin xyz="0.000435 0.006252 -0.116741" rpy="0 0 0" />
       <mass value="3.992318" />
@@ -714,14 +714,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="right_hip_yaw" type="revolute">
+  <joint name="right_hip_yaw_joint" type="revolute">
     <origin xyz="0 0 -0.0796217782649111" rpy="0 0 0" />
-    <parent link="Humanoid_right_hip_roll" />
-    <child link="Humanoid_right_hip_yaw" />
+    <parent link="right_hip_roll_link" />
+    <child link="right_hip_yaw_link" />
     <axis xyz="0 0 1" />
     <limit lower="-1.15" upper="1.15" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_right_knee">
+  <link name="right_knee_link">
     <inertial>
       <origin xyz="-0.011525 -0.002020 -0.138716" rpy="0 0 0" />
       <mass value="2.428921" />
@@ -743,14 +743,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="right_knee" type="revolute">
+  <joint name="right_knee_joint" type="revolute">
     <origin xyz="0 0.000299999999984091 -0.211200000000012" rpy="0 0 0" />
-    <parent link="Humanoid_right_hip_yaw" />
-    <child link="Humanoid_right_knee" />
+    <parent link="right_hip_yaw_link" />
+    <child link="right_knee_link" />
     <axis xyz="0 1 0" />
     <limit lower="-1.0" upper="3.14" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_right_ankle_pitch">
+  <link name="right_ankle_pitch_link">
     <inertial>
       <origin xyz="0.000000 0.000000 -0.006861" rpy="0 0 0" />
       <mass value="0.099589" />
@@ -772,14 +772,14 @@
       </geometry>
     </collision>
   </link>
-  <joint name="right_ankle_pitch" type="revolute">
+  <joint name="right_ankle_pitch_joint" type="revolute">
     <origin xyz="0 0 -0.320000000000002" rpy="0 0 0" />
-    <parent link="Humanoid_right_knee" />
-    <child link="Humanoid_right_ankle_pitch" />
+    <parent link="right_knee_link" />
+    <child link="right_ankle_pitch_link" />
     <axis xyz="0 1 0" />
     <limit lower="-0.77" upper="0.77" effort="50.0" velocity="30.0" />
   </joint>
-  <link name="Humanoid_right_ankle_roll">
+  <link name="right_ankle_roll_link">
     <inertial>
       <origin xyz="0.033874 0.000000 -0.014371" rpy="0 0 0" />
       <mass value="0.479081" />
@@ -801,10 +801,10 @@
       </geometry>
     </collision>
   </link>
-  <joint name="right_ankle_roll" type="revolute">
+  <joint name="right_ankle_roll_joint" type="revolute">
     <origin xyz="0 0 -0.0120000000000007" rpy="0 0 0" />
-    <parent link="Humanoid_right_ankle_pitch" />
-    <child link="Humanoid_right_ankle_roll" />
+    <parent link="right_ankle_pitch_link" />
+    <child link="right_ankle_roll_link" />
     <axis xyz="1 0 0" />
     <limit lower="-0.22" upper="0.22" effort="50.0" velocity="30.0" />
   </joint>

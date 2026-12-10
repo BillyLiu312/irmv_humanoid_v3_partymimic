@@ -1,0 +1,162 @@
+{
+  "asset_validation": "PASS",
+  "authoritative_urdf": "original.urdf",
+  "authoritative_urdf_sha256": "28a5118417f0671d7c8f8f2d04b931407f52ffce4bd2b954ddde37bfdd6d8151",
+  "training_source": "irmv_v3.py",
+  "training_source_sha256": "15e654bb0a451789edf6cb620de480e573b7d21abeac598843a35693b01a5136",
+  "total_mass_kg": 43.56969,
+  "collision_triangles": 23250,
+  "models": {
+    "convex": {
+      "nq": 34,
+      "nv": 33,
+      "joints": 28,
+      "bodies": 29,
+      "geoms": 56,
+      "fk_samples": 16,
+      "max_fk_position_error_m": 4.440892098500626e-16,
+      "max_fk_rotation_element_error": 9.992007221626409e-16,
+      "neutral_self_penetrations": [],
+      "urdf_import": "PASS"
+    },
+    "_primitive": {
+      "nq": 34,
+      "nv": 33,
+      "joints": 28,
+      "bodies": 29,
+      "geoms": 56,
+      "fk_samples": 16,
+      "max_fk_position_error_m": 3.3306690738754696e-16,
+      "max_fk_rotation_element_error": 9.992007221626409e-16,
+      "neutral_self_penetrations": [
+        {
+          "bodies": [
+            "pelvis",
+            "left_hip_roll_link"
+          ],
+          "penetration_m": 0.016020487004511627
+        },
+        {
+          "bodies": [
+            "pelvis",
+            "left_hip_roll_link"
+          ],
+          "penetration_m": 0.016020487004511627
+        },
+        {
+          "bodies": [
+            "pelvis",
+            "left_hip_roll_link"
+          ],
+          "penetration_m": 0.016020487004511627
+        },
+        {
+          "bodies": [
+            "pelvis",
+            "left_hip_roll_link"
+          ],
+          "penetration_m": 0.016020487004511627
+        },
+        {
+          "bodies": [
+            "pelvis",
+            "right_hip_roll_link"
+          ],
+          "penetration_m": 0.016020487004513292
+        },
+        {
+          "bodies": [
+            "pelvis",
+            "right_hip_roll_link"
+          ],
+          "penetration_m": 0.016020487004513292
+        },
+        {
+          "bodies": [
+            "pelvis",
+            "right_hip_roll_link"
+          ],
+          "penetration_m": 0.016020487004513292
+        },
+        {
+          "bodies": [
+            "pelvis",
+            "right_hip_roll_link"
+          ],
+          "penetration_m": 0.016020487004513292
+        },
+        {
+          "bodies": [
+            "torso_link",
+            "neck_pitch_link"
+          ],
+          "penetration_m": 7.414460481400265e-05
+        },
+        {
+          "bodies": [
+            "torso_link",
+            "neck_pitch_link"
+          ],
+          "penetration_m": 7.414460481400265e-05
+        },
+        {
+          "bodies": [
+            "torso_link",
+            "neck_pitch_link"
+          ],
+          "penetration_m": 7.414460481400265e-05
+        },
+        {
+          "bodies": [
+            "torso_link",
+            "neck_pitch_link"
+          ],
+          "penetration_m": 7.414460481400265e-05
+        }
+      ],
+      "urdf_import": "PASS"
+    },
+    "training": {
+      "nq": 32,
+      "nv": 31,
+      "actuators": 25,
+      "fixed_joints": {
+        "neck_yaw_joint": 0.0,
+        "neck_pitch_joint": 0.0
+      },
+      "mass_kg": 43.56969,
+      "max_fk_error": 6.661338147750939e-16,
+      "tracked_bodies": [
+        "pelvis",
+        "left_hip_roll_link",
+        "left_knee_link",
+        "left_ankle_roll_link",
+        "right_hip_roll_link",
+        "right_knee_link",
+        "right_ankle_roll_link",
+        "torso_link",
+        "left_shoulder_roll_link",
+        "left_elbow_link",
+        "left_wrist_pitch_link",
+        "right_shoulder_roll_link",
+        "right_elbow_link",
+        "right_wrist_pitch_link"
+      ]
+    }
+  },
+  "training_parameters": "COMPLETE",
+  "parameter_issues": 0,
+  "mjlab_training": "NOT RUN by this CPU asset validator",
+  "motion_retargeting": "NOT RUN by this asset validator",
+  "source_revision": {
+    "status": "USER_AUTHORIZED_DESCRIPTION_ALIGNMENT",
+    "limits_status": "confirmed",
+    "hand_configuration": "irmv_connector_g1_rubber_hand",
+    "raw_urdf_sha256": "e6f59089690a68d32c2d10f8d371199d39fd166c75857fae562f3780cb0287cf",
+    "baseline_run": "raw_v2_g1hands_mounted_ankle_kd1_s0_20261202",
+    "training_authorized": true,
+    "retargeting_approval": "User authorized exact coordinate conversion, retraining and publication on 2026-12-10",
+    "source_commit": "42c884ad1f09a1784c6a774aa6c6131aa504891d",
+    "user_statement": "\u4f9d\u636e\u6700\u65b0\u7684urdf\u6539\u52a8\u8bad\u7ec3urdf\u7684\u4e09\u4e2a\u5173\u8282\u65b9\u5411\uff0c\u5e76\u7edf\u4e00link\u548cjoint\u540d\u79f0\u548c\u4e91\u7aef\u6700\u65b0\u7684urdf\u4e00\u81f4\uff08\u6700\u7ec8\u7684yaml json\u6587\u4ef6\u4e2d\u7684\u540d\u79f0\u4e5f\u4e00\u81f4\uff09\uff0c\u4fdd\u6301\u5176\u4ed6\u4e0d\u53d8\uff0c\u91cd\u65b0\u505aretargeting\uff08\u5982\u679c\u9700\u8981\uff09\u3001\u8bad\u7ec3\u548cpico bridge\u4fee\u6539\u5e76\u53d1\u5e03\uff1b\u624b\u90e8\u4ee5\u5f53\u524d\u8bad\u7ec3urdf\u4e3a\u51c6\u3002"
+  }
+}

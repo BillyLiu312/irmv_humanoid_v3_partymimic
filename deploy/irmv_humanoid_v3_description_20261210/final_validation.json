@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "training_iterations": 12000,
+  "approved_full_motions": 40,
+  "evaluation_rollouts": 120,
+  "completed_rollouts": 115,
+  "failed_rollouts": 5,
+  "completion_rate": 0.9583333333333334,
+  "mean_normalized_return": 0.7938920855522156,
+  "heldout_evaluation": false,
+  "visualization_rollouts_completed": 6,
+  "visualization_rollouts_total": 7,
+  "visualization_videos": 8,
+  "onnx_parity": {
+    "status": "PASS",
+    "cases": 20,
+    "max_absolute_action_error": 2.86102294921875e-06,
+    "robot": "irmv",
+    "action_dimension": 25,
+    "sha256": "4a7e36b746a43d75784427e10a41ebd31e462c7f196f95b2f0d0bd98019ccece"
+  },
+  "approved_urdf_sha256": "3936be285093f9910c323ab7d32c0f85f7e90ad7ad62d74c7f8a125888bef39f",
+  "artifacts": {
+    "last.pt": {
+      "bytes": 127014081,
+      "sha256": "f707cddfb8df3421fe247002496ad3800c07235902da3e5536703dd94fd8d8ac"
+    },
+    "ckpt_012000.pt": {
+      "bytes": 78957149,
+      "sha256": "ff2b1353d98a99ff8f65ff158a77b129144af6da1565db07cbe0be8c1beb8448"
+    },
+    "deploy/irmv_wbc.onnx": {
+      "bytes": 34878590,
+      "sha256": "4a7e36b746a43d75784427e10a41ebd31e462c7f196f95b2f0d0bd98019ccece"
+    },
+    "deploy/irmv_wbc.yaml": {
+      "bytes": 4985,
+      "sha256": "a8b04313fb3dab11e86ddf9ffdb7001509af338eaaff7bfe4603dce1e4c3ca75"
+    },
+    "deploy/irmv_wbc.parity.json": {
+      "bytes": 215,
+      "sha256": "251d8f7a102f5fcb8d988cf4f0735fbc9e6f0ac8b857823ad15caaef7257a457"
+    },
+    "eval_train.json": {
+      "bytes": 2690,
+      "sha256": "2c829cb01be4e91290a6743d70b33b388f8f39beb98ee35030d87d78a14a7bde"
+    },
+    "training_validation.json": {
+      "bytes": 376,
+      "sha256": "e9ed5a9acb9553ad9ff6303ac577724864d4f7a94012a67dc6267b738d64c9c1"
+    },
+    "training_curves.png": {
+      "bytes": 153455,
+      "sha256": "55eeebafa84a4b38799fb46aac883c3b779d8b67a1aaffb7b5d7e0aa48ee12a0"
+    },
+    "visualizations/final_policy_montage.mp4": {
+      "bytes": 13242339,
+      "sha256": "b70dd05f32517c7bdadf7c5d09701e8f7ee8fc624d8cec338ce7eb919ad9e5b0"
+    },
+    "visualizations/index.html": {
+      "bytes": 2850,
+      "sha256": "333e926dc1b55030a16cad8c1ebe69b19e19e6458ee2d2ad67dac04d8d7f6eb2"
+    },
+    "visualizations/visualization_validation.json": {
+      "bytes": 2140,
+      "sha256": "3519819dcc7a5c344b40c33b376a60080a336efd368b5f90f8aa5701fa9c8e7c"
+    },
+    "baseline_comparison.json": {
+      "bytes": 696,
+      "sha256": "8042834a31226ca5661e077a1d43cbc36a76da7f1c3d9435996d42ff8c6b439d"
+    },
+    "per_motion_results.csv": {
+      "bytes": 1665,
+      "sha256": "1ccd9d0328d306e94c1c048662f05cb51764ac0ea993f67c3a48748142334723"
+    }
+  }
+}
